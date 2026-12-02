@@ -515,7 +515,67 @@ section.card,.mycard,details.how{box-shadow:0 2px 10px rgba(20,40,20,.08)}
 .mycard{border-radius:14px;transition:transform .15s,box-shadow .15s}
 @media (max-width:900px){.hin{padding-inline:14px}}
 @media (max-width:700px){.wrap{padding-inline:12px}.hin{padding-inline:12px}nav.tabs{overflow-x:auto;scrollbar-width:none}nav.tabs button{padding:7px 12px;font-size:14px;white-space:nowrap}}
+/* рабочие столы 2.1: «Требует внимания», светофор, очередь, выгрузка */
+.wd-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 6px;min-height:36px}
+.wd-hd .secttl{margin:0;min-width:0}
+.wd-cnt{font-size:12px;letter-spacing:0;text-transform:none;font-weight:400}
+.wd-al{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:6px}
+.wd-al.one{grid-template-columns:1fr}
+.wd-i{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:7px 10px;font:14px/1.3 var(--f-ui);color:var(--fg);text-align:left;width:100%;min-width:0;margin:0}
+button.wd-i{cursor:pointer}button.wd-i:hover{background:var(--sunk)}
+.wd-i.bad{border-left-color:var(--bad)}.wd-i.warn{border-left-color:var(--warn)}.wd-i.info{border-left-color:var(--c-plan)}.wd-i.ok{border-left-color:var(--ok)}
+.wd-i .t{min-width:0}.wd-i .t b{display:block;font-weight:600;overflow-wrap:anywhere}
+.wd-i .t span{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.wd-i .v{font-family:var(--f-num);font-weight:600;font-size:15px;text-align:right;white-space:nowrap}
+.wd-i.bad .v{color:var(--bad)}.wd-i.warn .v{color:var(--warn)}
+.wd-i .v small{display:block;font:11px var(--f-ui);color:var(--muted)}
+.wd-i .lk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.wd-lk{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:13px/1.2 var(--f-ui);border-radius:6px;padding:4px 8px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.wd-lk:hover{border-color:var(--accent)}
+.wd-i .btn{min-height:32px;font-size:13px;padding:0 10px}
+.wd-dots{font-size:12px;letter-spacing:0;text-transform:none;font-weight:600}
+.wd-dots i{font-style:normal;margin-left:8px;white-space:nowrap}
+.wd-dots i::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:currentColor;vertical-align:0}
+.wd-dots .bad{color:var(--bad)}.wd-dots .warn{color:var(--warn)}.wd-dots .info{color:var(--c-plan)}.wd-dots .ok{color:var(--ok)}
+.wd-more{margin-top:6px}
+@media (max-width:600px){.wd-risk.cut>.wd-i:nth-child(n+9){display:none}}
+@media (min-width:601px){.wd-risk+.wd-more{display:none}}
+.wd-q>.wd-i:nth-child(n+6){display:none}.wd-q.all>.wd-i{display:grid}
+/* меню выгрузки */
+.wd-exp{position:relative;display:inline-block;flex:0 0 auto;text-transform:none;letter-spacing:0;font-weight:400}
+section.card h2{align-items:center}
+.wd-exp>.btn{white-space:nowrap}
+.wd-exp>.btn::after{content:" ▾";font-size:11px}
+.wd-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:9;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);min-width:220px;max-width:calc(100vw - 32px);padding:4px}
+.wd-menu .g{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:6px 10px 2px;font-weight:600}
+.wd-menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--fg);font:14px var(--f-ui);padding:8px 10px;border-radius:6px;cursor:pointer;min-height:36px}
+.wd-menu button:hover{background:var(--sunk)}
+.wd-tb{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+/* рабочий стол начальника ПТО */
+.wd-tiles .tile small{min-height:0}
+.wd-tiles .tile b{font-size:20px}
+table.wd-t td,table.wd-t th{padding:6px 8px;font-size:13px}
+table.wd-t td:first-child{white-space:nowrap}
+@media (max-width:600px){table.wd-t .hm{display:none}table.wd-t td:first-child{white-space:normal}}
+.wd-fill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;font-size:13px;margin:5px 0}
+.wd-fill .bar{grid-column:1/-1;margin-top:2px}
+.wd-fill .bar.wd-lo i{background:var(--warn)}
+.wd-fill span:last-of-type{font-family:var(--f-num);color:var(--muted)}
+.wd-note{white-space:pre-wrap;background:var(--sunk);border-radius:8px;padding:8px 10px;font-size:14px;border-left:4px solid var(--accent)}
+.wd-note.empty{border-left-color:var(--warn);color:var(--muted)}
+/* график на сводке руководителя */
+.wd-g2{margin-top:4px}
+.wd-g2>section.card{display:flex;flex-direction:column}
+.wd-cc .wd-ch{position:relative;flex:1 1 auto;min-height:240px}
+.wd-cc .wd-ch svg{position:absolute;inset:0;display:block}
+.wd-ch .grid{stroke:var(--line);stroke-width:1;opacity:.7}
+.wd-ch .tick{font:12px var(--f-ui);fill:var(--muted)}
+.wd-ch .wd-vl{font:600 12px var(--f-num);fill:var(--fg)}
+.wd-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin-top:6px}
+.wd-lg span{display:inline-flex;align-items:center;gap:6px}.wd-lg i{display:inline-block;width:11px;height:11px;border-radius:2px}
+table.wd-t td small{display:block;color:var(--muted);font-size:11px}
 </style>
+<script src="pto-export.js" defer></script>
 <script>try{var o=JSON.parse(localStorage.getItem("pto-look")||"{}"),r=document.documentElement,t=o.theme||localStorage.getItem("pto-d-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);r.setAttribute("data-eff",t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(o.bg)r.setAttribute("data-bg",o.bg);}catch(e){}</script>
 </head>
 <body class="dir">
@@ -553,6 +613,7 @@ section.card,.mycard,details.how{box-shadow:0 2px 10px rgba(20,40,20,.08)}
   </section>
 
   <div id="v-sum">
+    <div id="wd-sum"></div>
     <div class="secttl">Выполнение за период</div>
     <div class="tiles dark" id="t-per"></div>
     <div class="secttl">С начала года и прогноз на год</div>
@@ -1361,6 +1422,150 @@ U.look = function (btn, opts) {
 root.U = U;
 })(window);
 </script>
+<script>/* Рабочие столы 2.1: расчёты «Требует внимания», риски объектов, очередь проверки, кнопки «Выгрузить». Всё считается в браузере из RAW. */
+(function (root) {
+"use strict";
+const WD = {};
+const num = v => (v === null || v === undefined || v === "" || isNaN(v)) ? 0 : +v;
+const mlow = m => PTO.MN[+m.slice(5, 7) - 1].toLowerCase();
+WD.mlow = mlow;
+WD.esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+WD.days = iso => { if (!iso) return null; const d = new Date(iso); if (isNaN(d)) return null; const a = new Date(d.getFullYear(), d.getMonth(), d.getDate()), b = new Date(); b.setHours(0, 0, 0, 0); return Math.max(0, Math.round((b - a) / 864e5)); };   // в календарных днях
+WD.dm = iso => { if (!iso) return ""; const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" }); };
+const SENT = "На проверке", RET = "На доработке", OK = "Согласован";
+WD.ST = { SENT, RET, OK };
+const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return n + " " + (m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); };
+WD.plural = plural;
+
+/** Общий расчёт для всех рабочих столов. opt.scope — список объектов (специалист), иначе весь отдел. */
+WD.calc = function (raw, today, opt) {
+  opt = opt || {};
+  const cur = today.slice(0, 7), prev = PTO.addM(cur, -1);
+  const planM = +today.slice(8, 10) >= 20 ? PTO.addM(cur, 1) : cur;      // с 20-го числа ждём планы уже на следующий месяц
+  const scope = opt.scope ? new Set(opt.scope) : null, inS = name => !scope || scope.has(name);
+  const objs = (raw.objects || []).filter(o => inS(o.name));
+  const live = objs.filter(o => o.status !== "Завершён" && o.status !== "Приостановлен");
+  const liveSet = new Set(live.map(o => o.name));
+  const reports = (raw.reports || []).filter(r => inS(r.obj));
+  const hasRep = (raw.reports || []).length > 0;
+  const rep = {}; reports.forEach(r => { rep[r.type + "|" + r.obj + "|" + r.month] = r; });
+  const stOf = (type, obj, m) => (rep[type + "|" + obj + "|" + m] || {}).status || "Черновик";
+  const plan = (raw.plan || []).filter(p => inS(p.obj)), ks = (raw.ks || []).filter(k => inS(k.obj));
+  const by = PTO.index(raw), eks = ks.map(k => PTO.enrichKs(k, by));
+  const planOf = (obj, m) => { const p = plan.find(x => x.obj === obj && x.month === m); return p ? num(p.sum) : 0; };
+  // планы на месяц planM: подан = отправлен или согласован; без отчётов (сводка руководителя) — есть согласованный план
+  const planDone = o => hasRep ? [SENT, OK].includes(stOf("plan", o.name, planM)) : plan.some(p => p.obj === o.name && p.month === planM);
+  const planned = live.filter(planDone), noPlan = live.filter(o => !planDone(o));
+  // прошлый месяц
+  const prevKs = eks.filter(k => k.month === prev), prevPlan = live.reduce((a, o) => a + planOf(o.name, prev), 0);
+  const prevFact = prevKs.reduce((a, k) => a + num(k.ks2), 0);
+  const needFact = live.filter(o => planOf(o.name, prev) > 0 || prevKs.some(k => k.obj === o.name) || (rep["fact|" + o.name + "|" + prev]));
+  const factClosed = needFact.filter(o => stOf("fact", o.name, prev) === OK);
+  const factSent = needFact.filter(o => [SENT, OK].includes(stOf("fact", o.name, prev)));
+  const factNoKs = live.filter(o => planOf(o.name, prev) > 0 && !prevKs.some(k => k.obj === o.name));
+  // отчёты
+  const pending = reports.filter(r => r.status === SENT).sort((a, b) => String(a.sentAt || "9").localeCompare(String(b.sentAt || "9")));
+  const rework = reports.filter(r => r.status === RET);
+  // КС без подписи заказчика (на согласовании и согласованные, не подписанные)
+  const unsigned = eks.filter(k => num(k.ks2) && (k.st === "review" || k.st === "agreed"));
+  const unsignedOld = unsigned.filter(k => k.wdate && PTO.addDays(k.wdate, 30) < today);
+  const gar = (raw.gar || []).filter(g => inS(g.obj) && g.status !== "Оплачена" && num(g.sum));
+  const garOver = gar.filter(g => g.due && g.due < today);
+  // договорные данные
+  const FIELDS = [["contract", "№ договора"], ["contractDate", "Дата договора"], ["start", "Начало по договору"], ["due", "Срок окончания"], ["sum0", "Сумма без ДС"], ["fm", "Прораб"]];
+  const fill = FIELDS.map(([k, l]) => ({ k, l, n: live.filter(o => o[k] !== "" && o[k] !== null && o[k] !== undefined).length }));
+  const noContract = live.filter(o => !o.contract), noDue = live.filter(o => !o.due);
+  const rows = PTO.objectRows(raw, today).filter(r => inS(r.name));
+  const over = rows.filter(r => liveSet.has(r.name) && num(r.sum) > 0 && r.doneAll > +r.sum);
+  const note = (raw.notes || []).find(n => n.month === prev) || null;
+  return { today, cur, prev, planM, live, objs, hasRep, rep, stOf, planOf, planned, noPlan, prevKs, prevPlan, prevFact, needFact, factClosed, factSent, factNoKs,
+    pending, rework, unsigned, unsignedOld, gar, garOver, fill, noContract, noDue, rows, over, note, eks };
+};
+
+/** «Требует внимания» — до 6 пунктов, только реальные проблемы. */
+WD.attention = function (C) {
+  const A = [], M = C.live.length, mln = v => U.mln(v);
+  const pm = mlow(C.prev), pl = mlow(C.planM);
+  if (C.hasRep) {
+    const nc = C.needFact.length - C.factClosed.length;
+    if (nc > 0) A.push({ c: "bad", t: PTO.MN[+C.prev.slice(5) - 1] + " не закрыт", s: "Факт согласован по " + C.factClosed.length + " из " + C.needFact.length + " объектов · КС внесено " + C.prevKs.length + " на " + mln(C.prevFact) + " млн при плане " + mln(C.prevPlan) + " млн", v: nc, vs: "не согласовано", go: "rep" });
+  } else if (C.factNoKs.length) {
+    A.push({ c: "bad", t: PTO.MN[+C.prev.slice(5) - 1] + " не закрыт", s: "По " + C.factNoKs.length + " из " + M + " объектов с планом нет согласованных КС · принято " + mln(C.prevFact) + " из " + mln(C.prevPlan) + " млн", v: C.factNoKs.length, vs: "объектов" });
+  }
+  if (M && C.planned.length < M) A.push({ c: C.planned.length / M < .5 ? "bad" : "warn", t: "Планы на " + pl + (C.hasRep ? " поданы не все" : " согласованы не все"), s: (C.hasRep ? "Подано" : "Согласовано") + " по " + C.planned.length + " из " + M + " объектов в работе", v: C.planned.length + "/" + M, go: "plan" });
+  if (C.pending.length) { const o = C.pending[0], d = WD.days(o.sentAt); A.push({ c: d >= 3 ? "bad" : "warn", t: "Отчёты ждут проверки начальника ПТО", s: o.sentAt ? "Самый ранний отправлен " + WD.dm(o.sentAt) + ", ждёт " + plural(d, "день", "дня", "дней") : "", v: C.pending.length, vs: "на проверке", go: "queue" }); }
+  if (C.unsigned.length) { const s = C.unsigned.reduce((a, k) => a + num(k.ks2), 0); A.push({ c: C.unsignedOld.length ? "warn" : "info", t: "КС не подписаны заказчиком", s: plural(C.unsigned.length, "КС", "КС", "КС") + " на " + mln(s) + " млн" + (C.unsignedOld.length ? " · дольше 30 дней — " + C.unsignedOld.length : ""), v: mln(s), vs: "млн", go: "ks" }); }
+  if (C.gar.length) { const s = C.gar.reduce((a, g) => a + num(g.sum), 0), big = C.gar.slice().sort((a, b) => num(b.sum) - num(a.sum))[0]; A.push({ c: C.garOver.length ? "warn" : "info", t: "Гарантийные удержания к возврату", s: plural(C.gar.length, "позиция", "позиции", "позиций") + (C.garOver.length ? ", срок прошёл у " + C.garOver.length : "") + " · крупнейшая — " + big.obj, v: mln(s), vs: "млн", go: "gar" }); }
+  if (C.noContract.length || C.over.length) A.push({ c: C.over.length ? "warn" : "info", t: "Пробелы договорных данных", s: [C.noContract.length ? "Нет № договора у " + C.noContract.length + " из " + M : "", C.noDue.length ? "нет срока окончания у " + C.noDue.length : "", C.over.length ? "выполнено больше договора — " + C.over.length : ""].filter(Boolean).join(" · "), v: C.noContract.length, vs: "без договора", go: "obj" });
+  return A.slice(0, 6);
+};
+
+/** Светофор объектов в работе за месяц m (факт КС-2 к плану). */
+WD.risk = function (C, m) {
+  const ord = { bad: 0, warn: 1, info: 2, ok: 3 };
+  const R = C.live.map(o => {
+    const p = C.planOf(o.name, m), f = C.eks.filter(k => k.obj === o.name && k.month === m).reduce((a, k) => a + num(k.ks2), 0), pc = p ? f / p : null;
+    const ksU = C.unsigned.filter(k => k.obj === o.name).length, ov = C.over.some(r => r.name === o.name);
+    let c = "ok", why = "в графике";
+    if (pc !== null && pc < .7) { c = "bad"; why = "выполнено " + U.pct(pc) + " плана"; }
+    else if (pc !== null && pc < .9) { c = "warn"; why = "выполнено " + U.pct(pc) + " плана"; }
+    else if (!p && !f) { c = "info"; why = "нет плана и факта"; }
+    else if (!p && f) { why = "факт без плана"; }
+    if (ov && c !== "bad") { c = c === "ok" || c === "info" ? "warn" : c; why += " · выполнено больше договора"; }
+    if (ksU && c === "ok") { c = "warn"; why = ksU + " КС без подписи"; }
+    else if (ksU) why += " · " + ksU + " КС без подписи";
+    return { o, p, f, pc, c, why };
+  });
+  R.sort((a, b) => ord[a.c] - ord[b.c] || (b.p - b.f) - (a.p - a.f) || a.o.name.localeCompare(b.o.name, "ru"));
+  return R;
+};
+
+/** Строка списка: {c, t, s, v, vs, links:[{t, on}], on}. */
+WD.item = function (x) {
+  const e = U.el(x.on ? "button" : "div", "wd-i " + (x.c || ""));
+  if (x.on) { e.type = "button"; e.onclick = ev => { if (!ev.target.closest(".wd-lk")) x.on(); }; }
+  const t = U.el("div", "t"); t.appendChild(U.el("b", null, x.t)); if (x.s) t.appendChild(U.el("span", null, x.s)); e.appendChild(t);
+  const v = U.el("div", "v"); if (x.v !== undefined && x.v !== null && x.v !== "") { v.appendChild(document.createTextNode(String(x.v))); if (x.vs) v.appendChild(U.el("small", null, x.vs)); } e.appendChild(v);
+  if (x.links && x.links.length) { const l = U.el("div", "lk"); x.links.forEach(k => { const b = U.el("span", "wd-lk", k.t); b.setAttribute("role", "button"); b.tabIndex = 0; b.onclick = ev => { ev.stopPropagation(); k.on(); }; b.onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); k.on(); } }; l.appendChild(b); }); e.appendChild(l); }
+  return e;
+};
+WD.head = function (title, cnt, right) {
+  const h = U.el("div", "wd-hd"), t = U.el("div", "secttl", title); if (cnt) t.appendChild(U.el("span", "wd-cnt", " " + cnt)); h.appendChild(t); if (right) h.appendChild(right); return h;
+};
+
+/** Кнопка «Выгрузить» с меню. items: [{g:"Заголовок"} | {t:"PDF", a:{kind, format, ...}}]; base() — общие параметры вызова. */
+let OPEN = null;
+document.addEventListener("click", e => { if (OPEN && !OPEN.contains(e.target)) { OPEN.querySelector(".wd-menu").hidden = true; OPEN = null; } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && OPEN) { OPEN.querySelector(".wd-menu").hidden = true; OPEN = null; } });
+WD.exportBtn = function (items, base, msg, label) {
+  const w = U.el("div", "wd-exp"), b = U.el("button", "btn small", label || "Выгрузить");
+  b.type = "button"; b.setAttribute("aria-haspopup", "true");
+  const m = U.el("div", "wd-menu"); m.hidden = true; m.setAttribute("role", "menu");
+  items.forEach(x => {
+    if (x.g) { m.appendChild(U.el("div", "g", x.g)); return; }
+    const i = U.el("button", null, x.t); i.type = "button"; i.setAttribute("role", "menuitem");
+    i.onclick = () => { m.hidden = true; OPEN = null; WD.runExport(Object.assign(base(), x.a), msg); };
+    m.appendChild(i);
+  });
+  b.onclick = () => {
+    const show = m.hidden; if (OPEN && OPEN !== w) OPEN.querySelector(".wd-menu").hidden = true;
+    m.hidden = !show; OPEN = show ? w : null;
+    if (show) { m.style.left = ""; m.style.right = "0"; const r = m.getBoundingClientRect(); if (r.left < 8) { m.style.right = "auto"; m.style.left = "0"; } }
+  };
+  w.appendChild(b); w.appendChild(m); return w;
+};
+/** Вызов модуля выгрузки — синхронно в обработчике нажатия (Safari на iPhone блокирует окна после await). */
+WD.runExport = function (args, msg) {
+  const E = root.PTOExport;
+  if (!E || typeof E.run !== "function") { msg("Модуль выгрузки не загружен", "bad", 4000); return; }
+  let p;
+  try { p = E.run(args); } catch (e) { msg("Не удалось выгрузить: " + (e && e.message || e), "bad", 5000); return; }
+  msg("Готовлю файл…", "", 0);
+  Promise.resolve(p).then(r => msg("Файл готов" + (r && r.filename ? ": " + r.filename : ""), "okb", 3000), e => msg("Не удалось выгрузить: " + (e && e.message || e), "bad", 6000));
+};
+root.WD = WD;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
 <script>
 (function(){
 "use strict";
@@ -1490,8 +1695,64 @@ function kpiSettings(K){
   if(!can)sec.appendChild(el("div","hint","В демонстрации сохранить нельзя — настройки сохраняются при открытии страницы по ссылке руководителя."));
   return sec;
 }
+/* «А + светофор»: что требует внимания и объекты по риску — сверху сводки, считается из RAW */
+let wdAll=false;
+function wdMsg(t,cls,ms){status(t,cls);clearTimeout(wdMsg.t);if(ms)wdMsg.t=setTimeout(()=>status(""),ms);}
+/* столбцы план/факт с подписями «250,5 млн»; размер SVG = размер карточки, поэтому шрифт не масштабируется */
+function wdChart(host,cm){
+  const NS="http://www.w3.org/2000/svg",mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  const W=Math.max(260,Math.round(host.clientWidth)),H=Math.max(220,Math.round(host.clientHeight));
+  const n=cm.length,L=34,B=22,bw=(W-L)/n,w=Math.max(3,bw*.36),both=w>=13,FS=12;
+  const lab=v=>U.mln(v)+" млн",LH=Math.round(FS*0.6*("000,0 млн".length))+8;
+  const vals=cm.flatMap(x=>[x.plan||0,x.fact||0]),m0=Math.max(1,...vals),st0=Math.pow(10,Math.floor(Math.log10(m0/4))),stp=[1,2,2.5,5,10].map(k=>k*st0).find(v=>v*4>=m0),mx=stp*4;
+  const T=LH,y=v=>T+(H-T-B)*(1-v/mx),svg=mk("svg",{width:W,height:H,viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"План и факт по месяцам"});
+  for(let i=0;i<=4;i++){const v=mx*i/4,yy=y(v);svg.appendChild(mk("line",{x1:L,x2:W,y1:yy,y2:yy,class:"grid"}));const t=mk("text",{x:L-4,y:yy+4,"text-anchor":"end",class:"tick"});t.textContent=String(Math.round(v/1e5)/10).replace(".",",");svg.appendChild(t);}
+  const pc=css("--c-plan"),fc=css("--c-fact");
+  cm.forEach((x,i)=>{const x0=L+i*bw+(bw-2*w-2)/2;
+    [[x.plan,pc,0,"План"],[x.fact,fc,1,"Факт"]].forEach(([v,c,j,nm])=>{if(v==null)return;const xx=x0+j*(w+2),yy=y(v||0);
+      const r=mk("rect",{x:xx,y:yy,width:w,height:Math.max(0,H-B-yy),fill:c,rx:2});const tt=mk("title",{});tt.textContent=PTO.monthLabel(x.m)+" · "+nm+" "+lab(v||0);r.appendChild(tt);svg.appendChild(r);
+      if(v>0&&(both||j===1)){const cx=xx+w/2+FS*.36,t=mk("text",{x:cx,y:yy-4,transform:"rotate(-90 "+cx+" "+(yy-4)+")",class:"wd-vl"});t.textContent=lab(v);svg.appendChild(t);}});
+    const t=mk("text",{x:L+i*bw+bw/2,y:H-6,"text-anchor":"middle",class:"tick"});t.textContent=x.label;svg.appendChild(t);});
+  host.innerHTML="";host.appendChild(svg);
+}
+function drawWd(){
+  const out=$("wd-sum");out.innerHTML="";const today=U.todayISO();
+  let C;try{C=WD.calc(RAW,today);}catch(e){console.error(e);return;}
+  const exp=WD.exportBtn([{g:"Планы на "+WD.mlow(C.planM)},{t:"Планы · PDF",a:{kind:"plan",format:"pdf"}},{t:"Планы · Excel",a:{kind:"plan",format:"xlsx"}},
+    {g:"Полный отчёт ПТО"},{t:"Полный отчёт · PDF",a:{kind:"full",format:"pdf"}},{t:"Полный отчёт · Excel",a:{kind:"full",format:"xlsx"}}],
+    ()=>({planMonth:C.planM,raw:RAW,scope:null,onlyApproved:true,user:{name:"Руководитель",role:"dir"}}),wdMsg);
+  const A=WD.attention(C);
+  out.appendChild(WD.head("Требует внимания",A.length?WD.plural(A.length,"пункт","пункта","пунктов"):"",exp));
+  const go={ks:()=>show("ks"),gar:()=>show("ks"),obj:()=>show("obj"),plan:()=>show("obj")};
+  const al=el("div","wd-al");
+  if(!A.length)al.appendChild(WD.item({c:"ok",t:"Срочных вопросов нет",s:"Прошлый месяц закрыт, планы поданы, КС подписаны"}));
+  A.forEach(x=>al.appendChild(WD.item(Object.assign({},x,{on:go[x.go]||null}))));out.appendChild(al);
+  const rm=(()=>{const lk=(RAW.ks||[]).filter(k=>k.month&&k.month<=C.prev).map(k=>k.month).sort().pop();return lk||C.prev;})();
+  const R=WD.risk(C,rm),cnt=c=>R.filter(r=>r.c===c).length;
+  const dots=el("span","wd-dots");[["bad","красный"],["warn","жёлтый"],["info","синий"],["ok","зелёный"]].forEach(([c,t])=>{const i=el("i",c,String(cnt(c)));i.title=t;dots.appendChild(i);});
+  const h=WD.head("Объекты в работе по риску · "+WD.mlow(rm),"",dots);out.appendChild(h);
+  const rl=el("div","wd-al wd-risk"+(wdAll?"":" cut"));
+  R.forEach(r=>rl.appendChild(WD.item({c:r.c,t:r.o.name,s:[r.o.resp,r.why].filter(Boolean).join(" · "),v:r.p||r.f?U.mln(r.f)+" / "+U.mln(r.p):"—",vs:"факт / план, млн"})));
+  out.appendChild(rl);
+  if(R.length>8&&!wdAll){const b=el("button","btn small wd-more","Показать все ("+R.length+")");b.type="button";b.onclick=()=>{wdAll=true;rl.classList.remove("cut");b.remove();};out.appendChild(b);}
+  out.appendChild(el("div","hint","Красный — меньше 70% плана, жёлтый — 70–89% или КС без подписи, синий — нет плана и факта, зелёный — в графике. "+(C.hasRep?"":"Учтены только согласованные начальником ПТО отчёты.")));
+  // график план/факт по месяцам и отставание за месяц — карточки одной высоты, график тянется на всю высоту
+  const g2=el("div","grid2 wd-g2");out.appendChild(g2);
+  const c1=el("section","card wd-cc");c1.appendChild(el("h2",null,"План и факт по месяцам "+M.year+", млн руб"));const ch=el("div","wd-ch");c1.appendChild(ch);
+  const lg=el("div","wd-lg");[["План","--c-plan"],["Факт КС-2","--c-fact"]].forEach(([t,v])=>{const sp=el("span");const i=el("i");i.style.background=css(v);sp.appendChild(i);sp.appendChild(document.createTextNode(t));lg.appendChild(sp);});c1.appendChild(lg);g2.appendChild(c1);
+  const lag=R.filter(r=>r.p>0&&r.f<r.p).sort((a,b)=>(a.f-a.p)-(b.f-b.p)).slice(0,5);
+  const c2=el("section","card");const h2=el("h2");h2.appendChild(el("span",null,"Отставание за "+WD.mlow(rm)));h2.appendChild(el("span",null,"топ-5"));c2.appendChild(h2);
+  if(!lag.length)c2.appendChild(el("div","empty","Отставания от плана нет."));
+  else{const tw=el("div","tablewrap"),t=el("table","t wd-t");t.innerHTML="<thead><tr><th>Объект</th><th>План</th><th>Факт</th><th>Откл.</th></tr></thead>";const tb=el("tbody");
+    lag.forEach(r=>{const tr=el("tr"),n=el("td");n.appendChild(document.createTextNode(r.o.name));if(r.o.resp)n.appendChild(el("small",null,r.o.resp));tr.appendChild(n);
+      tr.appendChild(el("td","n",U.mln(r.p)));tr.appendChild(el("td","n",U.mln(r.f)));tr.appendChild(el("td","n bad",U.mln(r.f-r.p)));tb.appendChild(tr);});
+    t.appendChild(tb);tw.appendChild(t);c2.appendChild(tw);c2.appendChild(el("div","hint","млн руб · факт — КС-2 за "+WD.mlow(rm)));}
+  g2.appendChild(c2);
+  wdChart(ch,M.chartMonths);
+}
 function drawSum(){
   const m=M,mo=m.money;
+  drawWd();
   let h=$("t-per");h.innerHTML="";
   tile(h,m.week?"План месяца":"План за период",M_(m.plan),"млн",[m.week?"на неделю план не задаётся":{v:String(m.objPlanned)},m.week?"":"объектов с планом"].filter(Boolean),"",R_(m.plan));
   tile(h,m.factLabel,M_(m.fact),"млн",m.week?["факт месяца всего",{v:M_(m.factMonth)+" млн"}]:["к пр. периоду",{v:m.prevChange===null?"—":(m.prevChange>0?"+":"")+U.pct(m.prevChange,0),cls:m.prevChange===null?"":(m.prevChange<0?"bad":"ok")}],"",R_(m.fact));

@@ -615,7 +615,75 @@ section.card,.mycard,details.how{box-shadow:0 2px 10px rgba(20,40,20,.08)}
 .obb-t input.ch{outline:2px solid var(--warn)}
 .obb-t td.obb-rem{font-family:var(--f-num);font-weight:600;white-space:nowrap}
 .obb-t td.obb-rem.bad{color:var(--bad)}
+/* рабочие столы 2.1: «Требует внимания», светофор, очередь, выгрузка */
+.wd-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 6px;min-height:36px}
+.wd-hd .secttl{margin:0;min-width:0}
+.wd-cnt{font-size:12px;letter-spacing:0;text-transform:none;font-weight:400}
+.wd-al{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:6px}
+.wd-al.one{grid-template-columns:1fr}
+.wd-i{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:7px 10px;font:14px/1.3 var(--f-ui);color:var(--fg);text-align:left;width:100%;min-width:0;margin:0}
+button.wd-i{cursor:pointer}button.wd-i:hover{background:var(--sunk)}
+.wd-i.bad{border-left-color:var(--bad)}.wd-i.warn{border-left-color:var(--warn)}.wd-i.info{border-left-color:var(--c-plan)}.wd-i.ok{border-left-color:var(--ok)}
+.wd-i .t{min-width:0}.wd-i .t b{display:block;font-weight:600;overflow-wrap:anywhere}
+.wd-i .t span{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.wd-i .v{font-family:var(--f-num);font-weight:600;font-size:15px;text-align:right;white-space:nowrap}
+.wd-i.bad .v{color:var(--bad)}.wd-i.warn .v{color:var(--warn)}
+.wd-i .v small{display:block;font:11px var(--f-ui);color:var(--muted)}
+.wd-i .lk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.wd-lk{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:13px/1.2 var(--f-ui);border-radius:6px;padding:4px 8px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.wd-lk:hover{border-color:var(--accent)}
+.wd-i .btn{min-height:32px;font-size:13px;padding:0 10px}
+.wd-dots{font-size:12px;letter-spacing:0;text-transform:none;font-weight:600}
+.wd-dots i{font-style:normal;margin-left:8px;white-space:nowrap}
+.wd-dots i::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:currentColor;vertical-align:0}
+.wd-dots .bad{color:var(--bad)}.wd-dots .warn{color:var(--warn)}.wd-dots .info{color:var(--c-plan)}.wd-dots .ok{color:var(--ok)}
+.wd-more{margin-top:6px}
+@media (max-width:600px){.wd-risk.cut>.wd-i:nth-child(n+9){display:none}}
+@media (min-width:601px){.wd-risk+.wd-more{display:none}}
+.wd-q>.wd-i:nth-child(n+6){display:none}.wd-q.all>.wd-i{display:grid}
+/* меню выгрузки */
+.wd-exp{position:relative;display:inline-block;flex:0 0 auto;text-transform:none;letter-spacing:0;font-weight:400}
+section.card h2{align-items:center}
+.wd-exp>.btn{white-space:nowrap}
+.wd-exp>.btn::after{content:" ▾";font-size:11px}
+.wd-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:9;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);min-width:220px;max-width:calc(100vw - 32px);padding:4px}
+.wd-menu .g{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:6px 10px 2px;font-weight:600}
+.wd-menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--fg);font:14px var(--f-ui);padding:8px 10px;border-radius:6px;cursor:pointer;min-height:36px}
+.wd-menu button:hover{background:var(--sunk)}
+.wd-tb{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+/* рабочий стол начальника ПТО */
+.wd-tiles .tile small{min-height:0}
+.wd-tiles .tile b{font-size:20px}
+table.wd-t td,table.wd-t th{padding:6px 8px;font-size:13px}
+table.wd-t td:first-child{white-space:nowrap}
+@media (max-width:600px){table.wd-t .hm{display:none}table.wd-t td:first-child{white-space:normal}}
+.wd-fill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;font-size:13px;margin:5px 0}
+.wd-fill .bar{grid-column:1/-1;margin-top:2px}
+.wd-fill .bar.wd-lo i{background:var(--warn)}
+.wd-fill span:last-of-type{font-family:var(--f-num);color:var(--muted)}
+.wd-note{white-space:pre-wrap;background:var(--sunk);border-radius:8px;padding:8px 10px;font-size:14px;border-left:4px solid var(--accent)}
+.wd-note.empty{border-left-color:var(--warn);color:var(--muted)}
+button.tile.wd-tb1{border:0;text-align:left;font:inherit;color:var(--fg);width:100%;cursor:pointer;margin:0}
+button.tile.wd-tb1:hover{outline:1px solid var(--accent)}
+.wd-tiles .tile b.bad{color:var(--bad)}.wd-tiles .tile b.warn{color:var(--warn)}
+table.wd-t td.bad{color:var(--bad);font-weight:600}table.wd-t td.warn{color:var(--warn);font-weight:600}
+#my-todo .wd-hd{margin-top:0}
+@media (min-width:601px){.wd-q .wd-i{grid-template-columns:minmax(0,1fr) auto auto}.wd-q .wd-i .lk{grid-column:3;grid-row:1;margin:0}}
+@media (max-width:600px){.wd-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.wd-tiles .tile{padding:8px 10px}.wd-q .wd-i .t{grid-row:1/3}.wd-q .wd-i .lk{grid-column:2;grid-row:2;justify-self:end;margin:0}}
+@media (min-width:901px){.wd-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* график на сводке руководителя */
+.wd-g2{margin-top:4px}
+.wd-g2>section.card{display:flex;flex-direction:column}
+.wd-cc .wd-ch{position:relative;flex:1 1 auto;min-height:240px}
+.wd-cc .wd-ch svg{position:absolute;inset:0;display:block}
+.wd-ch .grid{stroke:var(--line);stroke-width:1;opacity:.7}
+.wd-ch .tick{font:12px var(--f-ui);fill:var(--muted)}
+.wd-ch .wd-vl{font:600 12px var(--f-num);fill:var(--fg)}
+.wd-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin-top:6px}
+.wd-lg span{display:inline-flex;align-items:center;gap:6px}.wd-lg i{display:inline-block;width:11px;height:11px;border-radius:2px}
+table.wd-t td small{display:block;color:var(--muted);font-size:11px}
 </style>
+<script src="pto-export.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="hin">
@@ -624,6 +692,7 @@ section.card,.mycard,details.how{box-shadow:0 2px 10px rgba(20,40,20,.08)}
       <img src="data:image/jpeg;base64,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" alt="Группа компаний КРАШМАШ" width="120" height="48">
     </div>
     <nav class="tabs" role="tablist">
+      <button role="tab" id="tab-desk" aria-selected="false" data-v="desk" hidden>Рабочий стол</button>
       <button role="tab" id="tab-my" aria-selected="true" data-v="my">Мои объекты</button>
       <button role="tab" id="tab-rep" aria-selected="false" data-v="rep">Отчёты</button>
       <button role="tab" id="tab-kpi" aria-selected="false" data-v="kpi">KPI</button>
@@ -656,7 +725,11 @@ section.card,.mycard,details.how{box-shadow:0 2px 10px rgba(20,40,20,.08)}
 
   <!-- ОТЧЁТЫ -->
   <!-- МОИ ОБЪЕКТЫ: договор, сроки, план/факт, рапорты прорабов -->
+  <!-- РАБОЧИЙ СТОЛ начальника ПТО: очередь проверки, специалисты, договорные данные -->
+  <div id="v-desk" hidden><div id="dk-out"></div></div>
+
   <div id="v-my" hidden>
+    <div id="my-todo"></div>
     <section class="card">
       <div class="toolbar">
         <label class="f">Объект<select id="my-o"></select></label>
@@ -1574,6 +1647,150 @@ U.look = function (btn, opts) {
 root.U = U;
 })(window);
 </script>
+<script>/* Рабочие столы 2.1: расчёты «Требует внимания», риски объектов, очередь проверки, кнопки «Выгрузить». Всё считается в браузере из RAW. */
+(function (root) {
+"use strict";
+const WD = {};
+const num = v => (v === null || v === undefined || v === "" || isNaN(v)) ? 0 : +v;
+const mlow = m => PTO.MN[+m.slice(5, 7) - 1].toLowerCase();
+WD.mlow = mlow;
+WD.esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+WD.days = iso => { if (!iso) return null; const d = new Date(iso); if (isNaN(d)) return null; const a = new Date(d.getFullYear(), d.getMonth(), d.getDate()), b = new Date(); b.setHours(0, 0, 0, 0); return Math.max(0, Math.round((b - a) / 864e5)); };   // в календарных днях
+WD.dm = iso => { if (!iso) return ""; const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" }); };
+const SENT = "На проверке", RET = "На доработке", OK = "Согласован";
+WD.ST = { SENT, RET, OK };
+const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return n + " " + (m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); };
+WD.plural = plural;
+
+/** Общий расчёт для всех рабочих столов. opt.scope — список объектов (специалист), иначе весь отдел. */
+WD.calc = function (raw, today, opt) {
+  opt = opt || {};
+  const cur = today.slice(0, 7), prev = PTO.addM(cur, -1);
+  const planM = +today.slice(8, 10) >= 20 ? PTO.addM(cur, 1) : cur;      // с 20-го числа ждём планы уже на следующий месяц
+  const scope = opt.scope ? new Set(opt.scope) : null, inS = name => !scope || scope.has(name);
+  const objs = (raw.objects || []).filter(o => inS(o.name));
+  const live = objs.filter(o => o.status !== "Завершён" && o.status !== "Приостановлен");
+  const liveSet = new Set(live.map(o => o.name));
+  const reports = (raw.reports || []).filter(r => inS(r.obj));
+  const hasRep = (raw.reports || []).length > 0;
+  const rep = {}; reports.forEach(r => { rep[r.type + "|" + r.obj + "|" + r.month] = r; });
+  const stOf = (type, obj, m) => (rep[type + "|" + obj + "|" + m] || {}).status || "Черновик";
+  const plan = (raw.plan || []).filter(p => inS(p.obj)), ks = (raw.ks || []).filter(k => inS(k.obj));
+  const by = PTO.index(raw), eks = ks.map(k => PTO.enrichKs(k, by));
+  const planOf = (obj, m) => { const p = plan.find(x => x.obj === obj && x.month === m); return p ? num(p.sum) : 0; };
+  // планы на месяц planM: подан = отправлен или согласован; без отчётов (сводка руководителя) — есть согласованный план
+  const planDone = o => hasRep ? [SENT, OK].includes(stOf("plan", o.name, planM)) : plan.some(p => p.obj === o.name && p.month === planM);
+  const planned = live.filter(planDone), noPlan = live.filter(o => !planDone(o));
+  // прошлый месяц
+  const prevKs = eks.filter(k => k.month === prev), prevPlan = live.reduce((a, o) => a + planOf(o.name, prev), 0);
+  const prevFact = prevKs.reduce((a, k) => a + num(k.ks2), 0);
+  const needFact = live.filter(o => planOf(o.name, prev) > 0 || prevKs.some(k => k.obj === o.name) || (rep["fact|" + o.name + "|" + prev]));
+  const factClosed = needFact.filter(o => stOf("fact", o.name, prev) === OK);
+  const factSent = needFact.filter(o => [SENT, OK].includes(stOf("fact", o.name, prev)));
+  const factNoKs = live.filter(o => planOf(o.name, prev) > 0 && !prevKs.some(k => k.obj === o.name));
+  // отчёты
+  const pending = reports.filter(r => r.status === SENT).sort((a, b) => String(a.sentAt || "9").localeCompare(String(b.sentAt || "9")));
+  const rework = reports.filter(r => r.status === RET);
+  // КС без подписи заказчика (на согласовании и согласованные, не подписанные)
+  const unsigned = eks.filter(k => num(k.ks2) && (k.st === "review" || k.st === "agreed"));
+  const unsignedOld = unsigned.filter(k => k.wdate && PTO.addDays(k.wdate, 30) < today);
+  const gar = (raw.gar || []).filter(g => inS(g.obj) && g.status !== "Оплачена" && num(g.sum));
+  const garOver = gar.filter(g => g.due && g.due < today);
+  // договорные данные
+  const FIELDS = [["contract", "№ договора"], ["contractDate", "Дата договора"], ["start", "Начало по договору"], ["due", "Срок окончания"], ["sum0", "Сумма без ДС"], ["fm", "Прораб"]];
+  const fill = FIELDS.map(([k, l]) => ({ k, l, n: live.filter(o => o[k] !== "" && o[k] !== null && o[k] !== undefined).length }));
+  const noContract = live.filter(o => !o.contract), noDue = live.filter(o => !o.due);
+  const rows = PTO.objectRows(raw, today).filter(r => inS(r.name));
+  const over = rows.filter(r => liveSet.has(r.name) && num(r.sum) > 0 && r.doneAll > +r.sum);
+  const note = (raw.notes || []).find(n => n.month === prev) || null;
+  return { today, cur, prev, planM, live, objs, hasRep, rep, stOf, planOf, planned, noPlan, prevKs, prevPlan, prevFact, needFact, factClosed, factSent, factNoKs,
+    pending, rework, unsigned, unsignedOld, gar, garOver, fill, noContract, noDue, rows, over, note, eks };
+};
+
+/** «Требует внимания» — до 6 пунктов, только реальные проблемы. */
+WD.attention = function (C) {
+  const A = [], M = C.live.length, mln = v => U.mln(v);
+  const pm = mlow(C.prev), pl = mlow(C.planM);
+  if (C.hasRep) {
+    const nc = C.needFact.length - C.factClosed.length;
+    if (nc > 0) A.push({ c: "bad", t: PTO.MN[+C.prev.slice(5) - 1] + " не закрыт", s: "Факт согласован по " + C.factClosed.length + " из " + C.needFact.length + " объектов · КС внесено " + C.prevKs.length + " на " + mln(C.prevFact) + " млн при плане " + mln(C.prevPlan) + " млн", v: nc, vs: "не согласовано", go: "rep" });
+  } else if (C.factNoKs.length) {
+    A.push({ c: "bad", t: PTO.MN[+C.prev.slice(5) - 1] + " не закрыт", s: "По " + C.factNoKs.length + " из " + M + " объектов с планом нет согласованных КС · принято " + mln(C.prevFact) + " из " + mln(C.prevPlan) + " млн", v: C.factNoKs.length, vs: "объектов" });
+  }
+  if (M && C.planned.length < M) A.push({ c: C.planned.length / M < .5 ? "bad" : "warn", t: "Планы на " + pl + (C.hasRep ? " поданы не все" : " согласованы не все"), s: (C.hasRep ? "Подано" : "Согласовано") + " по " + C.planned.length + " из " + M + " объектов в работе", v: C.planned.length + "/" + M, go: "plan" });
+  if (C.pending.length) { const o = C.pending[0], d = WD.days(o.sentAt); A.push({ c: d >= 3 ? "bad" : "warn", t: "Отчёты ждут проверки начальника ПТО", s: o.sentAt ? "Самый ранний отправлен " + WD.dm(o.sentAt) + ", ждёт " + plural(d, "день", "дня", "дней") : "", v: C.pending.length, vs: "на проверке", go: "queue" }); }
+  if (C.unsigned.length) { const s = C.unsigned.reduce((a, k) => a + num(k.ks2), 0); A.push({ c: C.unsignedOld.length ? "warn" : "info", t: "КС не подписаны заказчиком", s: plural(C.unsigned.length, "КС", "КС", "КС") + " на " + mln(s) + " млн" + (C.unsignedOld.length ? " · дольше 30 дней — " + C.unsignedOld.length : ""), v: mln(s), vs: "млн", go: "ks" }); }
+  if (C.gar.length) { const s = C.gar.reduce((a, g) => a + num(g.sum), 0), big = C.gar.slice().sort((a, b) => num(b.sum) - num(a.sum))[0]; A.push({ c: C.garOver.length ? "warn" : "info", t: "Гарантийные удержания к возврату", s: plural(C.gar.length, "позиция", "позиции", "позиций") + (C.garOver.length ? ", срок прошёл у " + C.garOver.length : "") + " · крупнейшая — " + big.obj, v: mln(s), vs: "млн", go: "gar" }); }
+  if (C.noContract.length || C.over.length) A.push({ c: C.over.length ? "warn" : "info", t: "Пробелы договорных данных", s: [C.noContract.length ? "Нет № договора у " + C.noContract.length + " из " + M : "", C.noDue.length ? "нет срока окончания у " + C.noDue.length : "", C.over.length ? "выполнено больше договора — " + C.over.length : ""].filter(Boolean).join(" · "), v: C.noContract.length, vs: "без договора", go: "obj" });
+  return A.slice(0, 6);
+};
+
+/** Светофор объектов в работе за месяц m (факт КС-2 к плану). */
+WD.risk = function (C, m) {
+  const ord = { bad: 0, warn: 1, info: 2, ok: 3 };
+  const R = C.live.map(o => {
+    const p = C.planOf(o.name, m), f = C.eks.filter(k => k.obj === o.name && k.month === m).reduce((a, k) => a + num(k.ks2), 0), pc = p ? f / p : null;
+    const ksU = C.unsigned.filter(k => k.obj === o.name).length, ov = C.over.some(r => r.name === o.name);
+    let c = "ok", why = "в графике";
+    if (pc !== null && pc < .7) { c = "bad"; why = "выполнено " + U.pct(pc) + " плана"; }
+    else if (pc !== null && pc < .9) { c = "warn"; why = "выполнено " + U.pct(pc) + " плана"; }
+    else if (!p && !f) { c = "info"; why = "нет плана и факта"; }
+    else if (!p && f) { why = "факт без плана"; }
+    if (ov && c !== "bad") { c = c === "ok" || c === "info" ? "warn" : c; why += " · выполнено больше договора"; }
+    if (ksU && c === "ok") { c = "warn"; why = ksU + " КС без подписи"; }
+    else if (ksU) why += " · " + ksU + " КС без подписи";
+    return { o, p, f, pc, c, why };
+  });
+  R.sort((a, b) => ord[a.c] - ord[b.c] || (b.p - b.f) - (a.p - a.f) || a.o.name.localeCompare(b.o.name, "ru"));
+  return R;
+};
+
+/** Строка списка: {c, t, s, v, vs, links:[{t, on}], on}. */
+WD.item = function (x) {
+  const e = U.el(x.on ? "button" : "div", "wd-i " + (x.c || ""));
+  if (x.on) { e.type = "button"; e.onclick = ev => { if (!ev.target.closest(".wd-lk")) x.on(); }; }
+  const t = U.el("div", "t"); t.appendChild(U.el("b", null, x.t)); if (x.s) t.appendChild(U.el("span", null, x.s)); e.appendChild(t);
+  const v = U.el("div", "v"); if (x.v !== undefined && x.v !== null && x.v !== "") { v.appendChild(document.createTextNode(String(x.v))); if (x.vs) v.appendChild(U.el("small", null, x.vs)); } e.appendChild(v);
+  if (x.links && x.links.length) { const l = U.el("div", "lk"); x.links.forEach(k => { const b = U.el("span", "wd-lk", k.t); b.setAttribute("role", "button"); b.tabIndex = 0; b.onclick = ev => { ev.stopPropagation(); k.on(); }; b.onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); k.on(); } }; l.appendChild(b); }); e.appendChild(l); }
+  return e;
+};
+WD.head = function (title, cnt, right) {
+  const h = U.el("div", "wd-hd"), t = U.el("div", "secttl", title); if (cnt) t.appendChild(U.el("span", "wd-cnt", " " + cnt)); h.appendChild(t); if (right) h.appendChild(right); return h;
+};
+
+/** Кнопка «Выгрузить» с меню. items: [{g:"Заголовок"} | {t:"PDF", a:{kind, format, ...}}]; base() — общие параметры вызова. */
+let OPEN = null;
+document.addEventListener("click", e => { if (OPEN && !OPEN.contains(e.target)) { OPEN.querySelector(".wd-menu").hidden = true; OPEN = null; } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && OPEN) { OPEN.querySelector(".wd-menu").hidden = true; OPEN = null; } });
+WD.exportBtn = function (items, base, msg, label) {
+  const w = U.el("div", "wd-exp"), b = U.el("button", "btn small", label || "Выгрузить");
+  b.type = "button"; b.setAttribute("aria-haspopup", "true");
+  const m = U.el("div", "wd-menu"); m.hidden = true; m.setAttribute("role", "menu");
+  items.forEach(x => {
+    if (x.g) { m.appendChild(U.el("div", "g", x.g)); return; }
+    const i = U.el("button", null, x.t); i.type = "button"; i.setAttribute("role", "menuitem");
+    i.onclick = () => { m.hidden = true; OPEN = null; WD.runExport(Object.assign(base(), x.a), msg); };
+    m.appendChild(i);
+  });
+  b.onclick = () => {
+    const show = m.hidden; if (OPEN && OPEN !== w) OPEN.querySelector(".wd-menu").hidden = true;
+    m.hidden = !show; OPEN = show ? w : null;
+    if (show) { m.style.left = ""; m.style.right = "0"; const r = m.getBoundingClientRect(); if (r.left < 8) { m.style.right = "auto"; m.style.left = "0"; } }
+  };
+  w.appendChild(b); w.appendChild(m); return w;
+};
+/** Вызов модуля выгрузки — синхронно в обработчике нажатия (Safari на iPhone блокирует окна после await). */
+WD.runExport = function (args, msg) {
+  const E = root.PTOExport;
+  if (!E || typeof E.run !== "function") { msg("Модуль выгрузки не загружен", "bad", 4000); return; }
+  let p;
+  try { p = E.run(args); } catch (e) { msg("Не удалось выгрузить: " + (e && e.message || e), "bad", 5000); return; }
+  msg("Готовлю файл…", "", 0);
+  Promise.resolve(p).then(r => msg("Файл готов" + (r && r.filename ? ": " + r.filename : ""), "okb", 3000), e => msg("Не удалось выгрузить: " + (e && e.message || e), "bad", 6000));
+};
+root.WD = WD;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
 <script>
 (function(){
 "use strict";
@@ -2353,13 +2570,14 @@ const RS={draft:"Черновик",sent:"На проверке",ret:"На дор
 const RSC={"Черновик":"draft","На проверке":"sent","На доработке":"ret","Согласован":"ok"};
 const ROLE_RU={spec:"Специалист ПТО",head:"Начальник ПТО",admin:"Администратор",dir:"Руководитель"};
 const STATUS_FIELDS=["agr","sign","pay","payDate","signDate","note","remarks","dsNeed","dsDate","letterDate"];
-const ALLTABS=["my","rep","kpi","ks","money","plan","obj","users","hist","more"];
+const ALLTABS=["desk","my","rep","kpi","ks","money","plan","obj","users","hist","more"];
 const isHead=()=>!!ME&&(ME.role==="head"||ME.role==="admin");
 const isAdmin=()=>!!ME&&ME.role==="admin";
 /* права роли (v2.0). Старый скрипт базы прав не присылает — тогда как раньше: начальник ПТО — всё, специалист — только свои данные. */
 const can=r=>{if(!ME)return false;if(ME.role==="admin")return true;if(ME.perm&&Array.isArray(ME.perm.rights))return ME.perm.rights.includes(r);return ME.role==="head";};
 const canObj=o=>!!o&&(can("objAdd")||(can("objEdit")&&(!ME.objects||ME.objects.includes(o.name))));
-function tabsFor(){if(!ME)return ["my"];if(ME.role==="admin")return ALLTABS;if(ME.perm&&Array.isArray(ME.perm.tabs)){const t=ALLTABS.filter(x=>x!=="users"&&x!=="hist"&&ME.perm.tabs.includes(x));return t.length?t:["my"];}if(ME.role==="head")return ["my","rep","kpi","ks","money","plan","obj","more"];return ["my","rep","kpi","ks","plan","obj","more"];}
+function tabsFor(){const t=tabsFor0();if(isHead()&&!t.includes("desk"))t.unshift("desk");if(!isHead())return t.filter(x=>x!=="desk");return t;}
+function tabsFor0(){if(!ME)return ["my"];if(ME.role==="admin")return ALLTABS;if(ME.perm&&Array.isArray(ME.perm.tabs)){const t=ALLTABS.filter(x=>x!=="users"&&x!=="hist"&&ME.perm.tabs.includes(x));return t.length?t:["my"];}if(ME.role==="head")return ["desk","my","rep","kpi","ks","money","plan","obj","more"];return ["my","rep","kpi","ks","plan","obj","more"];}
 const STATUSES=["В работе","Нет ДС","Нет договора","Приостановлен","Завершён"];
 const PAYKIND=["Оплата КС","Аванс","Возврат ГУ","Прочее"];
 const SCHED=["Ежемесячно (25–30 число)","Дважды в месяц (15 и 30 число)"];
@@ -2370,6 +2588,7 @@ function applyRole(){
   const tabs=tabsFor();ALLTABS.forEach(x=>{$("tab-"+x).hidden=!tabs.includes(x);});
   $("logout").hidden=!viaLogin;document.querySelector(".tabs").hidden=false;$("login").hidden=true;
   $("ob-add").hidden=!can("objAdd");$("ob-bulk").hidden=!can("objAdd");$("more-note").hidden=!can("lists");$("more-lists").hidden=!can("lists");$("pay-add").hidden=!can("money");$("gar-add").hidden=!can("money");$("more-edit").hidden=!isAdmin();
+  if(isHead()&&!U.sget("pto-desk1")){U.sset("pto-desk1","1");if(view!=="desk"){view="desk";U.sset("pto-tab2","desk");}}   // новая первая вкладка — один раз открыть её начальнику ПТО
   if(!tabs.includes(view))show(tabs[0]);
   else ALLTABS.forEach(x=>{$("v-"+x).hidden=x!==view;$("tab-"+x).setAttribute("aria-selected",String(x===view));});
 }
@@ -2928,11 +3147,104 @@ function myModel(o){
   return {o,row,rps,r,today,startP,endP,startF,fin,rpClosed,days,ksM,plM,H,rpLast};
 }
 function hintBox(H){const w=el("div","hints");H.forEach(([t,l])=>w.appendChild(el("div","hint-l "+l,t)));return w;}
+// ---------- 2.1: рабочий стол начальника ПТО, «Сделать сейчас» специалиста, кнопки «Выгрузить» ----------
+const wdMsg=(t,cls,ms)=>status(t,cls,ms);
+const wdPlanM=()=>{const t=U.todayISO(),c=t.slice(0,7);return +t.slice(8,10)>=20?PTO.addM(c,1):c;};   // тот же месяц планов, что на рабочих столах
+const wdBase=()=>({planMonth:wdPlanM(),raw:RAW,scope:ME&&ME.role==="spec"?(ME.objects||RAW.objects.map(o=>o.name)):null,onlyApproved:false,user:{name:ME?ME.name:"",role:ME?ME.role:""}});
+const wdF=(t,kind)=>[{t:t+" · PDF",a:{kind,format:"pdf"}},{t:t+" · Excel",a:{kind,format:"xlsx"}}];
+function wdCalc(){const sc=ME&&ME.role==="spec"&&ME.objects?ME.objects:null;return WD.calc(RAW,U.todayISO(),{scope:sc});}
+function goRep(st,t,m){show("rep");if(view!=="rep")return;$("rp-st").value=st||"";$("rp-t").value=t||"";$("rp-m").value=m||"";renderRep();}
+function goKsUnsigned(C){show("ks");if(view!=="ks")return;const r=C.unsigned.filter(k=>k.st==="review").length;$("ks-st").value=r>=C.unsigned.length-r?"review":"agreed";$("ks-obj").value="";renderKs();}
+function goNote(m){show("more");if(view!=="more")return;monthSelect($("nt-m"),m);noteFill();const s=$("more-note");if(s&&!s.hidden){s.scrollIntoView({block:"start"});$("nt-t").focus({preventScroll:true});}}
+function wdRepSum(C,type,obj,m){return type==="plan"?C.planOf(obj,m):C.eks.filter(k=>k.obj===obj&&k.month===m).reduce((a,k)=>a+(+k.ks2||0),0);}
+function renderDesk(){
+  const out=$("dk-out");out.innerHTML="";let C;try{C=wdCalc();}catch(e){console.error(e);out.appendChild(el("section","card")).appendChild(el("div","empty","Не удалось посчитать рабочий стол: "+e.message));return;}
+  const M=C.live.length,pm=ml(C.prev),plm=ml(C.planM);
+  const exp=WD.exportBtn([{g:"Планы на "+plm},...wdF("Планы","plan"),{g:"Полный отчёт ПТО"},...wdF("Полный отчёт","full")],wdBase,wdMsg);
+  const top=el("section","card");out.appendChild(top);
+  const h=el("h2");h.appendChild(el("span",null,"Рабочий стол начальника ПТО · "+U.todayISO().split("-").reverse().join(".")));h.appendChild(exp);top.appendChild(h);
+  const tiles=el("div","tiles wd-tiles");top.appendChild(tiles);
+  const tile=(l,b,s,cls,on)=>{const t=el(on?"button":"div","tile"+(on?" wd-tb1":""));if(on){t.type="button";t.onclick=on;}t.appendChild(el("small",null,l));t.appendChild(el("b",cls||null,b));if(s)t.appendChild(el("div","s",s));tiles.appendChild(t);};
+  const d0=C.pending.length?WD.days(C.pending[0].sentAt):null;
+  tile("Ждут проверки",String(C.pending.length),C.pending.length?(d0!==null?"самый ранний ждёт "+WD.plural(d0,"день","дня","дней"):"отправлены на проверку"):"очередь пуста",C.pending.length&&d0>=3?"bad":null,()=>goRep(RS.sent,"",""));
+  tile("На доработке у специалистов",String(C.rework.length),C.rework.length?"возвращены с замечаниями":"нет",C.rework.length?"warn":null,()=>goRep(RS.ret,"",""));
+  tile("Планы на "+plm,C.planned.length+" / "+M,M-C.planned.length?"не подали: "+(M-C.planned.length):"поданы все",M&&C.planned.length/M<.5?"bad":null,()=>goRep("","plan",C.planM));
+  tile("КС за "+pm,String(C.prevKs.length),"на "+U.mln(C.prevFact)+" млн · план "+U.mln(C.prevPlan)+" млн",null,()=>goRep("","fact",C.prev));
+  // очередь проверки
+  out.appendChild(WD.head("Очередь проверки",C.pending.length?"· "+C.pending.length+", от старых к новым":""));
+  const q=el("div","wd-al one wd-q");out.appendChild(q);
+  if(!C.pending.length)q.appendChild(el("div","empty","Нет отчётов на проверке."));
+  C.pending.forEach(r=>{const d=WD.days(r.sentAt),open=()=>{show("rep");if(view==="rep")openRep(r.type,r.obj,r.month);};
+    q.appendChild(WD.item({c:d>=3?"bad":d>=1?"warn":"info",t:r.obj,s:TYPE_RU[r.type]+" "+ml(r.month)+(r.sentBy?" · "+r.sentBy:"")+(r.sentAt?" · отправлен "+WD.dm(r.sentAt)+", ждёт "+WD.plural(d,"день","дня","дней"):""),
+      v:(x=>x?U.mln(x,1):"—")(wdRepSum(C,r.type,r.obj,r.month)),vs:wdRepSum(C,r.type,r.obj,r.month)?"млн":(r.type==="fact"?"нет КС":"нет плана"),links:[{t:"Проверить",on:open}],on:open}));});
+  if(C.pending.length>5){const b=el("button","btn small wd-more","Показать ещё "+(C.pending.length-5));b.type="button";b.onclick=()=>{q.classList.add("all");b.remove();};out.appendChild(b);}
+  // специалисты
+  const sp={};C.live.forEach(o=>{(o.pto||"Не назначен").split(/[;,]\s*/).filter(Boolean).forEach(n=>{(sp[n]=sp[n]||[]).push(o);});});
+  const names=Object.keys(sp).sort((a,b)=>a.localeCompare(b,"ru"));
+  const g=el("div","grid2");
+  const c1=el("section","card");out.appendChild(c1);out.appendChild(g);c1.appendChild(el("h2",null,"Специалисты ПТО"));
+  if(!names.length)c1.appendChild(el("div","empty","Нет объектов в работе."));
+  else{const tw=el("div","tablewrap"),t=el("table","t wd-t");tw.appendChild(t);c1.appendChild(tw);
+    t.innerHTML="<thead><tr><th>Специалист</th><th class=\"n hm\">Объектов</th><th class=\"n\">Без плана</th><th class=\"n hm\">На проверке</th><th class=\"n hm\">Доработка</th><th class=\"n hm\">Без договора</th><th>Отправка</th></tr></thead>";
+    const tb=el("tbody");t.appendChild(tb);
+    names.forEach(n=>{const os=sp[n],set=new Set(os.map(o=>o.name)),rs=C.pending.filter(r=>set.has(r.obj)),rw=C.rework.filter(r=>set.has(r.obj));
+      const np=C.noPlan.filter(o=>set.has(o.name)).length,nc=os.filter(o=>!o.contract).length;
+      const last=(RAW.reports||[]).filter(r=>set.has(r.obj)&&r.sentAt).map(r=>r.sentAt).sort().pop()||"";
+      const tr=el("tr");tr.appendChild(el("td",null,n));
+      const td=(v,cls)=>tr.appendChild(el("td","n"+(cls?" "+cls:""),String(v)));
+      td(os.length,"hm");td(np,np?"bad":"");td(rs.length,"hm");td(rw.length,"hm"+(rw.length?" warn":""));td(nc,"hm");
+      const ld=last?WD.days(last):null;tr.appendChild(el("td",ld!==null&&ld>10?"bad":null,last?WD.dm(last)+(ld?" · "+ld+" дн.":" · сегодня"):"—"));tb.appendChild(tr);});
+    c1.appendChild(el("div","hint","Без плана — объекты в работе без поданного плана на "+plm+". Отправка — последний отчёт, отправленный на проверку."));}
+  // договорные данные
+  const c2=el("section","card");g.appendChild(c2);const h2=el("h2");h2.appendChild(el("span",null,"Договорные данные"));h2.appendChild(el("span",null,"объектов в работе: "+M));c2.appendChild(h2);
+  C.fill.forEach(f=>{const w=el("div","wd-fill"),pc=M?f.n/M:0;w.appendChild(el("span",null,f.l));w.appendChild(el("span",null,f.n+" из "+M));const b=el("div","bar"+(pc<.7?" wd-lo":"")),i=el("i");i.style.width=Math.round(pc*100)+"%";b.appendChild(i);w.appendChild(b);c2.appendChild(w);});
+  if(C.over.length){const it=WD.item({c:"warn",t:"Выполнено больше суммы договора",s:C.over.map(r=>r.name).slice(0,4).join(", ")+(C.over.length>4?" и ещё "+(C.over.length-4):"")+" — нужно ДС или исправить сумму",v:C.over.length,vs:"объектов",
+    on:()=>{show("obj");if(view!=="obj")return;$("ob-st").value="ctrl";renderObj();}});it.style.marginTop="8px";c2.appendChild(it);}
+  // главное за месяц
+  const c3=el("section","card");g.appendChild(c3);const h3=el("h2");h3.appendChild(el("span",null,"Главное за "+pm));c3.appendChild(h3);
+  if(can("lists")){const b=el("button","btn small",C.note?"Изменить":"Заполнить");b.type="button";b.onclick=()=>goNote(C.prev);h3.appendChild(b);}
+  c3.appendChild(C.note&&C.note.text?el("div","wd-note",C.note.text):el("div","wd-note empty","Комментарий за "+pm+" не заполнен. Его видит руководитель на «Сводке»."));
+}
+/** «Сделать сейчас» специалиста — над списком «Мои объекты». */
+function renderTodo(show1){
+  const box=$("my-todo");box.innerHTML="";if(!show1||!ME||ME.role!=="spec")return;
+  let C;try{C=wdCalc();}catch(e){console.error(e);return;}
+  const pm=ml(C.prev),plm=ml(C.planM),I=[];
+  const nm=a=>a.slice(0,3).join(", ")+(a.length>3?" и ещё "+(a.length-3):"");
+  const lk=(arr,fn)=>arr.slice(0,6).map(x=>({t:x.t,on:()=>fn(x)}));
+  if(C.rework.length)I.push({c:"bad",t:"Исправить отчёты, возвращённые на доработку",s:nm(C.rework.map(r=>r.obj+" ("+TYPE_RU[r.type].toLowerCase()+" "+ml(r.month)+")")),v:C.rework.length,vs:"на доработке",
+    links:lk(C.rework.map(r=>({t:r.obj,r})),x=>{show("rep");if(view==="rep")openRep(x.r.type,x.r.obj,x.r.month);}),on:()=>goRep(RS.ret,"","")});
+  const np=C.noPlan;
+  if(np.length)I.push({c:C.planM===C.cur?"bad":"warn",t:"Подать план на "+plm,s:"Не подан по "+np.length+" из "+C.live.length+" объектов: "+nm(np.map(o=>o.name)),v:np.length,vs:"объектов",
+    links:lk(np.map(o=>({t:o.name,o})),x=>{show("rep");if(view==="rep")openRep("plan",x.o.name,C.planM);}),on:()=>goRep("","plan",C.planM)});
+  const nf=C.needFact.filter(o=>![RS.sent,RS.ok].includes(C.stOf("fact",o.name,C.prev)));
+  if(nf.length)I.push({c:"warn",t:"Внести КС за "+pm+" и отправить факт",s:nm(nf.map(o=>o.name))+(C.factNoKs.length?" · без КС: "+C.factNoKs.length:""),v:nf.length,vs:"объектов",
+    links:lk(nf.map(o=>({t:o.name,o})),x=>{show("rep");if(view==="rep")openRep("fact",x.o.name,C.prev);}),on:()=>goRep("","fact",C.prev)});
+  if(C.unsigned.length){const s=C.unsigned.reduce((a,k)=>a+(+k.ks2||0),0);I.push({c:C.unsignedOld.length?"warn":"info",t:"КС без подписи заказчика",s:WD.plural(C.unsigned.length,"КС","КС","КС")+" на "+U.mln(s)+" млн"+(C.unsignedOld.length?" · дольше 30 дней — "+C.unsignedOld.length:""),v:U.mln(s),vs:"млн",on:()=>goKsUnsigned(C)});}
+  if(C.noContract.length){const ed=C.noContract.filter(canObj).concat(C.noContract.filter(o=>!canObj(o)));I.push({c:"info",t:"Заполнить договорные данные",s:"Нет № договора: "+nm(C.noContract.map(o=>o.name))+(C.noDue.length?" · нет срока окончания: "+C.noDue.length:""),v:C.noContract.length,vs:"объектов",
+    links:lk(ed.map(o=>({t:o.name,o})),x=>objEditor(x.o)),on:ed.length?()=>objEditor(ed[0]):null});}
+  if(C.pending.length)I.push({c:"ok",t:"Ждут проверки начальника ПТО",s:nm(C.pending.map(r=>r.obj))+" · ничего делать не нужно",v:C.pending.length,vs:"отчётов",on:()=>goRep(RS.sent,"","")});
+  box.appendChild(WD.head("Сделать сейчас",I.length?"· "+WD.plural(I.length,"пункт","пункта","пунктов"):"",WD.exportBtn([{g:"Мои объекты"},...wdF("Объекты","objects"),{g:"Планы на "+plm},...wdF("Планы","plan")],wdBase,wdMsg)));
+  const al=el("div","wd-al one");box.appendChild(al);
+  if(!I.length)al.appendChild(WD.item({c:"ok",t:"Всё сделано",s:"Планы на "+plm+" поданы, факт за "+pm+" отправлен."}));
+  I.forEach(x=>al.appendChild(WD.item(x)));
+}
+/** Кнопки «Выгрузить» на вкладках — ставятся один раз. */
+(function wdButtons(){
+  const put=(host,items)=>{if(!host)return;const w=WD.exportBtn(items,wdBase,wdMsg);host.appendChild(w);};
+  const tb=id=>{const e=$(id);return e?e.closest(".toolbar"):null;};
+  put(tb("pl-y"),[{g:"План"},...wdF("План","plan"),{g:"План и факт"},...wdF("План и факт","planfact")]);
+  put(tb("ks-q"),[{g:"Журнал КС"},...wdF("Журнал КС","ks")]);
+  put(tb("pay-obj"),[{g:"Поступления"},...wdF("Поступления","pays")]);
+  put(tb("gar-add"),[{g:"Гарантийные удержания"},...wdF("Удержания","gar")]);
+  put(tb("ob-q"),[{g:"Объекты"},...wdF("Объекты","objects")]);
+})();
 function renderMy(){
   if(!RP||Date.now()-RP.at>10*60e3){if(!RPLOADING)loadRp().then(()=>{if(view==="my")renderMy();});}
   const list=myObjects(),sel=$("my-o"),cur=MYSEL&&list.some(o=>o.id===MYSEL)?MYSEL:"";
   sel.innerHTML="";const a=el("option",null,"Все объекты ("+list.length+")");a.value="";sel.appendChild(a);
   list.forEach(o=>{const op=el("option",null,o.name);op.value=o.id;sel.appendChild(op);});sel.value=cur;MYSEL=cur;
+  renderTodo(!cur);
   const out=$("my-out");out.innerHTML="";
   const sm=$("my-sum");sm.innerHTML="";
   if(RP&&RP.err)sm.appendChild(el("span","flagtxt","Рапорты не загрузились: "+RP.err));
@@ -3414,7 +3726,7 @@ function renderHist(){
 
 function render(){
   if(!RAW)return;
-  if(view==="my")renderMy();else if(view==="kpi")renderKpi();else if(view==="rep")renderRep();else if(view==="ks")renderKs();else if(view==="money")renderMoney();else if(view==="plan")renderPlan();else if(view==="obj")renderObj();
+  if(view==="desk")renderDesk();else if(view==="my")renderMy();else if(view==="kpi")renderKpi();else if(view==="rep")renderRep();else if(view==="ks")renderKs();else if(view==="money")renderMoney();else if(view==="plan")renderPlan();else if(view==="obj")renderObj();
   else if(view==="users")renderUsers();else if(view==="hist")renderHist();else renderMore();
   if($("rd").open)repDraw();
 }
