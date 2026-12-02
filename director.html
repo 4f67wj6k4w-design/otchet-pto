@@ -1664,7 +1664,9 @@ root.WD = WD;
 "use strict";
 const {$,el}=U;
 U.pwa($("install"));
-const DEF_U="https://script.google.com/macros/s/AKfycbwrc0eU1YDK-Kmmcj1vL0sHaR9FYh2ccbPR-Dl-PVFCLTaSlCTZtwOxzAx0RIcqBiq_/exec";
+const DEF_U="https://script.google.com/macros/s/AKfycbxD4Zmui3wCaJ4OW6ozRcr31zatLtRtwWMoQFVDG8wPNEMl6hA1mj814LZ01gAaXVkt/exec";
+// старое развертывание (код без входа по логину) — заменяем на рабочее
+const fixU=u=>(!u||/AKfycbwrc0eU1YDK/.test(u))?DEF_U:u;
 const SK="pto-director";
 const H0=new URLSearchParams(location.hash.slice(1));
 const esc=WD.esc;
@@ -1674,7 +1676,7 @@ const saveDb=()=>U.sset(SK,JSON.stringify({u:db.u,k:db.k||"",l:db.l||""}));
 function setHash(){try{history.replaceState(null,"",location.pathname+location.search+"#u="+encodeURIComponent(db.u)+(db.l?"&l="+encodeURIComponent(db.l):""));}catch(e){}}
 function initDb(){
   const hu=H0.get("u"),hk=H0.get("k"),st=rd(SK)||{};
-  db={u:hu||st.u||DEF_U,k:"",l:H0.get("l")||st.l||""};
+  db={u:fixU(hu||st.u),k:"",l:H0.get("l")||st.l||""};
   if(hk){db.k=hk;keyFromLink=true;}                       // старая ссылка с ключом: ключ сохраняем, из адреса убираем
   else if(st.k&&st.u===db.u)db.k=st.k;
   saveDb();setHash();
