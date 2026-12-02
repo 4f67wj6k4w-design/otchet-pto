@@ -1,5 +1,5 @@
 /* Отчёт ПТО: служебный файл приложения. Страница всегда берётся из сети (свежая версия), из памяти — только если сети нет. Данные из базы не кэшируются. */
-const CACHE = "pto-shell-v4";   // 2.1: рабочие столы и модуль выгрузки (pto-export.js, fonts/ кэшируются при первом обращении)
+const CACHE = "pto-shell-v5";   // 2.2: новая сводка генерального и вход по логину (pto-export.js, fonts/ кэшируются при первом обращении)
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

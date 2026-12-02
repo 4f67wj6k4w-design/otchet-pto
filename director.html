@@ -11,8 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Сводка ПТО">
-<title>Отчёт ПТО — ГК КРАШМАШ</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<title>Сводка для генерального — Отчёт ПТО 2.2</title>
 <style>
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -574,6 +573,144 @@ table.wd-t td:first-child{white-space:nowrap}
 .wd-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin-top:6px}
 .wd-lg span{display:inline-flex;align-items:center;gap:6px}.wd-lg i{display:inline-block;width:11px;height:11px;border-radius:2px}
 table.wd-t td small{display:block;color:var(--muted);font-size:11px}
+
+/* === 2.2: экран генерального (по утверждённому образцу gd-mock) === */
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:400;font-style:normal;font-display:swap;src:local("IBM Plex Sans Condensed"),local("IBMPlexSansCondensed-Regular"),url(fonts/IBMPlexSansCondensed-Regular.ttf) format("truetype")}
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:500 600;font-style:normal;font-display:swap;src:local("IBM Plex Sans Condensed SemiBold"),local("IBMPlexSansCondensed-SemiBold"),url(fonts/IBMPlexSansCondensed-SemiBold.ttf) format("truetype")}
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:700;font-style:normal;font-display:swap;src:local("IBM Plex Sans Condensed Bold"),local("IBMPlexSansCondensed-Bold"),url(fonts/IBMPlexSansCondensed-Bold.ttf) format("truetype")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-style:normal;font-display:swap;src:local("IBM Plex Mono"),url(fonts/IBMPlexMono-Regular.ttf) format("truetype")}
+@font-face{font-family:"IBM Plex Mono";font-weight:600;font-style:normal;font-display:swap;src:local("IBM Plex Mono SemiBold"),url(fonts/IBMPlexMono-SemiBold.ttf) format("truetype")}
+:root{--g-bg:#f2f4f0;--g-card:#fff;--g-line:#e1e6dd;--g-fg:#17201a;--g-mut:#667262;--g-ok:#2E7D32;--g-warn:#B26B00;--g-bad:#C0392B;--g-plan:#c9d3c4;
+  --g-cok:#2E7D32;--g-cwarn:#E0A030;--g-cbad:#C0392B;--g-hl:#f4f8f1;--g-bbad:#fbe9e7;--g-bwarn:#fff3e0;--g-bok:#e6f2e6;--g-tag:#eef1ec}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--g-bg:#08110a;--g-card:#0f1b11;--g-line:#244029;--g-fg:#e8f3e4;--g-mut:#8fa98b;--g-ok:#7ddb5a;--g-warn:#f0b13c;--g-bad:#ff6b60;--g-plan:#3a463b;
+  --g-cok:#4f9a3f;--g-cwarn:#c98f24;--g-cbad:#c84a3c;--g-hl:#16271a;--g-bbad:#3a1a16;--g-bwarn:#3a2a0e;--g-bok:#173a14;--g-tag:#16271a}}
+:root[data-theme="dark"]{--g-bg:#08110a;--g-card:#0f1b11;--g-line:#244029;--g-fg:#e8f3e4;--g-mut:#8fa98b;--g-ok:#7ddb5a;--g-warn:#f0b13c;--g-bad:#ff6b60;--g-plan:#3a463b;
+  --g-cok:#4f9a3f;--g-cwarn:#c98f24;--g-cbad:#c84a3c;--g-hl:#16271a;--g-bbad:#3a1a16;--g-bwarn:#3a2a0e;--g-bok:#173a14;--g-tag:#16271a}
+body.dir{background:var(--g-bg);color:var(--g-fg);font:16px/1.4 var(--f-ui);-webkit-text-size-adjust:100%}
+.dir .wrap{max-width:1180px;padding:0 12px 40px}
+.dir header.top{margin:0;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 0;top:0}
+:root{padding-top:0}
+.dir .hin{max-width:760px;margin:0 auto}
+.dir .brandrow{display:flex;align-items:center;gap:12px;padding-bottom:10px}
+.dir .brandrow img{height:30px;width:auto;flex:0 0 auto}
+.dir header.top h1{font-size:18px;font-weight:700;margin:0;flex:1;min-width:0;line-height:1.2}
+.hbtn{flex:0 0 auto;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:600 14px var(--f-ui);border-radius:8px;padding:6px 12px;min-height:34px;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.12)}
+.tabrow{display:flex;align-items:center;gap:8px}
+.tabrow nav.tabs{flex:1;min-width:0}
+.tabrow nav.tabs button{flex:0 0 auto;font-size:15px;padding:8px 10px 10px}
+.tabrow .wd-exp>.btn{background:transparent;border-color:rgba(255,255,255,.55);color:#fff;min-height:32px;font-size:14px;padding:0 10px}
+.tabrow .wd-menu{color:var(--fg)}
+.dir .banner{max-width:760px;margin:10px auto 0}
+.dir .foot{max-width:760px;margin:22px auto 0;text-align:center;font-size:13px;color:var(--g-mut);display:flex;flex-direction:column;gap:6px}
+.g-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.g-tools:empty,.g-tools:not(:has(button:not([hidden]))){display:none}
+/* вход */
+.g-login{max-width:420px;margin:28px auto 0;background:var(--g-card);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+.g-login form{display:flex;flex-direction:column;gap:12px}
+.g-login h2{font-size:20px;margin:0}
+.g-login p{margin:0;color:var(--g-mut)}
+.g-login #lg-1,.g-login #lg-2{display:flex;flex-direction:column;gap:12px}
+.g-login #lg-1[hidden],.g-login #lg-2[hidden]{display:none}
+.g-login label.f{font-size:14px;color:var(--g-mut)}
+.g-login input{background:var(--g-bg);border-color:var(--g-line)}
+.g-login .btn{min-height:48px;font-size:16px}
+.g-lnk{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.g-lgnote{font-size:15px;padding:10px 12px;border-radius:10px;background:var(--g-bwarn);color:var(--g-fg);border-left:4px solid var(--g-warn)}
+.g-lgnote.bad{background:var(--g-bbad);border-left-color:var(--g-bad)}
+.g-lghint{font-size:14px;color:var(--g-mut);background:var(--g-tag);border-radius:10px;padding:10px 12px}
+/* экран */
+#gd,.g-kper{max-width:760px;margin:0 auto;padding-top:10px}
+.g-kper{padding-bottom:0}
+#gd .g-card{background:var(--g-card);border-radius:14px;padding:16px;margin-bottom:10px}
+.g-seg{display:flex;background:var(--g-card);border:1px solid var(--g-line);border-radius:10px;padding:3px;margin-bottom:8px}
+.g-seg button{flex:1;border:0;background:none;font:600 15px var(--f-ui);padding:8px;border-radius:8px;color:var(--g-mut);cursor:pointer;min-height:0}
+.g-seg button.on{background:var(--brand);color:#fff}
+.g-mon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 2px 10px}
+.g-mon h1{font-size:22px;margin:0;text-align:center;font-weight:700;line-height:1.2}
+.g-mon button{flex:0 0 40px;width:40px;height:40px;border-radius:10px;border:1px solid var(--g-line);background:var(--g-card);color:var(--g-fg);font-size:20px;cursor:pointer;padding:0}
+.g-mon button:disabled{opacity:.35;cursor:default}
+.g-mon button.inv{visibility:hidden}
+.g-ttl{font-size:15px;color:var(--g-mut);margin-bottom:8px}
+.g-pfp{display:grid;grid-template-columns:1fr 1fr .8fr;gap:8px}
+.g-pfp small{display:block;font-size:13px;color:var(--g-mut)}
+.g-pfp b{font-size:22px;font-weight:700;white-space:nowrap}
+.g-pfp.big3 b{font-size:26px}
+.g-bar{height:12px;background:var(--g-plan);border-radius:6px;overflow:hidden;margin-top:10px}
+.g-bar i{display:block;height:100%;border-radius:6px}
+.g-verdict{font-size:15px;font-weight:600;margin-top:8px}
+#gd .ok{color:var(--g-ok)}#gd .warn{color:var(--g-warn)}#gd .bad{color:var(--g-bad)}
+.g-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+#gd .g-row2 .g-card{margin:0}
+.g-mid small{display:block;color:var(--g-mut);font-size:14px}
+.g-mid .v{font-size:28px;font-weight:700;margin-top:2px;line-height:1.25}
+.g-mid .v u{text-decoration:none;font-size:15px;font-weight:500;color:var(--g-mut);margin-left:3px}
+.g-mid .s{font-size:14px;color:var(--g-mut);margin-top:2px}
+.g-mid .g-bar{height:8px}
+#gd h2{font-size:15px;color:var(--g-mut);font-weight:600;margin:16px 0 8px;text-transform:none;letter-spacing:0;width:fit-content;max-width:100%;padding:3px 10px;border-radius:8px;background:color-mix(in srgb,var(--g-card) 92%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.06)}   /* 2.2: светлая подложка — заголовки читаются на узоре */
+.g-issue{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--g-line)}
+.g-issue:first-child{border-top:0;padding-top:0}
+.g-issue:last-child{padding-bottom:0}
+.g-issue[data-go]{cursor:pointer}
+.g-issue .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--g-bbad);color:var(--g-bad);font-weight:700;display:flex;align-items:center;justify-content:center}
+.g-issue .n.w{background:var(--g-bwarn);color:var(--g-warn)}
+.g-issue .n.o{background:var(--g-bok);color:var(--g-ok)}
+.g-issue b{display:block;font-size:17px;line-height:1.3}
+.g-issue span{color:var(--g-mut);font-size:15px}
+.g-chart{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:8px}
+.g-chart .c{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit}
+.g-chart .col{width:100%;max-width:34px;border-radius:5px 5px 0 0}
+.g-chart .pl{position:absolute;left:calc(50% - 20px);width:40px;height:3px;background:var(--g-fg);border-radius:2px;max-width:100%}
+.g-chart .m{font-size:13px;line-height:18px;color:var(--g-mut);margin-top:5px}
+.g-chart .c.cur .m{color:var(--g-fg);font-weight:700}
+.g-chart .c.dim{opacity:.35}
+.g-chart .c.sel .col{outline:2px solid var(--g-fg);outline-offset:1px}
+.g-tip{font-size:16px;margin-top:10px;min-height:22px}
+.g-leg{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:13px;color:var(--g-mut);margin-top:8px}
+.g-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.g-more{display:block;width:100%;text-align:center;padding:14px;border-radius:12px;background:var(--g-card);color:var(--brand);font:600 17px var(--f-ui);border:1px solid var(--g-line);cursor:pointer}
+:root[data-eff="dark"] .g-more,:root[data-eff="dark"] .g-back{color:var(--g-ok)}
+.g-back{display:inline-flex;align-items:center;gap:6px;border:0;background:color-mix(in srgb,var(--g-card) 92%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.06);border-radius:8px;color:var(--brand);font:600 16px var(--f-ui);padding:4px 10px;cursor:pointer;min-height:0}
+.g-chips{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin-bottom:8px}
+.g-chips button{flex:0 0 auto;border:1px solid var(--g-line);background:var(--g-card);font:500 14px var(--f-ui);padding:6px 12px;border-radius:16px;color:var(--g-fg);cursor:pointer;min-height:0}
+.g-chips button.on{background:var(--g-fg);color:var(--g-card);border-color:var(--g-fg)}
+.g-grp{font-size:14px;font-weight:600;margin:14px 0 6px;width:fit-content;max-width:100%;padding:3px 10px;border-radius:8px;background:color-mix(in srgb,var(--g-card) 92%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.g-o{display:grid;grid-template-columns:minmax(0,1fr) 58px 58px 46px;gap:6px;align-items:center;padding:9px 0;border-top:1px solid var(--g-line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font:inherit;color:inherit}
+.g-o .v{text-align:right;font-size:15px;font-weight:600;white-space:nowrap}
+.g-o.h{border-top:0;padding-top:0;cursor:default;font-size:12px;color:var(--g-mut)}
+.g-o.h .v{font-size:12px;font-weight:500}
+.g-o.tot{cursor:default}
+.g-o .nm b{display:block;font-size:15px;line-height:1.25;font-weight:600;overflow-wrap:anywhere}
+.g-o .nm span{font-size:13px;color:var(--g-mut)}
+#gd details.g-card{padding:12px 16px}
+#gd details summary{cursor:pointer;color:var(--g-mut);font-weight:600}
+#gd details[open] summary{margin-bottom:8px}
+.g-oh{margin:6px 0 10px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--g-card) 92%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.g-oh h1{font-size:21px;margin:0;line-height:1.25}
+.g-oh div{color:var(--g-mut);font-size:15px}
+.g-kv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.g-kv small{display:block;font-size:13px;color:var(--g-mut)}
+.g-kv b{font-size:19px;white-space:nowrap}
+table.g-mt{width:100%;border-collapse:collapse;font-size:16px}
+table.g-mt td{font-size:15px;padding:8px 2px;border-top:1px solid var(--g-line);border-bottom:0;text-align:right;white-space:nowrap;font-family:var(--f-ui)}
+table.g-mt td:first-child{text-align:left}
+table.g-mt tr:nth-child(2) td{border-top:0}
+table.g-mt th{font-size:13px;color:var(--g-mut);font-weight:500;text-align:right;padding:0 2px 6px;border:0;text-transform:none;letter-spacing:0}
+table.g-mt th:first-child{text-align:left}
+table.g-mt td.p{font-weight:600}
+table.g-mt tr.in td{background:var(--g-hl)}
+.g-ksi{padding:10px 0;border-top:1px solid var(--g-line)}
+.g-ksi:first-child{border-top:0;padding-top:0}
+.g-ksi .h{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.g-ksi .h b{white-space:nowrap}
+.g-ksi .nmk{font-size:13px;color:var(--g-mut);overflow-wrap:anywhere}
+.g-tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;margin:4px 4px 0 0;background:var(--g-tag);color:var(--g-mut)}
+.g-tag.ok{background:var(--g-bok);color:var(--g-ok)}.g-tag.bad{background:var(--g-bbad);color:var(--g-bad)}.g-tag.warn{background:var(--g-bwarn);color:var(--g-warn)}
+.g-empty{color:var(--g-mut)}
+@media(max-width:400px){.g-mid .v{font-size:24px}.g-pfp.big3 b{font-size:22px}.g-pfp b{font-size:20px}}
+@media(max-width:360px){.g-o{grid-template-columns:minmax(0,1fr) 52px 52px 42px}.g-o .v{font-size:14px}.dir header.top h1{font-size:16px}}
+/* KPI под новым экраном */
+#v-kpi #kpi-out{max-width:1180px;margin:0 auto}
 </style>
 <script src="pto-export.js" defer></script>
 <script>try{var o=JSON.parse(localStorage.getItem("pto-look")||"{}"),r=document.documentElement,t=o.theme||localStorage.getItem("pto-d-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);r.setAttribute("data-eff",t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(o.bg)r.setAttribute("data-bg",o.bg);}catch(e){}</script>
@@ -581,93 +718,48 @@ table.wd-t td small{display:block;color:var(--muted);font-size:11px}
 <body class="dir">
 <header class="top"><div class="hin">
     <div class="brandrow">
-      <div class="ttl"><div class="obj">Отчёт ПТО · план / факт выполнения</div><h1>Сводка для руководителя</h1></div>
       <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCABSAMwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD43oor6PHwo+Cvww/Zx+Fvifxpp3xR1jXviDYahfTDRNcsLK0thb6lcWiqqS2cr5KwqxJc8k9BwPxylRdS+qVlfX1S/U/KKVJzvra2uvrb9T5wor0fT/gNq/xv8WahN8LPBvjLVPDgu1trVZwt7cQMU3BJpoo449xCsc7VGK5fxD8K/EnhP4ht4S1PQ9TsPEyXSWTaZPAyXImcgKmw85JYY9cik6Ukr2079CXTkle2ncwKK6L/AIVH4o/tfxDp/wDYGqi98JxSz61AbZg+lpG4jkaYY+QK7Kpz3IFa3wn/AGavH/x10+9u/B3hHXfElrprrFdTWNq0qW7MCVViOASAcD2pKlNvlSdwVObdknc4eit34j/DHxD8IPF1xoHijRtR0HWrRUaayvYTFNGHUMpKnnBUgj1BFdtrv7EHxe8MeE7nXdQ+HPi2z0iztPt891Lp7rHDb7Q3msccJtIOTxgimqNRtpRem+mw1Sm20k9Nzyyiuk+F/wAH/FHxq8QNpXhPQtR1/UI4zM8NnEXMaDgsx6KMkckjrVX4hfDjXvhN4tutB8TaRf6HrNkQJ7O8hMUseQCCQexBBB6EGp5JcvNbTuTyS5ea2hi0UV1Oq/BDxfod5r9veeG9ZtZ/C0Ed1rCS2rKdNikKCN5cj5AxdAM9dwpKLeyEot7I5aiu5+Ev7M3xA+O9jeXPg7whrviK2sGCTy2Vq0iRuRkJnoWI/hHPtXIz6Fe22ttpktpcx6ik/wBma2eMrKsu7bsKnkNnjHXNNwkkpNaMbhJJNrRlSiu1P7N/j8fFceBD4O8RjxmU8z+xfsMn23b5Xm7vKxux5fzZx05rn/DngfWPF/jC28P6Xpl7f65eXH2SCxgiL3Es2ceWEHJbPGKbpyWjXl8wcJLRoyqK9C+J/wCyb8S/gr4bGseLPBHiPQNKM4tvtd5ZtHCJSCQhY8BiAePY1W+E37NHj/472V3c+DvCOueIrexcRzyWVsZERyMhM92I52jn2p+xqc3Jyu/axXsanNy8rv2scNRWhYeEtU1PxVDoVvp95LrNxdCxjsliPnvOX2CIJ137vlx1zxV0/DHxCsHiGU6LqQj8Jsqay3kNjTC0vkgTf3MyEJz/ABcVKi30JUW+hhUVq6d4H1jVvCmpa7a6beT6No8kUN7epETBavKSI1duilirYz1wad4t8Aa34DXTDrWk3+lDWbGPUrD7VC0X2u2csEmTI+ZGKthhwcGjldr2Fyu17GRRX0N8PP2YvBnibw54fstRPxGh+ImsaTcXFr4UtNJM1x4gmlV2sJ7OQRFFtiMGTzMsRG+w8jHzzV1KMoJN9S6lKUEm+oUUUVkZhXuX7R+v2Gqfsnfs7WdrfWdzeaZoWsx3kEUyvLaM+uXrqsig5QsjKwDYyGB6GvDa9F0L4C2h+H2leIvEfjDQfCtvr/mvpdtcw3Nzc3kMcjRPPsgjfZH5qSIC5BZo2wDgmt6LlaUYrdfqn+htScrSiluv1T/Q9z/ZU8Da38Sf+CdfxM0XQNf0zQr+98Y6SCl9qi6dFqSC3uSbfzXKpkkB9rsAfL65AFcX/wAFDPH1nqnxt8JwaXrtrrmreDPCWkaJqmr2Nx50VzqNtGfMeOYf6zYSqeYOvl5BrH09tD034Pan4Ij+LXh8aJquqW+rzxf2NqGDPDHJGhz9l3fdlbowHse2BZfA3wzqUZe3+JOj3CKdpaPQ9UcA+nFvXXUqN0o0o2vZX1XRt6a+Z11KjdJU49lfVdG338z6Y/bP8f6Nb/ssH4iaRdQjxD+0x9hfVraMENZLpigXwz1xNfbG9CIzXjHw98bWmi/8E6fHWmR6vBaaxdeNNLuIrRboR3M0S21wGdUB3FQSATjAJFHxL8PQfFLSvC9hqPxI002XhDSY9H06FfD2pKkMSu7kgLaLks7sxLZYk8sa5Kb4BeHreFpJPiLpaIg3MzaDqoCj1J+zVVarOVRzSW1t11Wr37tsqtUnKo5q21t113e/dtnTf8FCPFWn+Lv2hNNvdO1K01SAeFtBiee3uFnXzE063V1LAn5lYEEdQQQea9z8Y/FzRrv9s3483A8T6dLo+o/Da7tLGUaijW1zObC0VYoju2s5YMAq85B44r5K+Knwab4c6NousWWt6V4m8P6+JVtNRsBKi+dFt82GSOVUkjkTzIzhlwQ6kEg16V+xL/wTs8X/ALdmmeLrrwvq3h3TE8HQR3F2NTlmQzBw5Aj8uN8n92euO1KlUrTrOMI3lJ3t8n+jFTqVZVXGEbyk72+T/wAyP9hj4feG/H8njqPWriK91O00dJNI8OXHiFdCtfEUpnQPHLcMyjEaZkCbhuI68Vs/8FN9e0bW/iT4Cj0a80W6TTPA+l6fcrpepnUoLWaJXVofPJLSFOBluePTFYX7Jv8AwT08cftheB/HHiTw7caJY6N4BtXudQn1Cd0MjLE8vlxqisWYrG3UAdMnmvRv2PP+CNHxE/bS+B1t4+8O+I/Bel6Tc3U1osOp3FxHOrRNtYkJCy4J6c1VKjiKlFUadO/Nrfuk/wDg23sOlSr1KKpU6d+bW/ez/wCDY+Qq+/f23/i14O+MXhz41aB4Vu/D+g6xp8uja3e31vqizp48t4YIojEGZsK9u8gcRRZDbWJGVrxT9tT/AIJX/FH9hrw1Za94mi0jVvDl7OLUappFy08EMxBKpIGVWUsAcEjBwRnNdj+yz/wRH+MP7U/wp07xnZTeGfDeh6zH52nvrF3Ikt5FkgSKkaOQpxwWxkc9DTw9DFQlPDRptt7rrazX6/oOhQxMJSw6ptt7+lmv1/QqeEfDV5+0D+x38KNF8E+L/Dmg6l4F1jUpdfstQ12LSXt5Zp0kh1AGRl81RGNu5NzJswBzWH8WvH3hf44/8FVY9d03U7BfC+o+L9OMmpzsLe2nSJoEnuWLYCrI0ckmTjh8msC8/wCCcXxC0T9tLTfgZqw0vSfFOsTmOzu55mawuI/LeRZldFLFGVDj5cg8EAg1qxf8Ew/Gsv7c0nwDGt+GP+Epji8433mz/YCPIE33vL8z7px9zrTkq8oqPs9pRT9YqyXlpuDVeSS5Nmk/VKyXlpufScv7YXhJ/ENr8av7d03/AIT8eIB4Aa2FwvnDTRqP2j7fjOfL+wAW2/pyRXzx8D9T0TwJ/wAFbLC8fV9Ji8PWHj64lTUvtcYsxb/aZCsnm52bNpHzZxVP4e/8Ew/GvxH/AG1df+BlnrfhiHxN4djmkuL2aWcWLiNULbSIy/RxjKDoa8V+NXwpv/gZ8WfEPg/VJ7S51Dw3fSWFxLbMzQyOhwSpYA4+oFGIxFe0alSFlGX4rf5vqOvXre7UqRslL8Vuex2/j21vv2HPixpt1rcE2o3fjjSri0tZrwNNNEsd7vkjQnLKCy5YDHIz1Fdf+xD4F8Iy/CDTPEk1zpOteINO8WJJe6fq3i86FaeHLVEjZNQWMMHuHY7lJQMVEYG05rqfhP8A8G//AMcvil8MrLxI8vhTQDqNst1b6dqV7It4yMu5dwSNlRiCOGYEZ5xVvwF/wbxfHrxdoE15qEvg/wAN3EbsiWd9qLvNMFONwMKOoB7ZYHHpW1LB4zmjJ0W9NPvvfX16mtPC4vmjJ0m9P1ueR+O/FekT/wDBWK71u31PTToj/EpbwahHOhtfJ+3hjMJM7dmMtuzjHNekfE747/Dzxd8Kf2otP0Lwv4e8LapqF1aNDfQa9NdP4g261GzGKORtpG0GQ+WOAfSvnH4jfsheP/hf+0d/wqjU9ClPjWS7is7ezhcSLdtLjy2jccMjAg7ugGc4wcfVsn/Bul8dE8Lm9Gp+A21Hyt/9mDUpPP3Yzs3eV5ee2d2Pes8PDFzdSNOnfV302umrEUY4qbmqdO+rvptdWseZfsO+Kfh/oX7K/wAXE+IF/btY2uo6LqkGiCYLc+IpIHnK2iLndsZmXe4HyoG6EisP/gpD8av+F/eIfhb4jm1DS77UrnwHZrfx2DJ5VhN9quz9n2Kf3exCgCHBA2+tYn7Lv/BPnxv+1H+0frPwts5dL8NeKNBhuJb1NYaSOOFoXVHTMaOd2WGOMEc5rd/Zq/4Jh+Nf2of2j/HPwy0XW/DFjrXgEzi+ub2WdbWfyrgW7eWUiZjljkZUce/FZxWJqUY0Yw0ei82nf8LmcViJ0Y0Yw0enq07/AIH1N8Dv2kvh/wDCH4//ALPV7p2v6JP4p8Q+HdF0fXtTmuIhbeFdNhjbzIDITtSed8bySCkaheN5r8x6+kv2Ov8AgmJ41/bV+Injrw14b1rwxp174BlWG+k1GWZI5y0ssQ8spGxIzEx+YDgivm2s8bVqzpwlONo3dvwT/FfiZ4upVnCLnGy1t+Cf4oKKKK844Ar0H4yHPw2+E3t4WuP/AE96pXn1fUP7P/7Gmv8A7dXi34P+B9AvLLTJP+ENvL67vboMYrWBNb1MFtq8sSSAAO56gc10YalKo3CCu3t96OjD05VG4QV2/wDNHy9X7YeJf2sfD3/BMj/gl78FNb0bwDpGt33irTrNPKcLDG00lt5800rhSzMTn8x2FeFXf/Bt1fafctDP8ZfDEEqfeSSxZWH1Bkrs/wBsn9nvxL+1N+yD8OPhtpWo+DdPh+GG+L+0rrVGzqKWkh0wuI1jOze48wDcRtI5zX0OAweLwcKsnG02vd2fVX7nuYLCYrCxqScbSa02fXU4T/iJA1T/AKI14Q/8C3/+Ir6G/wCCbX/BWax/b/8AjhffD7XvhjoGjedpU19FNAy3EUqxlQ8ciOnQhxj6HNflz+11+wV4k/Y50XSL7Xde8MavHrF/eafEmlXLyvG9syq7MGRcKSwx+uK93/4N4P8AlIUP+xZv/wD0KGlgszx31yFCvLdq6suvyDCZjjfrcKNaW7V1ZdTxb9s7w1Y+C5PEejaXbpZ6ZpXxJ8Q2tpbp92CJPsyqo9gAB+FfY3/BuX/yKXx0/wCwbbf+gXNfI/7e3/I1+M/+yo+JP521fXX/AAbiW73fhn44xRI0ksun2qIqjJYlLgACsctVs0il5/8ApLMcvX/CikvP8mWv+CGXH7Dv7TP/AF6y/wDpvuad+z1qVzo//BuZ40ubS4ntLmK9uiksMhjdD9ui6MMEVtf8Eofhn4i/Zq/YS/aRm+IGh6p4Nju7KV4G1aBrXzh9inT5d2M/MyjjuRVP9lfwRrHxH/4N5/Fui6Bpl7rOr399dpb2dpEZZpiL6IkKo5OACfwr0sLGSoQhbX2dTTruehh4yVGEba+zn67mb48vp/EH/BuTpt1fzz31ydQRzLcSNK5Iv3AO5iTwKs/8FYfEmo+CP+CU37NraNqF/pLNFYRlrO4eAsv9mE7SVIyMjpUnxn8H6t8JP+DeTT9D8Uabe6BrEepRxNZX0RhnDNeuyjaeeV5+ldj/AMFAv2WfHn7Vn/BMX9nvSfAPh+58Q3+mWlhd3MULopii/s7ZuO4gfeYD8aKsJulKMU+b2UPXcdSE5UpRinzezh67kfxoHmf8Fa/2PpmJaafwZbNJIxy0h8m65J6k+9ZVj/yslXP/AF5f+41a3vj/AKPc+Hv+CvX7Ien3kRgvLHwhDbzxk5MciR3asv4EEVg2P/KyVc/9eX/uNWtai99f9fo/+ko0mveX/X2P/pKF/ZW/5WIPih/163//AKLhr8/P26Y1m/4KF/ENHUMr+LZgQehHnDiv0D/ZW/5WIPih/wBet/8A+i4a/P79uT/lIf8AEL/sbpv/AEcK8nMf92/7iyPMx/8Au/8A3EkfoP8A8FtfHmueEP2lP2bLXSda1fS7a9cLcRWd5JAk4+1Wgw4UgNwSOfWtH/gql461zw//AMFbP2cdNsNa1ex06/m0v7Ta297JFBcZ1Vgd6KwVsjg5HI4PFcz/AMF1/wDk6L9mL/roP/SuzrR/4K0f8phv2Z/+u2lf+nZq9XFyfPX1+1T/AEPSxMnzVtftU/0LH7WdrG//AAcQ/B/KLzpVm546sBe4P14H5VZs/F2rf8RIDaT/AGrqf9lfYXb7F9qk+z5/sYn/AFedvXnp1561F+1j/wArEPwe/wCwRafyvq7q1/ZL+Iaf8F32+KZ8M3g8BfY2j/tfcvk7jpRhxjO7/WfL0q+ScqkuRN2rK9u1i+WTqS5V/wAvl91jhv2Ro1i/4OE/jOFUKPsFycAdzHaE/rVD/gkF/wApb/2lP97Uv/TqlaH7JX/Kwr8Zv+wfcf8Aou0rP/4JBf8AKW/9pT/e1L/06pUYf+LT/wCvsyKP8Wn/ANfJif8ABAX/AJOy/aS/6/Yv/Sy8r8ia/Xb/AIIC/wDJ2X7SX/X7F/6WXlfkTXhZh/uVD1n/AOlI8XH/AO6UfWf5oKKKK8Q8cK/T/wD4IU/8nP8AgD/sl2of+pDf1+YFfp//AMEKf+Tn/AH/AGS7UP8A1Ib+vXyP/fI/L80erk3+9R+X5o+DP2q/HOtax+038Qbi61fUridvEV+peS5cthbhwo69AAAB2Ar9Sv2DNTkP7Cvw/LXjhj4bnJzqNqhz/bQ7ONwP1r8oP2mf+Tj/AIgf9jJqP/pTJXGJdyxoFWWRVHGAxAqMLj3hq85tXvdb+fzIw2NeHrTm1e91v5n7Eft4/sW+JP2/NW8K+EPDOsaXZX2mal4h1aSTUL2KWIxrc20eB5K7gSZV68EA10H/AASv/wCCOni/9hr9om78e+LPE/h+8gi0mawgtrASEuZWQs7M4AUKE9859q8N/bPiHwy/4Io/APxH4dLaHr2pXNhDdahYH7NdXCNaXbMryx4dgWVSQSQSo9BX55X/AMevG+p2ctvceMPFE8E6lJI5NVuGV1PUEF8EV6+KxmGoYmNapTcp2Ut9NlboericVh6OIVapBudk9/LToes/tu6xa+ItT8U6hY3EV3ZX3xM8Rz288bbkmRjbFWU9wRX2P/wbdahLpOhfG26gIWa2sbSWMkZAZVuCOPqK/PTX/wDk1/wz/wBjFqP/AKIs6/QX/g3M/wCRR+On/YNtv/QLmuPKZuWZQn3v/wCknJlc+bHxl3T/APST0L9jr9oXxN/wVB/YK+P1r8YJdP1yLw7bGTT/ALNaLZ+RIlrNMr/JjJDxqRn0ql+wv8bvEP7OX/BBXxB408K3EFpr+haheS2ks0CzIhN5GhyjcH5WPWuW/wCCGX/Jjv7TP/XrL/6b7mo/gX/yrgeOP+vy6/8AS+KvWw9WcqcK7fveznr10emvkenQqzdOFZv3vZz166PQ+Hf2sv8Agob8Vv21rXTrXx74hW+0/S2MlvZWtslrbCQjHmFEADNjjJzgdK/T79sf9tzx1+w5/wAE1PgDrvgSbS4b/WbGwsLk31oLlDENP38AkYO5RzX4qV+p3/BYj/lFH+zZ/u2H/psavKy/FVvZYis5Pm5VrfXc8zAYmr7KvV5nzWWvXc9L/aL8QXHiz/gsL+yRqt4UN3qfhOO7nKLtUvIl2zYHYZJrnLH/AJWSrn/ry/8Acatavxm/5Sxfscf9iVbf+ibqsqx/5WSrn/ry/wDcatezUd53f/P6P/pKPXm7yTf/AD9j/wCkoX9lb/lYg+KH/Xrf/wDouGvz+/bk/wCUh/xC/wCxum/9HCv0B/ZW/wCViD4of9et/wD+i4a/P79uT/lIf8Qv+xum/wDRwrycx/3b/uLI8zH/AO7/APcSR95f8F1/+Tov2Yv+ug/9K7OtH/grR/ymG/Zn/wCu2lf+nZqzv+C6/wDydF+zF/10H/pXZ1o/8FaP+Uw37M//AF20r/07NXp4v48R/jp/oehivjr/AOKn+hc/ax/5WIfg9/2CLT+V9Xrtt+3v8QZf+Cz7fA4zaT/wggtGm8v7GPtW4aabn/W5z/rPbpxXkX7WP/KxD8Hv+wRafyvqqWX/ACsvt/2D3/8ATKa29rOFSXI7XrJP0tsbKpOFSXI7XrJP0sXf2Sv+VhX4zf8AYPuP/RdpWf8A8Egv+Ut/7Sn+9qX/AKdUrQ/ZK/5WFfjN/wBg+4/9F2lZ/wDwSC/5S3/tKf72pf8Ap1Ss8P8Axaf/AF9mZ0f4tP8A6+TE/wCCAv8Aydl+0l/1+xf+ll5X5E1+u3/BAX/k7L9pL/r9i/8ASy8r8ia8LMP9yoes/wD0pHi4/wD3Sj6z/NBRRRXiHjhX3d/wTt/aq0T9ib4n/CLxx4vtdQPhHV/BWo6DNf2kJm+yT/21fy4IHUgNEWX7wWVWwcjPwjXT+CPjb4z+GWmT2Xhvxd4n8PWdzIJpoNN1We0ilcDAZljYAtjjJ5rqweJdCp7Rbr/NM6cJiHRqe0W//Bufpr8R/iJ/wTq+KfjrVPEWqJqy6lrNw11dG2tr+CN5WOWYIowCSSTjuaxRN/wTcBB2+IOP9nUK/Pz/AIaw+Kf/AEUv4gf+FDd//HKP+GsPin/0Uv4gf+FDd/8AxyvUebwbu6UP/AP/ALY9F5rBu7px/wDAf/tj7V/4K4/8FAvg78dv2YfAnwp+D8F5JpPhnUIrwN9je2trKGG3khjhUP8AMzHzSSccbepJr87fJf8Aut+Vd7/w1h8U/wDopfxA/wDChu//AI5R/wANYfFP/opfxA/8KG7/APjlcGMxSxNT2tR2e2i00+ZxYvErEVPaTf3LT8y54y0W60X9ljwXJdwSW41PXdUuLUSDa08SxWiGRQeSm4FQ3QlWHY199/8ABuYceEfjp/2Dbb/0C5r80fG3xC1/4l6wNR8R65rHiDUFjWEXWpXkl3MEX7q75CTtGeBnAqXwZ8UfE3w5ju08PeItd0FL9QlyunX8tqLgDOA+xhuAyevqarB42NDExr2ul/lYrCYuNDEKta6X+Vj9Mv8Aghldxf8ADE37TMPmR+d9jkfZuG7b9guRnHpmk+Bhx/wbgeN+RzeXX/pfFX5ieG/Gus+Dpbl9I1bU9Ke8iaC4azungM8bDDI5UjcpB5B4NWrX4peJ7HwZL4cg8R69D4enJaTS0v5VspCTkkwhth555HWumjmyhSjTcdoyjv8AzO9zopZooU4wcdoyj9/Uwq/U7/gsR/yij/Zs/wB2w/8ATY1fljXVeMfjp42+InhPTdB8QeMfFWu6Ho23+z9O1DVri6tLHauxfKidykeF+UbQMDjpXFhcUqVKrTa+NJfjc5MNiVTpVKbXxJL8bn6n/tJeLdP8D/8ABUf9jrUdUuYrOyTwhYQNNIwVEaUXESZJ4ALuo/GvZrX9gf4gx/8ABZCb43GHRz4FktvKEgvf9Kz9jEP+q2/3x69Oa/D/AMd/FfxT8Urmwm8T+Jdf8RzaXbLZ2T6pqE141pApysUZkYlEBJwq4Az0rsNG/bb+M/h3TYbLT/i78T7Gzt1CRQW/im+iiiUdAqrKAB7CvXp51R526kHbmUlZ9UranqU83pczdSDtzKSs+qVj9j/gh+wZ8QPhz/wVw8c/GjVItFi8Da3b3a20q3wNwN6RBS0e3gZRs88cV+Q37W/iux8cft2+ONV0ydLqwvPFk7wTIcrKouMbge4OOD3FYfib9sz4weNNFn03Wfit8SdW066UpNa3via9nhmU9QyPKVI9iK84hme3lWSNmR0IZWU4KkdCD61x5hmNKtBU6MWlzOTu76s5cdj6dWKhSi0ruTu+rP1m/wCC6/8AydF+zF/10H/pXZ1o/wDBWj/lMN+zP/120r/07NX5Z+O/j747+KWqaXfeJvGvi3xHe6Ic6dcaprFxeS2HIb9y0jkx8qp+UjlR6U7xb+0H4+8f+MdM8Ra7438X634g0UodO1O/1m5ubywKPvXypXcvHtf5htIweetb1s4hOVRqL95xf/gJrWzWE5VGov3nF/8AgJ+q37WP/KxD8Hv+wRafyvqqWX/Ky+3/AGD3/wDTKa/LbVv2h/iBr/xEs/F99458Y3vi3TkEdprc+s3Mmo2yjdhUuGcyKBubADD7x9TTV/aD8fL8TP8AhNR448Xjxlt2f28NZuf7T27PLx9p3+bjZ8v3vu8dKJZxBz5uV/xFP5LoN5tBy5uV/Gp/JdD9R/2ZvFmn+G/+DiP4qW99dQ20mrW9za2vmOF86XyLVwgz1YqjED2r2v8A4J9/sC/EH9nD9vj4yfEXxLFoyeG/HBvDpjW1750582+WdN6bRt+QHPPB4r8Nte+IniDxT40l8Sanrusal4inmW4k1S6vZJr2SRcAOZmYuWGBgk54Fd9B+3d8cLWFY4vjL8Vo40GFVfFuoBVHoB5taYbOqMJc1SDdpOSs+/cvD5vSjLmqQbtJyVn37n68f8E2f2M/GH7APxL+Ovj74kS6Fp3hvxBnULe4gvxKY4YprmZ2kBA24SRf1r8Ma73x9+1T8UPirobaX4o+JHj3xJpjkFrTVfEF3eQMR0JSSRl/SuCrz8wxtKtCFKjFqMb7u71d2cOOxlOrCFOlFpRvu7vV3CiiivMPOCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/2Q==" alt="Группа компаний КРАШМАШ" width="120" height="48">
+      <h1>Сводка для генерального</h1>
+      <button type="button" class="hbtn" id="logout" hidden>Выйти</button>
     </div>
-    <nav class="tabs" role="tablist">
-      <button role="tab" id="tab-sum" aria-selected="true" data-v="sum">Сводка</button>
-      <button role="tab" id="tab-obj" aria-selected="false" data-v="obj">Объекты</button>
-      <button role="tab" id="tab-ks" aria-selected="false" data-v="ks">КС и оплаты</button>
-      <button role="tab" id="tab-kpi" aria-selected="false" data-v="kpi">KPI отдела</button>
-    </nav>
+    <div class="tabrow" id="tabrow" hidden>
+      <nav class="tabs" role="tablist">
+        <button role="tab" id="tab-sum" aria-selected="true" data-v="sum">Сводка</button>
+        <button role="tab" id="tab-kpi" aria-selected="false" data-v="kpi">KPI отдела</button>
+      </nav>
+      <div id="exp-host"></div>
+    </div>
   </div></header>
 <div class="wrap">
   <div id="status" class="banner" hidden></div>
-  <div class="themebar"><button type="button" class="btn small" id="install" hidden>Установить как приложение</button><button type="button" class="btn small" id="lookbtn">Оформление</button>
-  </div>
-  <section class="card">
-    <div class="per">
-      <div class="seg" id="kind" role="group" aria-label="Вид периода">
-        <button type="button" data-k="week" aria-pressed="false">Неделя</button>
-        <button type="button" data-k="month" aria-pressed="true">Месяц</button>
-        <button type="button" data-k="quarter" aria-pressed="false">Квартал</button>
-        <button type="button" data-k="year" aria-pressed="false">Год</button>
-      </div>
-      <div class="pnav">
-        <button type="button" class="btn" id="p-prev" aria-label="Предыдущий период">‹</button>
-        <select id="p-sel" aria-label="Период"></select>
-        <button type="button" class="btn" id="p-next" aria-label="Следующий период">›</button>
-      </div>
-    </div>
-    <div class="hint" id="upd"></div>
+
+  <section class="g-login" id="login" hidden>
+    <form id="lg-f" novalidate>
+      <h2 id="lg-t">Вход</h2>
+      <div class="g-lgnote" id="lg-e" hidden></div>
+      <div id="lg-1"><label class="f">Логин<input id="lg-l" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+        <label class="f">Пароль<input id="lg-p" type="password" autocomplete="current-password"></label></div>
+      <div id="lg-2" hidden>
+        <div class="g-lghint">Первый вход: придумайте свой пароль вместо временного. Не используйте пароль от почты, банка или других сервисов.</div>
+        <label class="f">Новый пароль (не короче 6 символов)<input id="lg-n1" type="password" autocomplete="new-password"></label>
+        <label class="f">Новый пароль ещё раз<input id="lg-n2" type="password" autocomplete="new-password"></label></div>
+      <button type="submit" class="btn primary" id="lg-b">Войти</button>
+    </form>
   </section>
 
-  <div id="v-sum">
-    <div id="wd-sum"></div>
-    <div class="secttl">Выполнение за период</div>
-    <div class="tiles dark" id="t-per"></div>
-    <div class="secttl">С начала года и прогноз на год</div>
-    <div class="tiles" id="t-ytd"></div>
-    <div class="secttl">КС периода по текущему статусу</div>
-    <div class="tiles" id="t-st"></div>
-    <div class="secttl">Деньги и портфель</div>
-    <div class="tiles" id="t-money"></div>
-    <div class="secttl" id="note-ttl">Главное за месяц</div>
-    <div class="note" id="note"></div>
-    <div class="grid2">
-      <section class="card"><h2 id="c1-t">План и факт по месяцам, млн руб</h2><div id="c1"></div></section>
-      <section class="card"><h2 id="c2-t">Накопительно: план, факт и прогноз, млн руб</h2><div id="c2"></div></section>
-      <section class="card"><h2>Когда ждём деньги от заказчиков, млн руб</h2><div class="sumline" id="c3-sum"></div><div id="c3"></div><div class="hint" id="c3-hint"></div></section>
-      <section class="card"><h2>По ответственным за период</h2><div class="tablewrap"><table class="t" id="resp-t"></table></div></section>
-    </div>
-    <button type="button" class="btn small" id="copy" style="margin-top:12px">Скопировать текст сводки</button>
-  </div>
+  <section class="g-login" id="notdir" hidden>
+    <h2>Эта страница — для руководителя</h2>
+    <p id="nd-t">Вы вошли не под учётной записью руководителя.</p>
+    <a class="btn primary g-lnk" id="nd-a" href="index.html">Открыть рабочую страницу ПТО</a>
+    <button type="button" class="btn" id="nd-out">Войти под другим логином</button>
+  </section>
 
-  <div id="v-kpi" hidden><div id="kpi-out"></div></div>
+  <div id="v-sum" hidden><div id="gd"></div></div>
 
-  <div id="v-obj" hidden>
-    <section class="card"><h2><span id="obj-ttl">План / факт по объектам</span><span id="obj-cnt"></span></h2>
-      <div id="obj-sum" class="objsum"></div>
-      <div class="objbar">
-        <div class="seg" id="obj-sort" role="group" aria-label="Порядок объектов">
-          <button type="button" data-s="worst" aria-pressed="true">Сначала отстающие</button>
-          <button type="button" data-s="size" aria-pressed="false">Сначала крупные</button>
-        </div>
-        <label class="chk"><input type="checkbox" id="obj-full"> Показать все показатели</label>
-      </div>
-      <div class="tablewrap"><table class="t objt" id="obj-t"></table></div>
-      <button type="button" class="btn small" id="obj-more" hidden></button>
-      <div class="hint">Главное — столбец «% плана»: красный — меньше 80%, жёлтый — 80–99%, зелёный — 100% и больше. Отклонение — сколько не хватает до плана (минус) или сделано сверх плана (плюс). План не больше остатка по договору. Остальные показатели (с начала года, договор, остаток) включаются галочкой «Показать все показатели».</div>
-    </section>
-    <section class="card"><h2>Крупнейшие договоры в работе: выполнено и остаток</h2><div id="c4"></div></section>
-  </div>
+  <div id="v-kpi" hidden><div class="g-kper" id="kpi-per"></div><div id="kpi-out"></div></div>
 
-  <div id="v-ks" hidden>
-    <section class="card"><h2><span>КС выбранного периода</span><span id="ks-cnt"></span></h2>
-      <div class="seg wrap3" id="ks-f" style="margin-bottom:8px">
-        <button type="button" data-f="" aria-pressed="true">Все</button>
-        <button type="button" data-f="review" aria-pressed="false">На согласов.</button>
-        <button type="button" data-f="agreed" aria-pressed="false">Не подписаны</button>
-        <button type="button" data-f="signed" aria-pressed="false">Ждут оплаты</button>
-        <button type="button" data-f="paid" aria-pressed="false">Оплачены</button>
-      </div>
-      <div class="list" id="ks-out"></div>
-    </section>
-    <section class="card"><h2><span>Просроченные оплаты на сегодня</span><span id="od-cnt"></span></h2><div class="list" id="od-out"></div>
-      <div class="hint">Все неоплаченные КС, у которых ожидаемая дата оплаты уже прошла (дата КС + срок оплаты договора; не подписана — +15 дней, не согласована — +30 дней).</div></section>
-    <section class="card"><h2>Гарантийные удержания к возврату</h2><div class="list" id="gar-out"></div></section>
-  </div>
-  <div class="foot">Показаны только отчёты, согласованные начальником ПТО. Пока страница открыта, она обновляется каждые 10 минут.</div>
+  <div class="foot" id="foot"><div class="g-tools"><button type="button" class="btn small" id="install" hidden>Установить как приложение</button><button type="button" class="btn small" id="lookbtn" hidden>Оформление</button></div>
+    <div id="upd"></div><div>Отчёт ПТО 2.2</div></div>
 </div>
 <script>/* Расчёты отчёта ПТО — повторяют формулы старого Excel-отчёта (листы «Расчёт», «План_расч», «Объекты», «Журнал КС»).
    Работает и в браузере (window.PTO), и в node (module.exports) — для сверки с Excel. Даты — строки ГГГГ-ММ-ДД, месяцы — ГГГГ-ММ. */
@@ -1219,14 +1311,14 @@ U.get = async function (db, params) {
   const u = db.u + (db.u.includes("?") ? "&" : "?") + new URLSearchParams(Object.assign({ k: db.k, t: Date.now() }, params));
   const r = await fetch(u, { redirect: "follow" });
   const j = await r.json();
-  if (!j.ok) throw new Error(ERR[j.error] || j.error || "ошибка базы");
+  if (!j.ok) { const er = new Error(ERR[j.error] || j.error || "ошибка базы"); er.code = j.error; throw er; }
   return j;
 };
 U.post = async function (db, body) {
   // text/plain — без предварительного CORS-запроса, Apps Script его не умеет
   const r = await fetch(db.u, { method: "POST", body: JSON.stringify(Object.assign({ k: db.k }, body)), redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" } });
   const j = await r.json();
-  if (!j.ok) throw new Error(ERR[j.error] || j.error || "ошибка базы");
+  if (!j.ok) { const er = new Error(ERR[j.error] || j.error || "ошибка базы"); er.code = j.error; throw er; }
   return j;
 };
 
@@ -1567,43 +1659,234 @@ root.WD = WD;
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
+/* Сводка генерального 2.2: вход по логину и паролю, экран «главная → все объекты → карточка», KPI отдела. */
 (function(){
 "use strict";
 const {$,el}=U;
 U.pwa($("install"));
-const db=U.db("pto-director");
-let RAW=null,M=null,kind=U.sget("pto-d-kind")||"month",period=null,view=U.sget("pto-d-tab")||"sum",ksF="";
-const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-function status(t,cls){const s=$("status");s.hidden=!t;s.className="banner"+(cls?" "+cls:"");s.textContent=t||"";}
-function show(v){view=v;["sum","obj","ks","kpi"].forEach(x=>{$("v-"+x).hidden=x!==v;$("tab-"+x).setAttribute("aria-selected",String(x===v));});U.sset("pto-d-tab",v);if(M)draw();}
-async function load(quiet){
-  if(window.DEMO_DATA){RAW=window.DEMO_DATA;$("upd").dataset.t="Демонстрация на данных отчёта ПТО";status("");recalc();return;}
-  if(!db){status("Откройте страницу по ссылке руководителя (в ней адрес базы).","bad");return;}
-  if(!quiet)status("Загрузка…");
-  try{const j=await U.get(db,{a:"all"});RAW=j.data;status("");
-    $("upd").dataset.t="Обновлено в "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});recalc();}
-  catch(e){status("Не удалось загрузить: "+(e.message||"нет связи"),"bad");}
+const DEF_U="https://script.google.com/macros/s/AKfycbwrc0eU1YDK-Kmmcj1vL0sHaR9FYh2ccbPR-Dl-PVFCLTaSlCTZtwOxzAx0RIcqBiq_/exec";
+const SK="pto-director";
+const H0=new URLSearchParams(location.hash.slice(1));
+const esc=WD.esc;
+let db=null,keyFromLink=false;
+const rd=k=>{try{return JSON.parse(U.sget(k)||"null");}catch(e){return null;}};
+const saveDb=()=>U.sset(SK,JSON.stringify({u:db.u,k:db.k||"",l:db.l||""}));
+function setHash(){try{history.replaceState(null,"",location.pathname+location.search+"#u="+encodeURIComponent(db.u)+(db.l?"&l="+encodeURIComponent(db.l):""));}catch(e){}}
+function initDb(){
+  const hu=H0.get("u"),hk=H0.get("k"),st=rd(SK)||{};
+  db={u:hu||st.u||DEF_U,k:"",l:H0.get("l")||st.l||""};
+  if(hk){db.k=hk;keyFromLink=true;}                       // старая ссылка с ключом: ключ сохраняем, из адреса убираем
+  else if(st.k&&st.u===db.u)db.k=st.k;
+  saveDb();setHash();
 }
+async function fromPtoDb(){                                  // вошёл через index.html и его перенаправило сюда
+  const p=rd("pto-db");if(!p||!p.k)return false;
+  const u=p.u||db.u;if(H0.get("u")&&u!==db.u)return false;
+  try{const j=await U.get({u,k:p.k},{a:"ping"});if((j.role||(j.me&&j.me.role))==="dir"){db.u=u;db.k=p.k;saveDb();setHash();return true;}}catch(e){}
+  return false;
+}
+function status(t,cls){const s=$("status");s.hidden=!t;s.className="banner"+(cls?" "+cls:"");s.textContent=t||"";}
+function msg(t,cls,ms){status(t,cls);clearTimeout(msg.t);if(ms)msg.t=setTimeout(()=>status(""),ms);}
+function screen(x){["login","notdir"].forEach(id=>$(id).hidden=id!==x);const app=x==="app";$("tabrow").hidden=!app;$("logout").hidden=x==="login";$("lookbtn").hidden=!app;
+  if(!app){$("v-sum").hidden=true;$("v-kpi").hidden=true;}else show(view);}
+
+// ---------- вход ----------
+let LG2=false;
+function showLogin(note,bad){
+  RAW=null;screen("login");status("");LG2=false;$("lg-1").hidden=false;$("lg-2").hidden=true;$("lg-t").textContent="Вход";$("lg-b").textContent="Войти";
+  const le=$("lg-e");le.hidden=!note;le.textContent=note||"";le.className="g-lgnote"+(bad?" bad":"");
+  if(db.l&&!$("lg-l").value)$("lg-l").value=db.l;
+  setTimeout(()=>{try{($("lg-l").value?$("lg-p"):$("lg-l")).focus();}catch(e){}},50);
+}
+$("lg-f").addEventListener("submit",async ev=>{ev.preventDefault();
+  const le=$("lg-e"),bt=$("lg-b"),err=t=>{le.textContent=t;le.className="g-lgnote bad";le.hidden=false;};le.hidden=true;
+  const login=$("lg-l").value.trim(),password=$("lg-p").value;
+  if(!login||!password){err("Введите логин и пароль");return;}
+  const body={a:LG2?"passwd":"login",login,password};
+  if(LG2){const n1=$("lg-n1").value,n2=$("lg-n2").value;if(n1.length<6){err("Пароль — не короче 6 символов");return;}if(n1!==n2){err("Пароли не совпадают");return;}body.newPassword=n1;}
+  bt.disabled=true;
+  try{const r=await fetch(db.u,{method:"POST",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});const j=await r.json();
+    if(!j.ok)throw new Error(j.error==="key"?"Неверный логин или пароль":(j.error||"ошибка входа"));
+    if(j.mustChange){LG2=true;$("lg-1").hidden=true;$("lg-2").hidden=false;$("lg-t").textContent="Здравствуйте, "+(j.name||login)+". Смените пароль";$("lg-b").textContent="Сохранить пароль и войти";$("lg-n1").focus();return;}
+    if(!j.key)throw new Error("база не выдала ключ входа");
+    db.k=j.key;db.l=login;keyFromLink=false;saveDb();setHash();$("lg-p").value="";$("lg-n1").value="";$("lg-n2").value="";
+    load();}
+  catch(e){err(e.message||"нет связи");}finally{bt.disabled=false;}
+});
+function logout(ask){if(ask&&!confirm("Выйти? Для входа понадобятся логин и пароль."))return;db.k="";keyFromLink=false;saveDb();setHash();for(const k in KPIC)delete KPIC[k];showLogin();}
+$("logout").onclick=()=>logout(true);$("nd-out").onclick=()=>logout(false);
+function showNotDir(me){
+  screen("notdir");status("");
+  $("nd-t").textContent=(me&&me.name?"Вы вошли как «"+me.name+"». ":"")+"Сводка открывается только руководителю. Ваша рабочая страница — «Отчёт ПТО».";
+  $("nd-a").href="index.html#u="+encodeURIComponent(db.u)+(keyFromLink&&db.k?"&k="+encodeURIComponent(db.k):"")+(db.l?"&l="+encodeURIComponent(db.l):"");
+  if(!keyFromLink){db.k="";saveDb();}
+}
+
+// ---------- данные ----------
+let RAW=null,view=U.sget("pto-d-tab")==="kpi"?"kpi":"sum";
+let MC={},RM={},MS=[],YR="",LAST="",NEXT="",OR=[],C=null,TODAY="";
+const S={mode:["m","q","y"].includes(U.sget("pto-d-mode"))?U.sget("pto-d-mode"):"m",mi:null,qi:null,scr:"home",obj:null,resp:"Все",sel:null};
+async function load(quiet){
+  if(window.DEMO_DATA){RAW=window.DEMO_DATA;$("upd").textContent="Демонстрация на данных отчёта ПТО";screen("app");recalc();return;}
+  if(!db.k){showLogin();return;}
+  if(!quiet)status("Загрузка…");
+  try{const j=await U.get(db,{a:"all"});
+    const role=j.role||(j.me&&j.me.role);
+    if(role!=="dir"){showNotDir(j.me);return;}
+    RAW=j.data;["ks","plan","objects","pays","gar","notes","kpi"].forEach(k=>RAW[k]=RAW[k]||[]);status("");
+    $("upd").textContent="Обновлено в "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})+" · показаны только согласованные начальником ПТО план и КС";
+    if($("v-sum").hidden&&$("v-kpi").hidden)screen("app");recalc();}
+  catch(e){
+    if(e.code==="key"){db.k="";keyFromLink=false;saveDb();showLogin("Сеанс завершён, войдите снова",false);return;}
+    status("Не удалось загрузить: "+(e.message||"нет связи"),"bad");}
+}
+const pad=n=>String(n).padStart(2,"0");
 function recalc(){
-  const today=U.todayISO();
-  M=PTO.compute(RAW,{kind,period,today});period=M.period.key;
-  const sel=$("p-sel");sel.innerHTML="";M.list.forEach(p=>{const o=el("option",null,p.label);o.value=p.key;if(p.key===period)o.selected=true;sel.appendChild(o);});
-  document.querySelectorAll("#kind button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===kind)));
-  $("upd").textContent=($("upd").dataset.t||"")+" · "+(M.ksCount?"КС за период: "+M.ksCount+" шт.":"⚠ за выбранный период КС в журнале нет")+" · данные по "+PTO.monthLabel(M.B20).toLowerCase();
+  TODAY=U.todayISO();MC={};RM={};
+  const prev=PTO.addM(TODAY.slice(0,7),-1);
+  LAST=(RAW.ks||[]).filter(k=>k.month&&k.month<=prev).map(k=>k.month).sort().pop()||prev;   // последний закрытый месяц — как в 2.1
+  YR=LAST.slice(0,4);NEXT=PTO.addM(LAST,1);MS=[];for(let i=1;i<=+LAST.slice(5);i++)MS.push(YR+"-"+pad(i));
+  MS.concat(NEXT.slice(0,4)===YR?[NEXT]:[]).forEach(m=>{const c=PTO.compute(RAW,{kind:"month",period:m,today:TODAY});MC[m]=c;const r={};c.rows.forEach(x=>{r[x.name]=x;});RM[m]=r;});
+  idx();OR=PTO.objectRows(RAW,TODAY);C=WD.calc(RAW,TODAY);
+  const n=MS.length-1;if(S.mi===null||S.mi>n)S.mi=n;if(S.mi<0)S.mi=0;
+  const qL=Math.floor(n/3);if(S.qi===null||S.qi>qL)S.qi=qL;
   draw();
 }
-function tile(host,label,val,unit,sub,cls,title){
-  const t=el("div","tile"+(cls?" "+cls:""));t.appendChild(el("small",null,label));
-  const b=el("b");b.textContent=val;if(unit){b.appendChild(el("u",null,unit));}if(title)b.title=title;t.appendChild(b);
-  if(sub){const s=el("div","s");sub.forEach((x,i)=>{if(i)s.appendChild(document.createTextNode(" · "));if(typeof x==="string")s.appendChild(document.createTextNode(x));else{const e=el("em",x.cls||null,x.v);s.appendChild(e);}});t.appendChild(s);}
-  host.appendChild(t);return t;
+const MN=PTO.MN,MNs=["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"],QN=["I","II","III","IV"];
+const mi=m=>+m.slice(5)-1;
+const sum=(a,f)=>a.reduce((s,x)=>s+(f(x)||0),0);
+const nf=(v,d)=>v.toLocaleString("ru-RU",{minimumFractionDigits:d,maximumFractionDigits:d});
+const mln=v=>nf(Math.round(v/1e6),0),mln1=v=>nf(v/1e6,1),mlrd=v=>nf(v/1e9,1);
+const money=v=>Math.abs(v)>=1e9?mlrd(v)+"<u>млрд</u>":mln(v)+"<u>млн</u>";
+const moneyT=v=>Math.abs(v)>=1e9?mlrd(v)+" млрд":mln(v)+" млн";
+const col=p=>p==null?"var(--g-plan)":p>=1?"var(--g-cok)":p>=.8?"var(--g-cwarn)":"var(--g-cbad)";
+const cls=p=>p==null?"":p>=1?"ok":p>=.8?"warn":"bad";
+const pct=p=>p==null?"—":p>9.99?">999%":Math.round(p*100)+"%";
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c;};
+function period(){
+  if(S.mode==="m"){const m=MS[S.mi];return {ms:[m],title:MN[mi(m)]+" "+YR,short:MN[mi(m)].toLowerCase(),word:"месяц"};}
+  if(S.mode==="q"){const ms=MS.slice(S.qi*3,S.qi*3+3);return {ms,title:QN[S.qi]+" кв. "+YR+(ms.length<3?" ("+(ms.length>1?MNs[mi(ms[0])]+"–":"")+MNs[mi(ms[ms.length-1])]+")":""),short:QN[S.qi]+" квартал",word:"квартал"};}
+  return {ms:MS.slice(),title:YR+" год"+(MS.length<12?" (янв"+(MS.length>1?"–"+MNs[mi(LAST)]:"")+")":""),short:"год",word:"год"};
 }
-const M_=v=>U.mln(v);const R_=v=>U.rub0(v)+" руб";
-function pctTile(host,label,v,sub){const t=tile(host,label,U.pct(v,1),"",sub);t.querySelector("b").className=U.pctClass(v);}
-function draw(){
-  if(view==="sum")drawSum();else if(view==="obj")drawObj();else if(view==="kpi")drawKpi();else drawKs();
+// план и факт объекта за период — по правилам PTO.compute 2.1: план = сумма планов закрытых месяцев периода,
+// но не больше остатка договора на начало периода; факт = КС-2 этих месяцев. Для одного месяца это ровно PTO.compute(месяц).
+const nm=v=>(v===null||v===undefined||v===""||isNaN(v))?0:+v;
+let PL={},KM={};
+function idx(){PL={};KM={};(RAW.plan||[]).forEach(x=>{if(!x.obj||!x.month)return;const o=PL[x.obj]||(PL[x.obj]={});o[x.month]=(o[x.month]||0)+nm(x.sum);});
+  (RAW.ks||[]).forEach(k=>{if(!k.obj||!k.month)return;const o=KM[k.obj]||(KM[k.obj]={});o[k.month]=(o[k.month]||0)+nm(k.ks2);});}
+const OBJ=name=>RAW.objects.find(o=>o.name===name)||{};
+function capAt(o,m){if(!nm(o.sum))return Infinity;const km=KM[o.name]||{};let d=0;for(const x in km)if(x>="2026-01"&&x<m)d+=km[x];return Math.max(0,+o.sum-nm(o.done0)-d);}
+const oP=(name,ms)=>{const pl=PL[name]||{};return Math.min(sum(ms,m=>pl[m]),capAt(OBJ(name),ms[0]));};
+const oF=(name,ms)=>{const km=KM[name]||{};return sum(ms,m=>km[m]);};
+function rows(ms){return RAW.objects.map((o,i)=>{const p=oP(o.name,ms),f=oF(o.name,ms);return {o,i,p,f,pc:p?f/p:null};}).filter(r=>r.o.status==="В работе"||r.p||r.f);}
+const P=ms=>sum(rows(ms),r=>r.p),F=ms=>sum(rows(ms),r=>r.f);
+function verdict(pc){if(pc==null)return["","Плана на период нет"];if(pc>=1)return["ok","План выполнен"];if(pc>=.8)return["warn","Почти выполнен"];return["bad","План не выполнен"];}
+function pfp(p,f,pc,big){return `<div class="g-pfp ${big?"big3":""}"><div><small>План</small><b>${mln1(p)}</b></div><div><small>Факт</small><b>${mln1(f)}</b></div><div><small>Выполнение</small><b class="${cls(pc)}">${pct(pc)}</b></div></div>`;}
+const bar=(pc,h)=>`<div class="g-bar"${h?` style="height:${h}px"`:""}><i style="width:${Math.max(0,Math.min(100,(pc||0)*100))}%;background:${col(pc)}"></i></div>`;
+function head(){
+  const y=S.mode==="y",n=MS.length-1,pd=S.mode==="m"?S.mi<=0:S.qi<=0,nd=S.mode==="m"?S.mi>=n:S.qi>=Math.floor(n/3);
+  return `<div class="g-seg" role="group" aria-label="Период">${[["m","Месяц"],["q","Квартал"],["y","Год"]].map(([k,t])=>`<button type="button" data-mode="${k}" class="${S.mode===k?"on":""}" aria-pressed="${S.mode===k}">${t}</button>`).join("")}</div>
+  <div class="g-mon"><button type="button" data-d="-1" aria-label="Назад" class="${y?"inv":""}" ${y||pd?"disabled":""}>‹</button><h1>${period().title}</h1><button type="button" data-d="1" aria-label="Вперёд" class="${y?"inv":""}" ${y||nd?"disabled":""}>›</button></div>`;
 }
-// KPI отдела и начальника ПТО: считает база (по всем данным), страница только показывает
+function chart(pms){
+  const vis=MS,PF=vis.map(m=>[P([m]),F([m])]),mx=Math.max(1,...PF.map(x=>Math.max(x[0],x[1])));
+  const sel=S.sel&&vis.includes(S.sel)?S.sel:pms[pms.length-1];
+  const bars=vis.map((m,i)=>{const [p,f]=PF[i],pc=p?f/p:null,inP=pms.includes(m);
+    return `<button type="button" class="c ${inP?"cur":"dim"} ${m===sel?"sel":""}" data-m="${m}" aria-label="${MN[mi(m)]}"><div class="col" style="height:${Math.max(2,f/mx*125)}px;background:${col(pc)}"></div>${p?`<span class="pl" style="bottom:${23+p/mx*125}px"></span>`:""}<div class="m">${MNs[mi(m)]}</div></button>`;}).join("");
+  const [sp,sf]=PF[vis.indexOf(sel)];
+  return `<div class="g-chart">${bars}</div>
+  <div class="g-tip"><b>${MN[mi(sel)]}:</b> закрыто ${moneyT(sf)} из ${moneyT(sp)}${sp?` — <b class="${cls(sf/sp)}">${pct(sf/sp)}</b>`:""}</div>
+  <div class="g-leg"><span><i style="background:var(--g-cok)"></i>план выполнен</span><span><i style="background:var(--g-cwarn)"></i>80–99%</span><span><i style="background:var(--g-cbad)"></i>меньше 80%</span><span><i style="background:var(--g-fg);height:3px;vertical-align:3px"></i>план</span></div>`;
+}
+function home(){
+  const pr=period(),ms=pr.ms,R=rows(ms),p=sum(R,r=>r.p),f=sum(R,r=>r.f),pc=p?f/p:null,[vc,vt]=verdict(pc);
+  const lastM=ms[ms.length-1],yM=MS.slice(0,mi(lastM)+1),yR=rows(yM),yp=sum(yR,r=>r.p),yf=sum(yR,r=>r.f),y=yp?yf/yp:null;
+  const owe=sum(OR,o=>o.debt);                                            // подписанные, но не оплаченные КС (к оплате)
+  const uns=C.unsigned,unsS=sum(uns,k=>+k.ks2||0);
+  const lag=R.filter(r=>r.p>0&&r.f<r.p*.8).sort((a,b)=>(b.p-b.f)-(a.p-a.f)),lagS=sum(lag,r=>r.p-r.f);
+  const nL=C.live.length,nPl=C.planned.length;
+  const iss=[];
+  if(lag.length)iss.push(["",`Отстают ${lag.length} ${plural(lag.length,"объект","объекта","объектов")} — недобор ${moneyT(lagS)}`,lag.slice(0,3).map(r=>esc(r.o.name)).join(", ")+(lag.length>3?" и другие":""),"list"]);
+  if(uns.length)iss.push(["",`Заказчики не подписали ${uns.length} КС на ${moneyT(unsS)}`,"Работа выполнена, но деньги не придут, пока КС не подписаны"]);
+  iss.push([nPl<nL?"w":"o",`Планы на ${MN[mi(C.planM)].toLowerCase()}: ${nPl} из ${nL} ${plural(nL,"объекта","объектов","объектов")}`,nPl<nL?"По остальным согласованного плана ещё нет":"Согласованы по всем объектам в работе"]);
+  const remN=OR.filter(o=>o.status!=="Завершён"&&+o.sum>0).length,remain=MC[LAST].money.remain;
+  const second=S.mode==="y"
+    ?`<section class="g-card g-mid"><small>Остаток по договорам</small><div class="v">${money(remain)}</div><div class="s">по ${remN} ${plural(remN,"объекту","объектам","объектам")} в работе</div></section>`
+    :`<section class="g-card g-mid"><small>С начала года</small><div class="v">${money(yf)}</div><div class="s">${pct(y)} от плана ${moneyT(yp)}</div>${bar(y,8)}</section>`;
+  return head()+`
+  <section class="g-card"><div class="g-ttl">Итого по всем объектам за ${pr.word}, млн</div>${pfp(p,f,pc,true)}${bar(pc)}<div class="g-verdict ${vc}">${vt}</div></section>
+  <div class="g-row2">${second}
+    <section class="g-card g-mid"><small>Заказчики должны</small><div class="v">${money(owe)}</div><div class="s">по подписанным КС</div></section></div>
+  <h2>Главное</h2>
+  <section class="g-card">${iss.slice(0,3).map((x,i)=>`<div class="g-issue" ${x[3]?`data-go="${x[3]}" role="button" tabindex="0"`:""}><div class="n ${x[0]}">${i+1}</div><div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join("")}</section>
+  <h2>По месяцам — нажмите на столбец</h2>
+  <section class="g-card">${chart(ms)}</section>
+  <button type="button" class="g-more" data-go="list">Все объекты (${R.length}) →</button>`;
+}
+const respOf=o=>o.resp||"Не назначен";
+function list(){
+  const pr=period(),R=rows(pr.ms);
+  const resps=["Все",...[...new Set(R.map(r=>respOf(r.o)))].sort((a,b)=>a.localeCompare(b,"ru"))];
+  if(!resps.includes(S.resp))S.resp="Все";
+  const FR=R.filter(r=>S.resp==="Все"||respOf(r.o)===S.resp);
+  const g={bad:[],warn:[],ok:[],none:[]};FR.forEach(r=>{g[r.p?cls(r.pc):"none"].push(r);});
+  g.bad.sort((a,b)=>(b.p-b.f)-(a.p-a.f));g.warn.sort((a,b)=>a.pc-b.pc);g.ok.sort((a,b)=>b.f-a.f);g.none.sort((a,b)=>b.f-a.f||a.o.name.localeCompare(b.o.name,"ru"));
+  const item=r=>`<button type="button" class="g-o" data-obj="${r.i}"><div class="nm"><b>${esc(r.o.name)}</b><span>${esc(r.o.resp||"—")}${r.o.status&&r.o.status!=="В работе"?" · "+esc(r.o.status):""}</span></div><span class="v">${mln1(r.p)}</span><span class="v">${mln1(r.f)}</span><span class="v ${cls(r.pc)}">${pct(r.pc)}</span></button>`;
+  const hdr=`<div class="g-o h"><span>Объект</span><span class="v">План</span><span class="v">Факт</span><span class="v">%</span></div>`;
+  const grp=(k,t,c)=>g[k].length?`<div class="g-grp ${c}">${t} — ${g[k].length}</div><section class="g-card">${hdr}${g[k].map(item).join("")}</section>`:"";
+  const p=sum(FR,r=>r.p),f=sum(FR,r=>r.f);
+  return `<button type="button" class="g-back" data-go="home">‹ Сводка</button>`+head()+`
+  <section class="g-card g-tot"><div class="g-ttl">Итого${S.resp==="Все"?" по всем объектам":": "+esc(S.resp)} — ${FR.length} ${plural(FR.length,"объект","объекта","объектов")}, млн</div>${pfp(p,f,p?f/p:null)}${bar(p?f/p:null)}</section>
+  <div class="g-chips" role="group" aria-label="Руководитель">${resps.map(r=>`<button type="button" data-resp="${esc(r)}" class="${S.resp===r?"on":""}" aria-pressed="${S.resp===r}">${esc(r)}</button>`).join("")}</div>
+  ${grp("bad","Отстают (меньше 80%)","bad")}${grp("warn","Близко к плану (80–99%)","warn")}${grp("ok","План выполнен","ok")}
+  ${g.none.length?`<details class="g-card"><summary>Нет плана на период — ${g.none.length}</summary>${hdr}${g.none.map(item).join("")}</details>`:""}
+  ${FR.length?"":`<section class="g-card g-empty">Объектов нет</section>`}`;
+}
+function ksTags(k){
+  const s=k.sign==="Подписана"?["ok","Подписана"]:k.agr==="Согласована"?["warn","Согласована, не подписана"]:["warn","На согласовании"];
+  const p=k.pay==="Оплачена"?["ok","Оплачена"+(k.payDate?" "+U.ru(k.payDate):"")]:k.pay==="Частично"?["warn","Оплачена частично"]:[k.sign==="Подписана"?"bad":"","Не оплачена"];
+  return `<span class="g-tag ${s[0]}">${s[1]}</span><span class="g-tag ${p[0]}">${p[1]}</span>`;
+}
+function objScr(){
+  const o=RAW.objects[S.obj];if(!o){S.scr="list";return list();}
+  const pr=period(),p=oP(o.name,pr.ms),f=oF(o.name,pr.ms),pc=p?f/p:null,orow=OR.find(x=>x.name===o.name)||{};
+  const ms=MS.concat(RM[NEXT]?[NEXT]:[]).filter(m=>(RM[m][o.name]||{}).planP||(m!==NEXT&&(RM[m][o.name]||{}).factPct));
+  const by=PTO.index(RAW),ks=(RAW.ks||[]).filter(k=>k.obj===o.name&&pr.ms.includes(k.month)).map(k=>PTO.enrichKs(k,by)).sort((a,b)=>(b.date||b.wdate||"").localeCompare(a.date||a.wdate||""));
+  const sm=+o.sum||0;
+  return `<button type="button" class="g-back" data-go="list">‹ Все объекты</button>
+  <div class="g-oh"><h1>${esc(o.name)}</h1><div>Руководитель: ${esc(o.resp||"—")} · ПТО: ${esc(o.pto||"—")}${o.status&&o.status!=="В работе"?" · "+esc(o.status):""}</div></div>
+  ${head()}
+  <section class="g-card"><div class="g-ttl">За ${pr.short}, млн</div>${pfp(p,f,pc)}${bar(pc)}</section>
+  <section class="g-card"><div class="g-kv"><div><small>Договор</small><b>${sm?moneyT(sm):"—"}</b></div><div><small>Выполнено</small><b>${sm?pct(orow.doneAll/sm):"—"}</b></div><div><small>Остаток</small><b>${sm?moneyT(orow.remain):"—"}</b></div></div></section>
+  <h2>По месяцам, млн</h2>
+  <section class="g-card"><table class="g-mt"><tr><th>Месяц</th><th>План</th><th>Факт</th><th>%</th></tr>${ms.map(m=>{const r=RM[m][o.name]||{},pp=r.planP||0,ff=m===NEXT?null:(r.factPct||0),c=pp&&ff!=null?ff/pp:null;
+    return `<tr class="${pr.ms.includes(m)?"in":""}"><td>${MN[mi(m)]}${m===NEXT?" (план)":""}</td><td>${pp?mln1(pp):"—"}</td><td>${ff?mln1(ff):"—"}</td><td class="p ${cls(c)}">${pct(c)}</td></tr>`;}).join("")||`<tr><td colspan="4" class="g-empty">Нет данных за ${YR} год</td></tr>`}</table></section>
+  <h2>КС за ${pr.short} — ${ks.length}</h2>
+  <section class="g-card">${ks.length?ks.map(k=>`<div class="g-ksi"><div class="h"><span>${k.date?U.ru(k.date):PTO.monthLabel(k.month)}</span><b>${mln1(+k.ks2||0)} млн</b></div>${k.num?`<div class="nmk">${esc(k.num)}</div>`:""}${ksTags(k)}</div>`).join(""):`<span class="g-empty">КС за этот период нет</span>`}</section>`;
+}
+function drawSum(){const h=$("gd");h.innerHTML=S.scr==="home"?home():S.scr==="list"?list():objScr();}
+function kpiKey(){return S.mode==="m"?{kind:"month",period:MS[S.mi]}:S.mode==="q"?{kind:"quarter",period:YR+"-Q"+(S.qi+1)}:{kind:"year",period:YR};}
+function draw(){if(!RAW||!MS.length)return;if(view==="kpi"){$("kpi-per").innerHTML=head();drawKpi();}else drawSum();}
+function show(v){view=v==="kpi"?"kpi":"sum";$("v-sum").hidden=view!=="sum";$("v-kpi").hidden=view!=="kpi";["sum","kpi"].forEach(x=>$("tab-"+x).setAttribute("aria-selected",String(x===view)));U.sset("pto-d-tab",view);draw();}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("#gd [data-mode],#gd [data-d],#gd [data-go],#gd [data-obj],#gd [data-resp],#gd .g-chart .c,#kpi-per [data-mode],#kpi-per [data-d]");if(!t||t.disabled)return;
+  const n=MS.length-1;let top=false;
+  if(t.dataset.mode){S.mode=t.dataset.mode;S.sel=null;U.sset("pto-d-mode",S.mode);}
+  else if(t.dataset.d){const d=+t.dataset.d;if(S.mode==="m")S.mi=Math.max(0,Math.min(n,S.mi+d));else if(S.mode==="q")S.qi=Math.max(0,Math.min(Math.floor(n/3),S.qi+d));S.sel=null;}
+  else if(t.dataset.go){S.scr=t.dataset.go;top=true;}
+  else if(t.dataset.obj){S.obj=+t.dataset.obj;S.scr="obj";top=true;}
+  else if(t.dataset.resp){S.resp=t.dataset.resp;}
+  else if(t.dataset.m){S.sel=t.dataset.m;}
+  draw();if(top)window.scrollTo(0,0);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches(".g-issue[data-go]")){S.scr=e.target.dataset.go;draw();window.scrollTo(0,0);}});
+
+// ---------- выгрузка ----------
+$("exp-host").appendChild(WD.exportBtn([{g:"Планы на следующий месяц"},{t:"Планы · PDF",a:{kind:"plan",format:"pdf"}},{t:"Планы · Excel",a:{kind:"plan",format:"xlsx"}},
+  {g:"Полный отчёт ПТО"},{t:"Полный отчёт · PDF",a:{kind:"full",format:"pdf"}},{t:"Полный отчёт · Excel",a:{kind:"full",format:"xlsx"}}],
+  ()=>({planMonth:C?C.planM:PTO.addM(U.todayISO().slice(0,7),1),raw:RAW,scope:null,onlyApproved:true,user:{name:"Руководитель",role:"dir"}}),msg));
+
+// ---------- KPI отдела и начальника ПТО: считает база (по всем данным), страница только показывает ----------
 const KPIC={};
 const PLAIN={
   dept:{plan:"Сколько работ из запланированных заказчик уже принял (акт КС согласован, подписан или оплачен). Цель — 100%: принято столько, сколько планировали.",
@@ -1621,7 +1904,7 @@ const PLAIN={
 };
 const plainOf=set=>it=>PLAIN[set][it.k]||it.how;
 async function drawKpi(){
-  const out=$("kpi-out"),k2=kind==="week"?"month":kind,p2=kind==="week"?PTO.addDays(M.period.start,3).slice(0,7):period,key=k2+"|"+p2;
+  const out=$("kpi-out"),kk=kpiKey(),k2=kk.kind,p2=kk.period,key=k2+"|"+p2;
   let K=KPIC[key];
   if(!K){
     if(window.DEMO_DATA){K=PTO.kpi(RAW,{today:U.todayISO(),kind:k2,period:p2});K.cfg=PTO.kpiCfg(RAW,U.todayISO().slice(0,7));}
@@ -1695,201 +1978,15 @@ function kpiSettings(K){
   if(!can)sec.appendChild(el("div","hint","В демонстрации сохранить нельзя — настройки сохраняются при открытии страницы по ссылке руководителя."));
   return sec;
 }
-/* «А + светофор»: что требует внимания и объекты по риску — сверху сводки, считается из RAW */
-let wdAll=false;
-function wdMsg(t,cls,ms){status(t,cls);clearTimeout(wdMsg.t);if(ms)wdMsg.t=setTimeout(()=>status(""),ms);}
-/* столбцы план/факт с подписями «250,5 млн»; размер SVG = размер карточки, поэтому шрифт не масштабируется */
-function wdChart(host,cm){
-  const NS="http://www.w3.org/2000/svg",mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
-  const W=Math.max(260,Math.round(host.clientWidth)),H=Math.max(220,Math.round(host.clientHeight));
-  const n=cm.length,L=34,B=22,bw=(W-L)/n,w=Math.max(3,bw*.36),both=w>=13,FS=12;
-  const lab=v=>U.mln(v)+" млн",LH=Math.round(FS*0.6*("000,0 млн".length))+8;
-  const vals=cm.flatMap(x=>[x.plan||0,x.fact||0]),m0=Math.max(1,...vals),st0=Math.pow(10,Math.floor(Math.log10(m0/4))),stp=[1,2,2.5,5,10].map(k=>k*st0).find(v=>v*4>=m0),mx=stp*4;
-  const T=LH,y=v=>T+(H-T-B)*(1-v/mx),svg=mk("svg",{width:W,height:H,viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"План и факт по месяцам"});
-  for(let i=0;i<=4;i++){const v=mx*i/4,yy=y(v);svg.appendChild(mk("line",{x1:L,x2:W,y1:yy,y2:yy,class:"grid"}));const t=mk("text",{x:L-4,y:yy+4,"text-anchor":"end",class:"tick"});t.textContent=String(Math.round(v/1e5)/10).replace(".",",");svg.appendChild(t);}
-  const pc=css("--c-plan"),fc=css("--c-fact");
-  cm.forEach((x,i)=>{const x0=L+i*bw+(bw-2*w-2)/2;
-    [[x.plan,pc,0,"План"],[x.fact,fc,1,"Факт"]].forEach(([v,c,j,nm])=>{if(v==null)return;const xx=x0+j*(w+2),yy=y(v||0);
-      const r=mk("rect",{x:xx,y:yy,width:w,height:Math.max(0,H-B-yy),fill:c,rx:2});const tt=mk("title",{});tt.textContent=PTO.monthLabel(x.m)+" · "+nm+" "+lab(v||0);r.appendChild(tt);svg.appendChild(r);
-      if(v>0&&(both||j===1)){const cx=xx+w/2+FS*.36,t=mk("text",{x:cx,y:yy-4,transform:"rotate(-90 "+cx+" "+(yy-4)+")",class:"wd-vl"});t.textContent=lab(v);svg.appendChild(t);}});
-    const t=mk("text",{x:L+i*bw+bw/2,y:H-6,"text-anchor":"middle",class:"tick"});t.textContent=x.label;svg.appendChild(t);});
-  host.innerHTML="";host.appendChild(svg);
-}
-function drawWd(){
-  const out=$("wd-sum");out.innerHTML="";const today=U.todayISO();
-  let C;try{C=WD.calc(RAW,today);}catch(e){console.error(e);return;}
-  const exp=WD.exportBtn([{g:"Планы на "+WD.mlow(C.planM)},{t:"Планы · PDF",a:{kind:"plan",format:"pdf"}},{t:"Планы · Excel",a:{kind:"plan",format:"xlsx"}},
-    {g:"Полный отчёт ПТО"},{t:"Полный отчёт · PDF",a:{kind:"full",format:"pdf"}},{t:"Полный отчёт · Excel",a:{kind:"full",format:"xlsx"}}],
-    ()=>({planMonth:C.planM,raw:RAW,scope:null,onlyApproved:true,user:{name:"Руководитель",role:"dir"}}),wdMsg);
-  const A=WD.attention(C);
-  out.appendChild(WD.head("Требует внимания",A.length?WD.plural(A.length,"пункт","пункта","пунктов"):"",exp));
-  const go={ks:()=>show("ks"),gar:()=>show("ks"),obj:()=>show("obj"),plan:()=>show("obj")};
-  const al=el("div","wd-al");
-  if(!A.length)al.appendChild(WD.item({c:"ok",t:"Срочных вопросов нет",s:"Прошлый месяц закрыт, планы поданы, КС подписаны"}));
-  A.forEach(x=>al.appendChild(WD.item(Object.assign({},x,{on:go[x.go]||null}))));out.appendChild(al);
-  const rm=(()=>{const lk=(RAW.ks||[]).filter(k=>k.month&&k.month<=C.prev).map(k=>k.month).sort().pop();return lk||C.prev;})();
-  const R=WD.risk(C,rm),cnt=c=>R.filter(r=>r.c===c).length;
-  const dots=el("span","wd-dots");[["bad","красный"],["warn","жёлтый"],["info","синий"],["ok","зелёный"]].forEach(([c,t])=>{const i=el("i",c,String(cnt(c)));i.title=t;dots.appendChild(i);});
-  const h=WD.head("Объекты в работе по риску · "+WD.mlow(rm),"",dots);out.appendChild(h);
-  const rl=el("div","wd-al wd-risk"+(wdAll?"":" cut"));
-  R.forEach(r=>rl.appendChild(WD.item({c:r.c,t:r.o.name,s:[r.o.resp,r.why].filter(Boolean).join(" · "),v:r.p||r.f?U.mln(r.f)+" / "+U.mln(r.p):"—",vs:"факт / план, млн"})));
-  out.appendChild(rl);
-  if(R.length>8&&!wdAll){const b=el("button","btn small wd-more","Показать все ("+R.length+")");b.type="button";b.onclick=()=>{wdAll=true;rl.classList.remove("cut");b.remove();};out.appendChild(b);}
-  out.appendChild(el("div","hint","Красный — меньше 70% плана, жёлтый — 70–89% или КС без подписи, синий — нет плана и факта, зелёный — в графике. "+(C.hasRep?"":"Учтены только согласованные начальником ПТО отчёты.")));
-  // график план/факт по месяцам и отставание за месяц — карточки одной высоты, график тянется на всю высоту
-  const g2=el("div","grid2 wd-g2");out.appendChild(g2);
-  const c1=el("section","card wd-cc");c1.appendChild(el("h2",null,"План и факт по месяцам "+M.year+", млн руб"));const ch=el("div","wd-ch");c1.appendChild(ch);
-  const lg=el("div","wd-lg");[["План","--c-plan"],["Факт КС-2","--c-fact"]].forEach(([t,v])=>{const sp=el("span");const i=el("i");i.style.background=css(v);sp.appendChild(i);sp.appendChild(document.createTextNode(t));lg.appendChild(sp);});c1.appendChild(lg);g2.appendChild(c1);
-  const lag=R.filter(r=>r.p>0&&r.f<r.p).sort((a,b)=>(a.f-a.p)-(b.f-b.p)).slice(0,5);
-  const c2=el("section","card");const h2=el("h2");h2.appendChild(el("span",null,"Отставание за "+WD.mlow(rm)));h2.appendChild(el("span",null,"топ-5"));c2.appendChild(h2);
-  if(!lag.length)c2.appendChild(el("div","empty","Отставания от плана нет."));
-  else{const tw=el("div","tablewrap"),t=el("table","t wd-t");t.innerHTML="<thead><tr><th>Объект</th><th>План</th><th>Факт</th><th>Откл.</th></tr></thead>";const tb=el("tbody");
-    lag.forEach(r=>{const tr=el("tr"),n=el("td");n.appendChild(document.createTextNode(r.o.name));if(r.o.resp)n.appendChild(el("small",null,r.o.resp));tr.appendChild(n);
-      tr.appendChild(el("td","n",U.mln(r.p)));tr.appendChild(el("td","n",U.mln(r.f)));tr.appendChild(el("td","n bad",U.mln(r.f-r.p)));tb.appendChild(tr);});
-    t.appendChild(tb);tw.appendChild(t);c2.appendChild(tw);c2.appendChild(el("div","hint","млн руб · факт — КС-2 за "+WD.mlow(rm)));}
-  g2.appendChild(c2);
-  wdChart(ch,M.chartMonths);
-}
-function drawSum(){
-  const m=M,mo=m.money;
-  drawWd();
-  let h=$("t-per");h.innerHTML="";
-  tile(h,m.week?"План месяца":"План за период",M_(m.plan),"млн",[m.week?"на неделю план не задаётся":{v:String(m.objPlanned)},m.week?"":"объектов с планом"].filter(Boolean),"",R_(m.plan));
-  tile(h,m.factLabel,M_(m.fact),"млн",m.week?["факт месяца всего",{v:M_(m.factMonth)+" млн"}]:["к пр. периоду",{v:m.prevChange===null?"—":(m.prevChange>0?"+":"")+U.pct(m.prevChange,0),cls:m.prevChange===null?"":(m.prevChange<0?"bad":"ok")}],"",R_(m.fact));
-  pctTile(h,m.week?"Выполнение плана месяца":"Выполнение плана",m.pct,["отклонение",{v:(m.dev>0?"+":"")+M_(m.dev)+" млн",cls:m.dev<0?"bad":"ok"}]);
-  tile(h,"КС оформлено за период",String(m.ksCount),"шт.",["объектов в работе",{v:String(m.objLive)}]);
-  h=$("t-ytd");h.innerHTML="";
-  const np=m.fcNoPlan||[],npL=np.map(x=>PTO.MN[+x.slice(5)-1].slice(0,3).toLowerCase()).join(", ");
-  tile(h,"План с начала года",M_(m.planY),"млн",[np.length&&m.planLast?"план внесён по "+PTO.monthLabel(m.planLast).toLowerCase():"план года всего",{v:M_(m.planYear)+" млн"}],"",R_(m.planY));
-  tile(h,"Факт с начала года",M_(m.factY),"млн",["отклонение",{v:(m.devY>0?"+":"")+M_(m.devY)+" млн",cls:m.devY<0?"bad":"ok"}],"",R_(m.factY));
-  pctTile(h,"Выполнение с начала года",m.pctY,["темп для прогноза",{v:U.pct(m.rate,1)}]);
-  tile(h,"Прогноз выполнения "+m.year+" года",M_(m.forecast),"млн",np.length?["плана ещё нет ("+npL+") — по среднему факту",{v:M_(m.fcRunRate)+" млн/мес"}]:["разрыв с планом года",{v:(m.gap>0?"+":"")+M_(m.gap)+" млн",cls:m.gap<0?"bad":"ok"}],"",R_(m.forecast));
-  h=$("t-st");h.innerHTML="";
-  tile(h,"На согласовании у заказчика",M_(m.st.review.sum),"млн",["КС",{v:m.st.review.n+" шт."}]);
-  tile(h,"Согласовано, не подписано",M_(m.st.agreed.sum),"млн",["КС",{v:m.st.agreed.n+" шт."}]);
-  tile(h,"Подписано, ждёт оплаты (к оплате)",M_(m.st.signed.sum),"млн",["КС",{v:m.st.signed.n+" шт."}]);
-  tile(h,"Оплачено (КС-2)",M_(m.st.paid.sum),"млн",["КС",{v:m.st.paid.n+" шт."}]);
-  h=$("t-money");h.innerHTML="";
-  tile(h,mo.expectTileCur?"Ожидаемые поступления в текущем месяце":"Ожидаемые поступления в периоде",M_(mo.expectTile),"млн",["просрочено оплат на сегодня",{v:M_(mo.overdue)+" млн",cls:mo.overdue>0?"bad":""}]);
-  tile(h,"Поступило денег от заказчиков в периоде",M_(mo.got),"млн",["в т.ч. авансы",{v:M_(mo.adv)+" млн"}]);
-  tile(h,"Гарантийные удержания: срок возврата в периоде",M_(mo.garIn),"млн",["всего не возвращено",{v:M_(mo.garAll)+" млн"}]);
-  tile(h,"Остаток по договорам на конец периода",M_(mo.remain),"млн",["портфель выполнен на",{v:U.pct(mo.portfolioPct,0)}]);
-  $("note-ttl").textContent="Главное за месяц «"+PTO.monthLabel(m.commentMonth)+"» — комментарий начальника ПТО";
-  $("note").textContent=m.comment||"— комментарий не заполнен —";$("note").classList.toggle("empty",!m.comment);
-  // графики
-  const plan=css("--c-plan"),fact=css("--c-fact"),bad=css("--bad");
-  const cm=m.chartMonths;
-  $("c1-t").textContent="План и факт по месяцам "+m.year+" г., млн руб";
-  U.chart($("c1"),{cats:cm.map(x=>x.label),series:[{name:"План",color:plan,values:cm.map(x=>x.plan)},{name:"Факт (КС-2)",color:fact,values:cm.map(x=>x.fact)}],
-    tipTitle:i=>PTO.monthLabel(cm[i].m),extraTip:i=>cm[i].plan&&cm[i].fact!=null?[{name:"Выполнение",color:"transparent",val:U.pct(cm[i].fact/cm[i].plan,0)}]:[]});
-  $("c2-t").textContent="Накопительно за "+m.year+" г.: план, факт и прогноз, млн руб";
-  U.chart($("c2"),{cats:cm.map(x=>x.label),series:[{name:"План нарастающим",color:plan,kind:"line",values:cm.map(x=>x.cumPlan)},{name:"Факт нарастающим",color:fact,kind:"line",values:cm.map(x=>x.cumFact)},{name:(m.fcNoPlan&&m.fcNoPlan.length)?"Прогноз (план × темп; без плана — средний факт)":"Прогноз (план × темп)",color:fact,kind:"line",dash:true,values:cm.map(x=>x.cumFc)}],tipTitle:i=>PTO.monthLabel(cm[i].m)});
-  // Поступления: красный — уже должны были заплатить; зелёный — ждём по поданным КС; синий (если есть) — оценка по плану работ
-  const ex=m.chartExpect,hasEst=ex.some(x=>!x.over&&x.plan>0),exSeries=[
-    {name:"Просрочено — заказчик не заплатил в срок",color:bad,values:ex.map(x=>x.over?x.sum:null)},
-    {name:"Придёт по поданным КС (по сроку оплаты в договоре)",color:fact,values:ex.map(x=>x.over?null:x.ks)}];
-  if(hasEst)exSeries.push({name:"Оценка по плану работ (КС ещё нет)",color:plan,opacity:.55,values:ex.map(x=>x.over?null:x.plan)});
-  const exOver=ex.filter(x=>x.over).reduce((a,x)=>a+x.sum,0),exSoon=ex.reduce((a,x)=>a+(x.over?0:x.ks+(hasEst?x.plan:0)),0),s3=$("c3-sum");
-  s3.innerHTML="";s3.appendChild(document.createTextNode("Уже просрочено: "));s3.appendChild(el("b",exOver>0?"bad":null,M_(exOver)+" млн"));
-  s3.appendChild(document.createTextNode(" · ждём в ближайшие месяцы: "));s3.appendChild(el("b",null,M_(exSoon)+" млн"));
-  U.chart($("c3"),{cats:ex.map(x=>x.label),stack:true,labels:true,series:exSeries});
-  $("c3-hint").textContent="Красный столбец — деньги, которые заказчик должен был заплатить раньше, но не заплатил: срок оплаты по КС уже прошёл. Зелёные — когда придёт оплата по КС, которые уже поданы."+(hasEst?" Синий — оценка по плану работ: план месяца × 95% придёт в следующем месяце.":" Оценки по плану работ на будущие месяцы пока нет — план на них ещё не внесён.");
-  const rt=$("resp-t");rt.innerHTML="";
-  rt.innerHTML='<thead><tr><th>Ответственный</th><th>Объектов</th><th>План</th><th>Факт</th><th>%</th><th>% с н.г.</th><th>Остаток по дог.</th></tr></thead>';
-  const tb=el("tbody");m.byResp.forEach(g=>{const tr=el("tr");tr.appendChild(el("td",null,g.resp));
-    [String(g.live),M_(g.planP),M_(g.factPct)].forEach(v=>tr.appendChild(el("td","n",v)));
-    tr.appendChild(el("td","n "+U.pctClass(g.pct),U.pct(g.pct)));tr.appendChild(el("td","n "+U.pctClass(g.pctY),U.pct(g.pctY)));tr.appendChild(el("td","n",M_(g.remain)));tb.appendChild(tr);});
-  rt.appendChild(tb);
-}
-let objSort=U.sget("pto-d-osort")||"worst",objFull=U.sget("pto-d-ofull")==="1",objAll=false;
-function drawObj(){
-  const m=M;$("obj-ttl").textContent="План / факт по объектам — "+m.period.label+(m.week?" (факт недели; % — к плану месяца)":"");
-  $("obj-cnt").textContent=m.rows.length+" объектов · млн руб";
-  document.querySelectorAll("#obj-sort button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===objSort)));$("obj-full").checked=objFull;
-  const fa=r=>m.week?r.factP:r.factPct,act=m.rows.filter(r=>r.planP>0||fa(r)>0),idle=m.rows.filter(r=>!(r.planP>0||fa(r)>0));
-  const behind=m.rows.filter(r=>r.planP>0&&r.pct!==null&&r.pct<0.8);
-  const sm=$("obj-sum");sm.innerHTML="";
-  sm.appendChild(el("span","pill-n"+(behind.length?" bad":" ok"),behind.length?"Отстают от плана (меньше 80%): "+behind.length+" из "+m.rows.filter(r=>r.planP>0).length:"Все объекты с планом выполняют его не меньше чем на 80%"));
-  if(behind.length){const w=behind.slice().sort((a,b)=>a.dev-b.dev)[0];sm.appendChild(el("span","muted-n","больше всего не хватает: "+w.name+" ("+M_(w.dev)+" млн)"));}
-  const sorted=act.slice();
-  if(objSort==="worst")sorted.sort((a,b)=>(a.planP>0?0:1)-(b.planP>0?0:1)||a.dev-b.dev);
-  const list=objAll?sorted.concat(idle):sorted;
-  const t=$("obj-t");t.className="t objt"+(objFull?" full":"");
-  const th=(txt,x)=>'<th'+(x?' class="x"':' class="n"')+'>'+txt+'</th>';
-  t.innerHTML='<thead><tr><th>Объект</th><th class="n">План</th><th class="n">Факт</th><th class="pc">% плана</th><th class="n dvc">Откл.</th>'+["План с н.г.","Факт с н.г.","% с н.г.","Договор","Выполнено","Остаток","% дог.","Поступило"].map(x=>th(x,1)).join("")+'</tr></thead>';
-  const tb=el("tbody");
-  list.forEach(r=>{const tr=el("tr");const n=el("td","nm");n.appendChild(document.createTextNode(r.name));const sm2=el("small",null,[r.resp,r.status!=="В работе"?r.status:""].filter(Boolean).join(" · "));if(r.planP>0)sm2.appendChild(el("span","mobdv"+(r.dev<0?" bad":" ok")," · откл. "+(r.dev>0?"+":"")+M_(r.dev)));n.appendChild(sm2);tr.appendChild(n);
-    const c=(v,cls)=>tr.appendChild(el("td","n"+(cls?" "+cls:""),v)),cx=(v,cls)=>tr.appendChild(el("td","n x"+(cls?" "+cls:""),v));
-    c(M_(r.planP));c(M_(fa(r)));
-    const pc=el("td","pc");if(r.pct===null||r.pct===undefined||isNaN(r.pct))pc.appendChild(el("span","pb-none","—"));
-    else{const cl=U.pctClass(r.pct),bar=el("div","pb "+cl),f=el("i");f.style.width=Math.min(100,Math.max(0,r.pct*100))+"%";bar.appendChild(f);bar.appendChild(el("b",null,U.pct(r.pct)));pc.appendChild(bar);}
-    tr.appendChild(pc);
-    c((r.dev>0?"+":"")+M_(r.dev),(r.dev<0?"bad dv":"ok dv")+" dvc");
-    cx(M_(r.planY));cx(M_(r.factY));cx(U.pct(r.pctY),U.pctClass(r.pctY));
-    cx(r.sum?M_(r.sum):"—");cx(M_(r.doneEnd));cx(r.sum?M_(r.remainEnd):"—",r.remainEnd<0?"bad":"");cx(U.pct(r.pctC));cx(r.got?M_(r.got):"—");tb.appendChild(tr);});
-  t.appendChild(tb);
-  const tf=el("tfoot");const tr=el("tr");tr.appendChild(el("td",null,"ИТОГО"));
-  const s=f=>m.rows.reduce((a,r)=>a+(f(r)||0),0);
-  [[M_(m.plan)],[M_(m.fact)],[U.pct(m.pct),"pc"],[(m.dev>0?"+":"")+M_(m.dev),"dvc"],[M_(m.planY),"x"],[M_(m.factY),"x"],[U.pct(m.pctY),"x"],[M_(s(r=>r.sum)),"x"],[M_(s(r=>r.doneEnd)),"x"],[M_(m.money.remain),"x"],["","x"],[M_(m.money.got),"x"]].forEach(v=>tr.appendChild(el("td",(v[1]==="pc"?"pc":"n"+(v[1]?" "+v[1]:"")),v[0])));
-  tf.appendChild(tr);t.appendChild(tf);
-  const mo=$("obj-more");mo.hidden=!idle.length;mo.textContent=objAll?"Скрыть объекты без плана и факта":"Ещё "+idle.length+" объектов без плана и факта в этом периоде";
-  U.hbars($("c4"),{rows:m.topContracts,series:[{key:"done",name:"Выполнено",color:css("--c-fact")},{key:"remain",name:"Остаток",color:css("--c-rest")}],label:r=>U.pct(r.done/(r.done+r.remain||1))});
-}
-function ksRow(k,showExp){
-  const b=el("div","li");
-  const d=el("div","d",k.date?U.ru(k.date):"без даты");d.appendChild(el("small",null,k.month?PTO.monthLabel(k.month):""));b.appendChild(d);
-  const o=el("div","o");o.appendChild(el("b",null,k.obj));o.appendChild(el("small",null,[k.num,k.resp].filter(Boolean).join(" · ")));b.appendChild(o);
-  const x=el("div","x");x.appendChild(el("span","st "+k.st,k.stLabel));if(k.pay==="Частично")x.appendChild(el("span","pill","оплачена частично"));b.appendChild(x);
-  const v=el("div","v",U.mln(k.ks2,2)+" млн");v.appendChild(el("small",null,"КС-2"));b.appendChild(v);
-  const p=el("div","v",k.st==="paid"?"—":U.mln(k.toPay,2)+" млн");
-  const od=k.expect&&k.expect<U.todayISO();p.appendChild(el("small",od?"over":null,k.st==="paid"?(k.payDate?"оплачена "+U.ru(k.payDate):"оплачена"):(k.expect?(od?"просрочено с\u00a0":"оплата ~")+U.ru(k.expect):"")));b.appendChild(p);
-  return b;
-}
-function drawKs(){
-  const m=M,list=m.ksList.filter(k=>!ksF||k.st===ksF);
-  $("ks-cnt").textContent=list.length+" шт. · "+U.mln(list.reduce((a,k)=>a+(+k.ks2||0),0))+" млн";
-  const o=$("ks-out");o.innerHTML="";
-  if(!list.length)o.appendChild(el("div","empty","КС нет."));
-  else{const hd=el("div","li hd");["Дата / месяц","Объект / КС","Статус","КС-2","К оплате"].forEach((t,i)=>hd.appendChild(el("div",i>2?"v":null,t)));o.appendChild(hd);list.forEach(k=>o.appendChild(ksRow(k)));}
-  const by=PTO.index(RAW),today=U.todayISO();
-  const od=(RAW.ks||[]).map(k=>PTO.enrichKs(k,by)).filter(k=>k.expect&&k.expect<today).sort((a,b)=>a.expect.localeCompare(b.expect));
-  $("od-cnt").textContent=od.length+" шт. · "+U.mln(od.reduce((a,k)=>a+(k.toPay||0),0))+" млн к оплате";
-  const oo=$("od-out");oo.innerHTML="";if(!od.length)oo.appendChild(el("div","empty","Просроченных оплат нет."));od.forEach(k=>oo.appendChild(ksRow(k)));
-  const g=$("gar-out");g.innerHTML="";
-  const gl=(RAW.gar||[]).filter(x=>x.status!=="Оплачена").sort((a,b)=>(a.due||"9").localeCompare(b.due||"9"));
-  if(!gl.length)g.appendChild(el("div","empty","Невозвращённых удержаний нет."));
-  gl.forEach(x=>{const b=el("div","li");const d=el("div","d",x.due?U.ru(x.due):"без срока");if(x.due&&x.due<today)d.appendChild(el("small","over","срок прошёл"));b.appendChild(d);
-    const o2=el("div","o");o2.appendChild(el("b",null,x.obj));o2.appendChild(el("small",null,[x.party,x.note].filter(Boolean).join(" · ")));b.appendChild(o2);
-    b.appendChild(el("div","x",""));b.appendChild(el("div","v",U.mln(x.sum,2)+" млн"));b.appendChild(el("div","v",x.status||""));g.appendChild(b);});
-}
-function text(){
-  const m=M,mo=m.money,L=[];
-  L.push("ОТЧЁТ ПТО — "+m.period.label);
-  L.push("План: "+M_(m.plan)+" млн, факт: "+M_(m.fact)+" млн, выполнение "+U.pct(m.pct,1)+" ("+(m.dev>0?"+":"")+M_(m.dev)+" млн)");
-  L.push("С начала года: план "+M_(m.planY)+", факт "+M_(m.factY)+" млн ("+U.pct(m.pctY,1)+"). Прогноз года: "+M_(m.forecast)+" млн при плане "+M_(m.planYear)+" млн"+((m.fcNoPlan||[]).length?" (план внесён не на все месяцы; остальные — по среднему факту "+M_(m.fcRunRate)+" млн/мес)":""));
-  L.push("КС периода: на согласовании "+M_(m.st.review.sum)+" млн ("+m.st.review.n+"), не подписаны "+M_(m.st.agreed.sum)+" млн ("+m.st.agreed.n+"), ждут оплаты "+M_(m.st.signed.sum)+" млн ("+m.st.signed.n+"), оплачены "+M_(m.st.paid.sum)+" млн ("+m.st.paid.n+")");
-  L.push("Просрочено оплат на сегодня: "+M_(mo.overdue)+" млн. Поступило за период: "+M_(mo.got)+" млн. Остаток по договорам: "+M_(mo.remain)+" млн");
-  const low=m.rows.filter(r=>r.planP>0&&r.pct!==null&&r.pct<0.8).sort((a,b)=>a.dev-b.dev).slice(0,5);
-  if(low.length){L.push("Отстают от плана:");low.forEach(r=>L.push("• "+r.name+": "+U.pct(r.pct)+" ("+M_(r.dev)+" млн)"));}
-  if(m.comment)L.push("Главное: "+m.comment);
-  return L.join("\n");
-}
-$("copy").onclick=()=>{if(!M)return;const t=text();const done=ok=>status(ok?"Текст сводки скопирован":"Не удалось скопировать",ok?"okb":"bad");
-  try{navigator.clipboard.writeText(t).then(()=>done(true),()=>done(false));}catch(e){done(false);}setTimeout(()=>status(""),2500);};
-U.look($("lookbtn"),{onChange:()=>{if(M)draw();}});
-document.querySelectorAll("#kind button").forEach(b=>b.onclick=()=>{kind=b.dataset.k;U.sset("pto-d-kind",kind);period=null;if(RAW)recalc();});
-document.querySelectorAll("#ks-f button").forEach(b=>b.onclick=()=>{ksF=b.dataset.f;document.querySelectorAll("#ks-f button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));drawKs();});
-$("p-sel").onchange=()=>{period=$("p-sel").value;recalc();};
-document.querySelectorAll("#obj-sort button").forEach(b=>b.onclick=()=>{objSort=b.dataset.s;U.sset("pto-d-osort",objSort);drawObj();});
-$("obj-full").onchange=()=>{objFull=$("obj-full").checked;U.sset("pto-d-ofull",objFull?"1":"0");drawObj();};
-$("obj-more").onclick=()=>{objAll=!objAll;drawObj();};
-const step=n=>{const i=M.list.findIndex(p=>p.key===period)+n;if(i>=0&&i<M.list.length){period=M.list[i].key;recalc();}};
-$("p-prev").onclick=()=>step(-1);$("p-next").onclick=()=>step(1);
+U.look($("lookbtn"),{onChange:()=>{if(RAW)draw();}});
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
-let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(M&&view==="sum")drawSum();},200);});
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(M)draw();});
-setInterval(()=>{if(!document.hidden){for(const k in KPIC)delete KPIC[k];load(true);}},600000);
-show(["sum","obj","ks","kpi"].includes(view)?view:"sum");load();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(RAW)draw();});
+setInterval(()=>{if(!document.hidden&&db&&db.k&&RAW){for(const k in KPIC)delete KPIC[k];load(true);}},600000);
+(async()=>{initDb();
+  if(window.DEMO_DATA){load();return;}
+  if(!db.k){status("Проверяю вход…");await fromPtoDb();status("");}
+  if(!db.k){showLogin();return;}
+  load();})();
 })();
 </script>
 </body>
