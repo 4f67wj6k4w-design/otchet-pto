@@ -1929,12 +1929,13 @@ function initDb(){
   const hu=H0.get("u"),hk=H0.get("k"),st=rd(SK)||{};
   db={u:fixU(hu||st.u),k:"",l:H0.get("l")||st.l||""};
   if(hk){db.k=hk;keyFromLink=true;}                       // старая ссылка с ключом: ключ сохраняем, из адреса убираем
-  else if(st.k&&st.u===db.u)db.k=st.k;
+  else if(st.k&&st.u===db.u&&!(H0.get("l")&&(st.l||"")!==H0.get("l")))db.k=st.k;   /* 2.3.4: ссылка с другим логином — чужой сохранённый ключ не берём */
   saveDb();setHash();
 }
 async function fromPtoDb(){                                  // вошёл через index.html и его перенаправило сюда
   const p=rd("pto-db");if(!p||!p.k)return false;
   const u=p.u||db.u;if(H0.get("u")&&u!==db.u)return false;
+  if(H0.get("l")&&(p.l||"")!==H0.get("l"))return false;   /* 2.3.4 */
   try{const j=await U.get({u,k:p.k},{a:"ping"});if((j.role||(j.me&&j.me.role))==="dir"){db.u=u;db.k=p.k;saveDb();setHash();return true;}}catch(e){}
   return false;
 }
@@ -1972,6 +1973,7 @@ function showNotDir(me){
   screen("notdir");status("");
   $("nd-t").textContent=(me&&me.name?"Вы вошли как «"+me.name+"». ":"")+"Сводка открывается только руководителю. Ваша рабочая страница — «Отчёт ПТО».";
   $("nd-a").href="index.html#u="+encodeURIComponent(db.u)+(keyFromLink&&db.k?"&k="+encodeURIComponent(db.k):"")+(db.l?"&l="+encodeURIComponent(db.l):"");
+  if(db.k)U.sset("pto-db",JSON.stringify({u:db.u,k:db.k,l:db.l||""}));   /* 2.3.4: «Открыть рабочую страницу ПТО» — входит этим же сотрудником */
   if(!keyFromLink){db.k="";saveDb();}
 }
 
