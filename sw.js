@@ -1,5 +1,5 @@
 /* Отчёт ПТО: служебный файл приложения. Страница всегда берётся из сети (свежая версия), из памяти — только если сети нет. Данные из базы не кэшируются. */
-const CACHE = "pto-shell-v10";   // 2.3: автоматический расчёт премии ПТО
+const CACHE = "pto-shell-v11";   // 2.3: премия по нагрузке
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
