@@ -1941,6 +1941,7 @@ const H0=new URLSearchParams(location.hash.slice(1));
 let db=null;
 if(H0.get("u")&&H0.get("k")){db={u:H0.get("u"),k:H0.get("k")};U.sset("pto-db",JSON.stringify(db));}
 else{try{db=JSON.parse(U.sget("pto-db")||"null");}catch(e){}const hu=H0.get("u");if(hu&&(!db||db.u!==hu))db={u:hu,k:""};}
+{const hl=H0.get("l");if(db&&hl&&!H0.get("k")){if(db.k&&db.l!==hl)db.k="";db.l=hl;}}   /* 2.3.4: ссылка с логином — сохранённый ключ другого сотрудника не используем */
 const viaLogin=!H0.get("k");
 let RAW=null,ME=null,view=U.sget("pto-tab2")||"my",RP=null,RPOBJ=null,MYSEL="",MYDAY="",ksLimit=150,ksMonths=new Set(),USERS=null,LOG=null;
 const SCH={
@@ -3785,7 +3786,7 @@ $("lg-f").addEventListener("submit",async ev=>{ev.preventDefault();
   try{const r=await fetch(db.u,{method:"POST",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});const j=await r.json();
     if(!j.ok)throw new Error(j.error||"ошибка");
     if(j.mustChange){LG2=true;$("lg-1").hidden=true;$("lg-2").hidden=false;$("lg-t").textContent="Здравствуйте, "+j.name+"! Смените пароль";$("lg-b").textContent="Сохранить пароль и войти";$("lg-n1").focus();return;}
-    db.k=j.key;U.sset("pto-db",JSON.stringify(db));$("lg-p").value="";$("lg-n1").value="";$("lg-n2").value="";
+    db.k=j.key;db.l=login;U.sset("pto-db",JSON.stringify(db));$("lg-p").value="";$("lg-n1").value="";$("lg-n2").value="";
     try{history.replaceState(null,"",location.pathname+"#u="+encodeURIComponent(db.u)+"&l="+encodeURIComponent(login));}catch(e){}
     $("login").hidden=true;document.querySelector(".tabs").hidden=false;$("logout").hidden=!viaLogin;load();}
   catch(e){le.textContent=e.message;le.hidden=false;}finally{bt.disabled=false;}
