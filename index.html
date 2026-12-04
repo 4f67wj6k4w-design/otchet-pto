@@ -3682,12 +3682,12 @@ function renderKpi(){
   const tw=el("div","tablewrap"),t=el("table","kpi-t");tw.appendChild(t);sec.appendChild(tw);
   const hd=el("tr");["Специалист","Объектов"].concat(PTO.KPI_SETS.spec.map(x=>x.n)).concat(["Итог"]).concat(K.money?["Доля премии","К выплате, руб"]:[]).forEach(x=>hd.appendChild(el("th",null,x)));
   const th=el("thead");th.appendChild(hd);t.appendChild(th);const tb=el("tbody");t.appendChild(tb);
-  const shareCh={},curM=U.todayISO().slice(0,7),shM=K.money&&K.money.shareMonth,shEdit=!!(K.money&&can("shares")&&shM&&shM>=PTO.addM(curM,-1));let shBox=()=>{};
+  const shareCh={},curM=U.todayISO().slice(0,7),shM=K.money&&K.money.shareMonth,shEdit=!!(K.money&&can("shares")&&shM&&shM>=PTO.addM(curM,-1));let shBox=()=>{},hRow=null;
   K.people.forEach(p=>{
-    const tr=el("tr",p.name===KSEL?"sel":null);tr.appendChild(el("td",null,p.name===RAW.headName?p.name+" (объекты без специалиста)":p.name));tr.appendChild(el("td",null,String(p.objects)));
+    const tr=el("tr",p.name===KSEL?"sel":null);if(p.name===RAW.headName)hRow=tr;   /* 2.3.5: строку «объекты без специалиста» ставим под строкой начальника ПТО */tr.appendChild(el("td",null,p.name===RAW.headName?p.name+" (объекты без специалиста)":p.name));tr.appendChild(el("td",null,String(p.objects)));
     p.items.forEach(i=>tr.appendChild(el("td",U.kpiCls(i.coef),i.coef===null?"—":U.pct(i.coef))));
     tr.appendChild(Object.assign(el("td",U.kpiCls(p.coef)),{innerHTML:"<b>"+(p.coef===null?"—":U.pct(p.coef))+"</b>"}));
-    if(K.money&&p.name===RAW.headName){tr.appendChild(el("td",null,"см. ниже"));tr.appendChild(el("td",null,""));}
+    if(K.money&&p.name===RAW.headName){tr.appendChild(el("td",null,"см. выше"));tr.appendChild(el("td",null,""));}
     else if(K.money){const m=K.money.people.find(x=>x.name===p.name)||{share:0,pay:0,auto:true};const td=el("td","kp-share");
       if(shEdit){   // 2.3: начальник ПТО правит долю (с причиной); пусто — авторасчёт
         const inp=el("input");inp.inputMode="decimal";inp.placeholder=String(Math.round(m.autoShare*1000)/10).replace(".",",");inp.value=m.auto?"":String(Math.round(m.share*1000)/10).replace(".",",");
@@ -3701,7 +3701,7 @@ function renderKpi(){
     tb.appendChild(tr);});
   if(K.money){const tr=el("tr");tr.appendChild(el("td",null,"Начальник ПТО (доля)"));for(let i=0;i<PTO.KPI_SETS.spec.length+2;i++)tr.appendChild(el("td",null,i===PTO.KPI_SETS.spec.length+1?(K.head.coef===null?"—":U.pct(K.head.coef)):""));
     const td=el("td");td.textContent=U.pct(K.money.headShare,1);
-    tr.appendChild(td);tr.appendChild(el("td",null,U.rub0(K.money.head)));tb.appendChild(tr);
+    tr.appendChild(td);tr.appendChild(el("td",null,U.rub0(K.money.head)));tb.appendChild(tr);if(hRow)tb.appendChild(hRow);
     (K.money.ppr||[]).forEach(m=>{const pp=(K.ppr||[]).find(x=>x.name===m.name);const r=el("tr");r.appendChild(el("td",null,"Специалист ППР/ПОР · "+m.name));   // 2.3
       for(let i=0;i<PTO.KPI_SETS.spec.length+2;i++)r.appendChild(el("td",null,i===PTO.KPI_SETS.spec.length+1?(m.coef===null||m.coef===undefined?"—":U.pct(m.coef)):(i===0?String(m.docs||0)+" док.":"")));
       r.appendChild(el("td",null,U.pct(m.share,1)));r.appendChild(el("td",null,U.rub0(m.pay)));r.style.cursor="pointer";r.onclick=()=>{KSEL=KSEL===m.name?"":m.name;renderKpi();};tb.appendChild(r);});
