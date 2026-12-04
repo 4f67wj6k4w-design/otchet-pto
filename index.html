@@ -3704,6 +3704,8 @@ function renderKpi(){
     (K.money.ppr||[]).forEach(m=>{const pp=(K.ppr||[]).find(x=>x.name===m.name);const r=el("tr");r.appendChild(el("td",null,"Специалист ППР/ПОР · "+m.name));   // 2.3
       for(let i=0;i<PTO.KPI_SETS.spec.length+2;i++)r.appendChild(el("td",null,i===PTO.KPI_SETS.spec.length+1?(m.coef===null||m.coef===undefined?"—":U.pct(m.coef)):(i===0?String(m.docs||0)+" док.":"")));
       r.appendChild(el("td",null,U.pct(m.share,1)));r.appendChild(el("td",null,U.rub0(m.pay)));r.style.cursor="pointer";r.onclick=()=>{KSEL=KSEL===m.name?"":m.name;renderKpi();};tb.appendChild(r);});
+    // 2.3: специалист ППР/ПОР без заявок за период — строка-пояснение, чтобы не казалось, что его забыли
+    (RAW.pprStaff||((RAW.staff)||[]).filter(u=>isPprRole(u.role)).map(u=>String(u.name||"").trim())).filter(n=>n&&!(K.money.ppr||[]).some(m=>m.name===n)).forEach(n=>{const r=el("tr","kp-none");r.appendChild(el("td",null,"Специалист ППР/ПОР · "+n));const td=el("td",null,"заявок за период нет, доля 0%");td.colSpan=PTO.KPI_SETS.spec.length+3;td.style.color="var(--muted,#6b7a6b)";r.appendChild(td);r.appendChild(el("td",null,"0"));tb.appendChild(r);});
     const box=el("div","kp-shbox");box.hidden=true;
     shBox=()=>{const names=Object.keys(shareCh).filter(n=>{const c=shareCh[n];return c.v!==c.was;});box.hidden=!names.length;box.innerHTML="";if(!names.length)return;
       box.appendChild(el("h3",null,"Правка долей за "+PTO.monthLabel(shM).toLowerCase()+" и дальше"));
@@ -3905,7 +3907,7 @@ function renderUsers(){
   const o=$("us-out");o.innerHTML="";
   if(roHint)o.appendChild(roHint);
   if(!USERS.length)o.appendChild(el("div","empty","Сотрудников пока нет. Нажмите «+ Сотрудник»."));
-  USERS.slice().sort((a,b)=>(a.role>b.role?1:-1)||a.name.localeCompare(b.name)).forEach(u=>{const r=el("div","us");
+  USERS.filter(u=>!RO||(u.role!=="Администратор"&&!/руковод|директор|генерал/i.test(String(u.role||"")))).sort((a,b)=>(a.role>b.role?1:-1)||a.name.localeCompare(b.name)).forEach(u=>{/* 2.3.1: начальнику ПТО — только сотрудники ПТО */const r=el("div","us");
     const a=el("div");a.appendChild(el("b",null,u.name+(u.active==="нет"?" (отключён)":"")));a.appendChild(el("small",null,u.role));
     if(!RO){const cr=el("small",null,"логин: ");cr.appendChild(el("b","code",u.login||"—"));cr.appendChild(document.createTextNode(" · пароль: "));cr.appendChild(el("b","code",u.password||"—"));
     cr.appendChild(document.createTextNode(u.mustChange==="да"?" (временный — сменит при входе)":(u.lastLogin?" · вход "+new Date(u.lastLogin).toLocaleDateString("ru-RU"):"")));a.appendChild(cr);}else if(u.lastLogin)a.appendChild(el("small",null,"вход "+new Date(u.lastLogin).toLocaleDateString("ru-RU")));r.appendChild(a);
@@ -3920,7 +3922,7 @@ function renderUsers(){
      r.appendChild(el("div","hint",txt));}
     const ac=el("div","acts");const b1=el("button","btn small primary","Скопировать приглашение");b1.type="button";b1.onclick=()=>copyText(invite(u),"Приглашение для «"+u.name+"» скопировано: ссылка, логин и пароль — отправьте сотруднику");
     const b2=el("button","btn small","Изменить");b2.type="button";b2.onclick=()=>userEditor(u);ac.appendChild(b1);ac.appendChild(b2);
-    const asg=canAssign()&&u.role!=="Администратор"&&!isPprRole(u.role)&&u.active!=="нет"?(()=>{const b=el("button","btn small","Распределить объекты");b.type="button";b.onclick=()=>assignEditor(String(u.name||"").trim());return b;})():null;
+    const asg=canAssign()&&u.role!=="Администратор"&&!/руковод|директор|генерал/i.test(String(u.role||""))&&!isPprRole(u.role)&&u.active!=="нет"?(()=>{const b=el("button","btn small","Распределить объекты");b.type="button";b.onclick=()=>assignEditor(String(u.name||"").trim());return b;})():null;
     if(!RO){if(asg)ac.insertBefore(asg,b2);r.appendChild(ac);}else if(asg){const a2=el("div","acts");a2.appendChild(asg);r.appendChild(a2);}
     o.appendChild(r);});
   renderRoles();
@@ -3950,7 +3952,7 @@ function renderRoles(){
   const o=$("ro-out");o.innerHTML="";
   if(!ROLES){o.appendChild(el("div","empty","Окно ролей появится после обновления скрипта базы до версии 2.0."));$("ro-add").hidden=true;return;}
   $("ro-add").hidden=false;
-  const T=Object.keys(RTABS||TABS_RU),R=Object.keys(RRIGHTS||RIGHTS_RU),L=ROLES.concat([{name:"Администратор",admin:1}]);
+  const T=Object.keys(RTABS||TABS_RU),R=Object.keys(RRIGHTS||RIGHTS_RU),L=isAdmin()?ROLES.concat([{name:"Администратор",admin:1}]):ROLES.filter(r=>!/руковод|директор|генерал/i.test(String(r.name||"")));   // 2.3.1: начальнику ПТО — только роли ПТО
   const mk=v=>el("span",v?"y":"n",v?"✓":"—");
   // строки — разделы и действия, столбцы — роли: так таблица помещается и на ноутбуке
   const head=[""].concat(L.map(r=>r.name));

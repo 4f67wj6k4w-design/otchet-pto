@@ -2221,6 +2221,8 @@ function kpiPeople(K){
     PTO.KPI_SETS.spec.forEach(()=>tr.appendChild(el("td",null,"")));const qc=cell(q.coef);qc.innerHTML="<b>"+qc.textContent+"</b>";tr.appendChild(qc);
     if(hasM){const m=(M.ppr||[]).find(x=>x.name===q.name)||{share:0,pay:0};tr.appendChild(el("td",null,U.pct(m.share,1)));const pc=el("td");pc.innerHTML="<b>"+U.rub0(m.pay)+"</b>";tr.appendChild(pc);}
     tr.title="Открыть разбор KPI";tr.onclick=async()=>{KPSEL=KPSEL===q.name?"":q.name;await drawKpi();if(KPSEL){const c=document.querySelector(".kpi-people .kp-card");if(c)c.scrollIntoView({behavior:"smooth",block:"start"});}};tb.appendChild(tr);});
+  (K.pprStaff||[]).filter(n=>n&&!(K.ppr||[]).some(q=>q.name===n)).forEach(n=>{const tr=el("tr");   // 2.3: специалист ППР/ПОР без заявок за период
+    tr.appendChild(el("td","kp-nm","ППР/ПОР · "+n));const td=el("td",null,"заявок за период нет, доля 0%");td.colSpan=PTO.KPI_SETS.spec.length+2+(hasM?1:0);td.style.color="var(--muted,#6b7a6b)";tr.appendChild(td);if(hasM)tr.appendChild(el("td",null,"0"));tb.appendChild(tr);});
   if(hasM){const tr=el("tr","kp-tot");tr.appendChild(el("td",null,"Итого к выплате"));for(let i=0;i<PTO.KPI_SETS.spec.length+2;i++)tr.appendChild(el("td",null,""));
     tr.appendChild(el("td",null,U.pct(M.shareSum,1)));const pc=el("td");pc.innerHTML="<b>"+U.rub0(M.total)+"</b>";tr.appendChild(pc);tb.appendChild(tr);}
   if(KPSEL){const p=P.find(x=>x.name===KPSEL)||(K.ppr||[]).find(x=>x.name===KPSEL);if(p){const card=U.kpiCard("Разбор KPI · "+p.name+" · "+K.period.label,p,{sub:(p.docs!==undefined?"Документов ППР/ПОР в журнале: "+p.docs:"Объектов: "+p.objects)+". Нажмите на показатель — увидите, как он считается и что именно снизило оценку.",plainOf:it=>it.how});card.classList.add("kp-card");
