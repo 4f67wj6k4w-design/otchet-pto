@@ -2200,7 +2200,7 @@ function kpiPeople(K){
   const cell=c=>el("td",U.kpiCls(c),c===null||c===undefined?"—":U.pct(c));
   const isHeadRow=p=>hn&&p.name===hn;
   const payOf=p=>{const m=hasM&&M.people.find(x=>x.name===p.name);return m?m.pay:0;};
-  const specs=P.filter(p=>!isHeadRow(p)).sort((a,b)=>hasM?payOf(b)-payOf(a):((a.coef===null)-(b.coef===null)||(b.coef||0)-(a.coef||0))),own=P.filter(isHeadRow);   // 2.3: по сумме к выплате
+  const specs=P.filter(p=>!isHeadRow(p)).sort((a,b)=>((a.coef===null||a.coef===undefined)-(b.coef===null||b.coef===undefined))||((b.coef||0)-(a.coef||0))||(payOf(b)-payOf(a))),own=P.filter(isHeadRow);   /* 2.3.6: лучший итоговый KPI — вверху, при равенстве — больше к выплате */
   const mOf=p=>hasM?(M.people.find(x=>x.name===p.name)||{share:0,pay:0}):null;
   specs.forEach(p=>{
     const tr=el("tr",p.name===KPSEL?"sel":null);tr.style.cursor="pointer";
@@ -2214,17 +2214,18 @@ function kpiPeople(K){
       tr.appendChild(sc);const pc=el("td");pc.innerHTML="<b>"+U.rub0(m.pay)+"</b>";tr.appendChild(pc);}
     tr.title="Открыть разбор KPI";tr.onclick=async()=>{KPSEL=KPSEL===p.name?"":p.name;await drawKpi();if(KPSEL){const c=document.querySelector(".kpi-people .kp-card");if(c)c.scrollIntoView({behavior:"smooth",block:"start"});}};tb.appendChild(tr);});
   // начальник ПТО: KPI начальника (свой набор показателей), доля — из настроек
-  {const tr=el("tr");tr.appendChild(el("td",null,"Начальник ПТО"+(hn?" · "+hn:"")));tr.appendChild(el("td",null,own.length?String(own[0].objects):""));
+  let headTr=null;{const tr=el("tr");headTr=tr;tr.appendChild(el("td",null,"Начальник ПТО"+(hn?" · "+hn:"")));tr.appendChild(el("td",null,own.length?String(own[0].objects):""));
     PTO.KPI_SETS.spec.forEach(()=>tr.appendChild(el("td",null,"")));const hc=cell(K.head&&K.head.coef);hc.innerHTML="<b>"+hc.textContent+"</b>";tr.appendChild(hc);
     if(hasM){tr.appendChild(el("td",null,U.pct(M.headShare,1)));const pc=el("td");pc.innerHTML="<b>"+U.rub0(M.head)+"</b>";tr.appendChild(pc);}
     tb.appendChild(tr);}
   (K.ppr||[]).forEach(q=>{const tr=el("tr",q.name===KPSEL?"sel":null);tr.style.cursor="pointer";   // 2.3: специалист ППР/ПОР
-    tr.appendChild(el("td","kp-nm","ППР/ПОР · "+q.name+(q.name===KPSEL?" ▾":" ›")));tr.appendChild(el("td",null,q.docs+" док."));
+    tr.appendChild(el("td","kp-nm",q.name+(q.name===KPSEL?" ▾":" ›")));tr.appendChild(el("td",null,q.docs+" док."));
     PTO.KPI_SETS.spec.forEach(()=>tr.appendChild(el("td",null,"")));const qc=cell(q.coef);qc.innerHTML="<b>"+qc.textContent+"</b>";tr.appendChild(qc);
     if(hasM){const m=(M.ppr||[]).find(x=>x.name===q.name)||{share:0,pay:0};tr.appendChild(el("td",null,U.pct(m.share,1)));const pc=el("td");pc.innerHTML="<b>"+U.rub0(m.pay)+"</b>";tr.appendChild(pc);}
     tr.title="Открыть разбор KPI";tr.onclick=async()=>{KPSEL=KPSEL===q.name?"":q.name;await drawKpi();if(KPSEL){const c=document.querySelector(".kpi-people .kp-card");if(c)c.scrollIntoView({behavior:"smooth",block:"start"});}};tb.appendChild(tr);});
   (K.pprStaff||[]).filter(n=>n&&!(K.ppr||[]).some(q=>q.name===n)).forEach(n=>{const tr=el("tr");   // 2.3: специалист ППР/ПОР без заявок за период
-    tr.appendChild(el("td","kp-nm","ППР/ПОР · "+n));const td=el("td",null,"заявок за период нет, доля 0%");td.colSpan=PTO.KPI_SETS.spec.length+2+(hasM?1:0);td.style.color="var(--muted,#6b7a6b)";tr.appendChild(td);if(hasM)tr.appendChild(el("td",null,"0"));tb.appendChild(tr);});
+    tr.appendChild(el("td","kp-nm",n));const td=el("td",null,"заявок за период нет, доля 0%");td.colSpan=PTO.KPI_SETS.spec.length+2+(hasM?1:0);td.style.color="var(--muted,#6b7a6b)";tr.appendChild(td);if(hasM)tr.appendChild(el("td",null,"0"));tb.appendChild(tr);});
+  if(headTr)tb.appendChild(headTr);   /* 2.3.6: ППР/ПОР — под специалистами, начальник ПТО — ниже */
   if(hasM){const tr=el("tr","kp-tot");tr.appendChild(el("td",null,"Итого к выплате"));for(let i=0;i<PTO.KPI_SETS.spec.length+2;i++)tr.appendChild(el("td",null,""));
     tr.appendChild(el("td",null,U.pct(M.shareSum,1)));const pc=el("td");pc.innerHTML="<b>"+U.rub0(M.total)+"</b>";tr.appendChild(pc);tb.appendChild(tr);}
   if(KPSEL){const p=P.find(x=>x.name===KPSEL)||(K.ppr||[]).find(x=>x.name===KPSEL);if(p){const card=U.kpiCard("Разбор KPI · "+p.name+" · "+K.period.label,p,{sub:(p.docs!==undefined?"Документов ППР/ПОР в журнале: "+p.docs:"Объектов: "+p.objects)+". Нажмите на показатель — увидите, как он считается и что именно снизило оценку.",plainOf:it=>it.how});card.classList.add("kp-card");
