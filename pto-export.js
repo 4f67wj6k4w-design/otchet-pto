@@ -19,7 +19,7 @@
 "use strict";
 if (root.PTOExport && root.PTOExport.version) return;
 
-const VERSION = "1.0";
+const VERSION = "1.1";
 const COMPANY = "ГК КРАШМАШ";
 const BRAND = "#2E671F";
 const C = {
@@ -776,7 +776,9 @@ function xlSection(wb, sec, doc, logoId, used) {
     if (!t) return; ws.mergeCells("A" + nr + ":" + last + nr); const c = ws.getCell("A" + nr); c.value = t;
     c.font = { name: XF.base, size: 9, color: { argb: argb(col) } }; c.alignment = { horizontal: "left", vertical: "middle", wrapText: true }; ws.getRow(nr).height = 30; nr++;
   });
-  if (sec.groups) ws.properties.outlineProperties = { summaryBelow: true, summaryRight: false };
+  // 1.1: не задаём outlineProperties — ExcelJS 4.4 пишет <outlinePr> после <pageSetUpPr>, Excel считает файл повреждённым.
+  // Итоги под группой — поведение Excel по умолчанию. Уровень группировки указываем явно, иначе строки помечаются «свёрнутыми».
+  if (sec.groups) ws.properties.outlineLevelRow = 1;
   // печать
   ws.pageSetup = { paperSize: 9, orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true,
     margins: { left: 0.4, right: 0.4, top: 0.6, bottom: 0.75, header: 0.3, footer: 0.3 }, printTitlesRow: hr + ":" + hr };

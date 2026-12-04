@@ -650,6 +650,8 @@ section.card h2{align-items:center}
 .wd-menu .g{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:6px 10px 2px;font-weight:600}
 .wd-menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--fg);font:14px var(--f-ui);padding:8px 10px;border-radius:6px;cursor:pointer;min-height:36px}
 .wd-menu button:hover{background:var(--sunk)}
+.wd-menu .wd-mon{display:flex;align-items:center;gap:8px;padding:2px 10px 4px;font-size:13px;color:var(--muted)}
+.wd-menu .wd-mon select{flex:1;min-width:0;font:14px var(--f-ui);padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
 .wd-tb{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 /* рабочий стол начальника ПТО */
 .wd-tiles .tile small{min-height:0}
@@ -1763,21 +1765,56 @@ let OPEN = null;
 document.addEventListener("click", e => { if (OPEN && !OPEN.contains(e.target)) { OPEN.querySelector(".wd-menu").hidden = true; OPEN = null; } });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && OPEN) { OPEN.querySelector(".wd-menu").hidden = true; OPEN = null; } });
 WD.exportBtn = function (items, base, msg, label) {
+  // 2.3: у группы может быть выбор месяца — {g:"Журнал КС", m:()=>"ГГГГ-ММ"}. Месяц уходит в выгрузку пунктов этой группы:
+  // для планов — planMonth, для остальных — month. При каждом открытии меню месяц ставится по умолчанию (по фильтру вкладки).
   const w = U.el("div", "wd-exp"), b = U.el("button", "btn small", label || "Выгрузить");
   b.type = "button"; b.setAttribute("aria-haspopup", "true");
   const m = U.el("div", "wd-menu"); m.hidden = true; m.setAttribute("role", "menu");
+  const pickers = []; let cur = null;
   items.forEach(x => {
-    if (x.g) { m.appendChild(U.el("div", "g", x.g)); return; }
-    const i = U.el("button", null, x.t); i.type = "button"; i.setAttribute("role", "menuitem");
-    i.onclick = () => { m.hidden = true; OPEN = null; WD.runExport(Object.assign(base(), x.a), msg); };
+    if (x.g) {
+      m.appendChild(U.el("div", "g", x.g)); cur = null;
+      if (typeof x.m === "function") {
+        const lb = U.el("label", "wd-mon"), sel = U.el("select");
+        lb.appendChild(U.el("span", null, "Месяц")); lb.appendChild(sel); m.appendChild(lb);
+        cur = { sel, def: x.m }; pickers.push(cur);
+      }
+      return;
+    }
+    const i = U.el("button", null, x.t), pk = cur; i.type = "button"; i.setAttribute("role", "menuitem");
+    i.onclick = () => {
+      m.hidden = true; OPEN = null;
+      const args = Object.assign(base(), x.a);
+      if (pk && pk.sel.value) { if (args.kind === "plan") args.planMonth = pk.sel.value; else args.month = pk.sel.value; }
+      WD.runExport(args, msg);
+    };
     m.appendChild(i);
   });
+  const fill = () => {
+    if (!pickers.length) return;
+    let raw = null; try { raw = base().raw; } catch (e) {}
+    pickers.forEach(p => {
+      let d = ""; try { d = p.def() || ""; } catch (e) {}
+      p.sel.innerHTML = "";
+      WD.months(raw, d).forEach(mm => { const o = U.el("option", null, PTO.monthLabel(mm)); o.value = mm; p.sel.appendChild(o); });
+      p.sel.value = d;
+    });
+  };
   b.onclick = () => {
     const show = m.hidden; if (OPEN && OPEN !== w) OPEN.querySelector(".wd-menu").hidden = true;
+    if (show) fill();
     m.hidden = !show; OPEN = show ? w : null;
     if (show) { m.style.left = ""; m.style.right = "0"; const r = m.getBoundingClientRect(); if (r.left < 8) { m.style.right = "auto"; m.style.left = "0"; } }
   };
   w.appendChild(b); w.appendChild(m); return w;
+};
+/** Месяцы для выбора в выгрузке: все месяцы, где есть план, КС или поступления, плюс текущий, следующий и месяц по умолчанию. Новые сверху. */
+WD.months = function (raw, def) {
+  const S = new Set(), ok = v => /^\d{4}-\d{2}$/.test(v);
+  const cm = U.todayISO().slice(0, 7); S.add(cm); S.add(PTO.addM(cm, 1)); if (ok(def)) S.add(def);
+  const add = v => { v = String(v || "").slice(0, 7); if (ok(v) && v >= "2025-01") S.add(v); };
+  if (raw) { (raw.plan || []).forEach(p => add(p && p.month)); (raw.ks || []).forEach(k => add(k && k.month)); (raw.pays || []).forEach(p => add(p && p.date)); }
+  return [...S].filter(v => v <= PTO.addM(cm, 2)).sort().reverse();
 };
 /** Вызов модуля выгрузки — синхронно в обработчике нажатия (Safari на iPhone блокирует окна после await). */
 WD.runExport = function (args, msg) {
@@ -3151,6 +3188,8 @@ function hintBox(H){const w=el("div","hints");H.forEach(([t,l])=>w.appendChild(e
 const wdMsg=(t,cls,ms)=>status(t,cls,ms);
 const wdPlanM=()=>{const t=U.todayISO(),c=t.slice(0,7);return +t.slice(8,10)>=20?PTO.addM(c,1):c;};   // тот же месяц планов, что на рабочих столах
 const wdBase=()=>({planMonth:wdPlanM(),raw:RAW,scope:ME&&ME.role==="spec"?(ME.objects||RAW.objects.map(o=>o.name)):null,onlyApproved:false,user:{name:ME?ME.name:"",role:ME?ME.role:""}});
+const wdDefM=k=>{try{return window.PTOExport.defaultMonth(k,RAW);}catch(e){return PTO.addM(U.todayISO().slice(0,7),-1);}};   // 2.3: последний месяц с КС-2
+const wdKsM=()=>ksMonths.size?[...ksMonths].sort().pop():wdDefM("ks");   // 2.3: месяц из фильтра «Журнал КС» (если выбрано несколько — последний)
 const wdF=(t,kind)=>[{t:t+" · PDF",a:{kind,format:"pdf"}},{t:t+" · Excel",a:{kind,format:"xlsx"}}];
 function wdCalc(){const sc=ME&&ME.role==="spec"&&ME.objects?ME.objects:null;return WD.calc(RAW,U.todayISO(),{scope:sc});}
 function goRep(st,t,m){show("rep");if(view!=="rep")return;$("rp-st").value=st||"";$("rp-t").value=t||"";$("rp-m").value=m||"";renderRep();}
@@ -3160,7 +3199,7 @@ function wdRepSum(C,type,obj,m){return type==="plan"?C.planOf(obj,m):C.eks.filte
 function renderDesk(){
   const out=$("dk-out");out.innerHTML="";let C;try{C=wdCalc();}catch(e){console.error(e);out.appendChild(el("section","card")).appendChild(el("div","empty","Не удалось посчитать рабочий стол: "+e.message));return;}
   const M=C.live.length,pm=ml(C.prev),plm=ml(C.planM);
-  const exp=WD.exportBtn([{g:"Планы на "+plm},...wdF("Планы","plan"),{g:"Полный отчёт ПТО"},...wdF("Полный отчёт","full")],wdBase,wdMsg);
+  const exp=WD.exportBtn([{g:"Планы",m:wdPlanM},...wdF("Планы","plan"),{g:"Полный отчёт ПТО (план-факт, КС, поступления)",m:()=>wdDefM("full")},...wdF("Полный отчёт","full")],wdBase,wdMsg);
   const top=el("section","card");out.appendChild(top);
   const h=el("h2");h.appendChild(el("span",null,"Рабочий стол начальника ПТО · "+U.todayISO().split("-").reverse().join(".")));h.appendChild(exp);top.appendChild(h);
   const tiles=el("div","tiles wd-tiles");top.appendChild(tiles);
@@ -3224,7 +3263,7 @@ function renderTodo(show1){
   if(C.noContract.length){const ed=C.noContract.filter(canObj).concat(C.noContract.filter(o=>!canObj(o)));I.push({c:"info",t:"Заполнить договорные данные",s:"Нет № договора: "+nm(C.noContract.map(o=>o.name))+(C.noDue.length?" · нет срока окончания: "+C.noDue.length:""),v:C.noContract.length,vs:"объектов",
     links:lk(ed.map(o=>({t:o.name,o})),x=>objEditor(x.o)),on:ed.length?()=>objEditor(ed[0]):null});}
   if(C.pending.length)I.push({c:"ok",t:"Ждут проверки начальника ПТО",s:nm(C.pending.map(r=>r.obj))+" · ничего делать не нужно",v:C.pending.length,vs:"отчётов",on:()=>goRep(RS.sent,"","")});
-  box.appendChild(WD.head("Сделать сейчас",I.length?"· "+WD.plural(I.length,"пункт","пункта","пунктов"):"",WD.exportBtn([{g:"Мои объекты"},...wdF("Объекты","objects"),{g:"Планы на "+plm},...wdF("Планы","plan")],wdBase,wdMsg)));
+  box.appendChild(WD.head("Сделать сейчас",I.length?"· "+WD.plural(I.length,"пункт","пункта","пунктов"):"",WD.exportBtn([{g:"Мои объекты"},...wdF("Объекты","objects"),{g:"Планы",m:wdPlanM},...wdF("Планы","plan")],wdBase,wdMsg)));
   const al=el("div","wd-al one");box.appendChild(al);
   if(!I.length)al.appendChild(WD.item({c:"ok",t:"Всё сделано",s:"Планы на "+plm+" поданы, факт за "+pm+" отправлен."}));
   I.forEach(x=>al.appendChild(WD.item(x)));
@@ -3233,9 +3272,9 @@ function renderTodo(show1){
 (function wdButtons(){
   const put=(host,items)=>{if(!host)return;const w=WD.exportBtn(items,wdBase,wdMsg);host.appendChild(w);};
   const tb=id=>{const e=$(id);return e?e.closest(".toolbar"):null;};
-  put(tb("pl-y"),[{g:"План"},...wdF("План","plan"),{g:"План и факт"},...wdF("План и факт","planfact")]);
-  put(tb("ks-q"),[{g:"Журнал КС"},...wdF("Журнал КС","ks")]);
-  put(tb("pay-obj"),[{g:"Поступления"},...wdF("Поступления","pays")]);
+  put(tb("pl-y"),[{g:"Планы",m:wdPlanM},...wdF("Планы","plan"),{g:"План и факт",m:()=>wdDefM("planfact")},...wdF("План и факт","planfact")]);
+  put(tb("ks-q"),[{g:"Журнал КС",m:wdKsM},...wdF("Журнал КС","ks")]);
+  put(tb("pay-obj"),[{g:"Поступления",m:()=>wdDefM("pays")},...wdF("Поступления","pays")]);
   put(tb("gar-add"),[{g:"Гарантийные удержания"},...wdF("Удержания","gar")]);
   put(tb("ob-q"),[{g:"Объекты"},...wdF("Объекты","objects")]);
 })();
