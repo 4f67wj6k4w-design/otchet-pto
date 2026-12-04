@@ -2964,10 +2964,11 @@ function assignEditor(pick){
       [...ED.box.querySelectorAll("input")].forEach(c=>{const o=RAW.objects.find(x=>x.id===c.value);if(!o)return;const mine=(o.pto||"")===who;
         if(c.checked&&!mine)rows.push({id:o.id,pto:who});else if(!c.checked&&mine)rows.push({id:o.id,pto:""});});
       if(!rows.length)throw new Error("Изменений нет");return rows;},
-    async onSave(rows){await save("O",rows);}
+    async onSave(rows){await save("O",rows);try{if(USERS)renderUsers();}catch(e){}}
   });
 }
 $("ob-assign").onclick=()=>assignEditor();
+function canAssign(){return isAdmin()||can("assign")||!!(ME&&ME.role==="head"&&!(ME.perm&&ME.perm.rights));}   // 2.3: кто распределяет объекты
 // ---------- ЖУРНАЛ КС ----------
 function ksEditor(k,preset){
   const isNew=!k;k=k||{id:U.uid("k"),date:U.todayISO(),month:"",agr:"Не согласована",sign:"Не подписана",pay:"Не оплачена"};
@@ -3897,19 +3898,31 @@ async function copyText(t,msg){try{await navigator.clipboard.writeText(t);status
 async function loadUsers(){try{const j=await U.get(db,{a:"users"});USERS=j.users;ROLES=j.roles||null;RTABS=j.tabs||null;RRIGHTS=j.rights||null;renderUsers();}catch(e){status("Не удалось загрузить сотрудников: "+e.message,"bad");}}
 function renderUsers(){
   const RO=!isAdmin();$("v-users").classList.toggle("us-ro",RO);   // 2.3: просмотр для права «Видит список сотрудников»
-  const f=$("us-fixed");f.innerHTML="";if(RO){f.appendChild(el("div","hint","Только просмотр: сотрудники, их роли и закреплённые объекты. Логины, пароли, роли и права меняет администратор."));}else{const r=el("div","us");const a=el("div");a.appendChild(el("b",null,"Администратор (вы)"));a.appendChild(el("small",null,"всё, включая сотрудников и историю"));r.appendChild(a);r.appendChild(el("div","hint","Ссылка руководителя (ГД) осталась прежней."));
+  const f=$("us-fixed");f.innerHTML="";f.closest("section").hidden=RO;let roHint=null;if(RO){roHint=(el("div","hint",canAssign()?"Объекты специалистам ПТО распределяйте кнопкой «Распределить объекты» у сотрудника: отмеченные объекты закрепляются за ним (KPI, премия, доступ). Специалисту ППР/ПОР объекты не назначаются — он видит объекты своих заявок ППР/ПОР. Логины, пароли, роли и права меняет администратор.":"Только просмотр: сотрудники, их роли и закреплённые объекты. Логины, пароли, роли и права меняет администратор."));roHint.style.marginBottom="8px";}else{const r=el("div","us");const a=el("div");a.appendChild(el("b",null,"Администратор (вы)"));a.appendChild(el("small",null,"всё, включая сотрудников и историю"));r.appendChild(a);r.appendChild(el("div","hint","Ссылка руководителя (ГД) осталась прежней."));
   const ac=el("div","acts");const cb=el("button","btn small","Скопировать мою ссылку");cb.type="button";cb.onclick=()=>copyText(location.href.split("#")[0]+"#u="+encodeURIComponent(db.u)+"&k="+encodeURIComponent(db.k));ac.appendChild(cb);r.appendChild(ac);f.appendChild(r);
   }
   if(!USERS){$("us-out").innerHTML='<div class="empty">Загрузка…</div>';loadUsers();return;}
   const o=$("us-out");o.innerHTML="";
+  if(roHint)o.appendChild(roHint);
   if(!USERS.length)o.appendChild(el("div","empty","Сотрудников пока нет. Нажмите «+ Сотрудник»."));
   USERS.slice().sort((a,b)=>(a.role>b.role?1:-1)||a.name.localeCompare(b.name)).forEach(u=>{const r=el("div","us");
     const a=el("div");a.appendChild(el("b",null,u.name+(u.active==="нет"?" (отключён)":"")));a.appendChild(el("small",null,u.role));
     if(!RO){const cr=el("small",null,"логин: ");cr.appendChild(el("b","code",u.login||"—"));cr.appendChild(document.createTextNode(" · пароль: "));cr.appendChild(el("b","code",u.password||"—"));
     cr.appendChild(document.createTextNode(u.mustChange==="да"?" (временный — сменит при входе)":(u.lastLogin?" · вход "+new Date(u.lastLogin).toLocaleDateString("ru-RU"):"")));a.appendChild(cr);}else if(u.lastLogin)a.appendChild(el("small",null,"вход "+new Date(u.lastLogin).toLocaleDateString("ru-RU")));r.appendChild(a);
-    {const rd=(ROLES||[]).find(x=>x.name===u.role);const own=rd?rd.scope==="own":u.role==="Специалист ПТО";r.appendChild(el("div","hint",u.role==="Администратор"?"всё":own?(u.objects||"объекты не закреплены"):"все объекты"));}
+    {const rd=(ROLES||[]).find(x=>x.name===u.role);const own=rd?rd.scope==="own":u.role==="Специалист ПТО";
+     // 2.3: показываем фактический доступ — закреплённые вручную + где он специалист ПТО + (для ППР/ПОР) объекты его заявок
+     const nm=String(u.name||"").trim(),man=String(u.objects||"").split(";").map(x=>x.trim()).filter(Boolean);
+     const asPto=RAW.objects.filter(o=>String(o.pto||"").trim()===nm).map(o=>o.name);
+     const byPpr=isPprRole(u.role)?[...new Set((RAW.ppr||[]).filter(y=>String(y.author||"").trim()===nm).map(y=>y.obj).filter(Boolean))]:[];
+     const all=[...new Set([].concat(asPto,man,byPpr))];
+     let txt=u.role==="Администратор"?"всё":!own?"все объекты"+(asPto.length?" · специалист ПТО: "+asPto.length:""):all.length?all.join("; "):"объекты не закреплены";
+     if(isPprRole(u.role))txt=byPpr.length?"по заявкам ППР/ПОР: "+byPpr.join("; "):"объекты появятся по заявкам ППР/ПОР";
+     r.appendChild(el("div","hint",txt));}
     const ac=el("div","acts");const b1=el("button","btn small primary","Скопировать приглашение");b1.type="button";b1.onclick=()=>copyText(invite(u),"Приглашение для «"+u.name+"» скопировано: ссылка, логин и пароль — отправьте сотруднику");
-    const b2=el("button","btn small","Изменить");b2.type="button";b2.onclick=()=>userEditor(u);ac.appendChild(b1);ac.appendChild(b2);if(!RO)r.appendChild(ac);o.appendChild(r);});
+    const b2=el("button","btn small","Изменить");b2.type="button";b2.onclick=()=>userEditor(u);ac.appendChild(b1);ac.appendChild(b2);
+    const asg=canAssign()&&u.role!=="Администратор"&&!isPprRole(u.role)&&u.active!=="нет"?(()=>{const b=el("button","btn small","Распределить объекты");b.type="button";b.onclick=()=>assignEditor(String(u.name||"").trim());return b;})():null;
+    if(!RO){if(asg)ac.insertBefore(asg,b2);r.appendChild(ac);}else if(asg){const a2=el("div","acts");a2.appendChild(asg);r.appendChild(a2);}
+    o.appendChild(r);});
   renderRoles();
 }
 function userEditor(u){
