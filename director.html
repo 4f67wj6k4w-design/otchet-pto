@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Сводка ПТО">
-<title>Сводка для генерального — Отчёт ПТО 2.2</title>
+<title>Сводка для генерального — Отчёт ПТО 2.3</title>
 <style>
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -711,6 +711,152 @@ table.g-mt tr.in td{background:var(--g-hl)}
 @media(max-width:360px){.g-o{grid-template-columns:minmax(0,1fr) 52px 52px 42px}.g-o .v{font-size:14px}.dir header.top h1{font-size:16px}}
 /* KPI под новым экраном */
 #v-kpi #kpi-out{max-width:1180px;margin:0 auto}
+/* ===== 2.3 · Сводка генерального — новое оформление (вариант Claude) ===== */
+body.dir{background-image:none!important}
+:root:not([data-bg]) body.dir,:root[data-bg="def"] body.dir{background-color:var(--g-bg)!important}
+.dir header.top{position:sticky;top:0;margin:0;padding:calc(8px + env(safe-area-inset-top,0px)) 0 0;background:#2E671F;border-radius:0;box-shadow:0 1px 0 rgba(0,0,0,.12);clip-path:none}
+.dir header.top:before,.dir header.top:after{display:none}
+.dir .hin{max-width:1200px;margin:0 auto;padding:0 20px}
+.dir .brandrow{gap:14px;padding-bottom:6px}
+.dir .brandrow img{height:30px;border-radius:3px}
+.dir header.top h1{font-size:17px;font-weight:600;letter-spacing:.01em}
+.dir .tabrow nav.tabs{gap:4px;margin:0}
+.dir .tabrow nav.tabs button{padding:8px 14px 10px;border-radius:0;border-bottom:3px solid transparent;background:none;box-shadow:none;color:rgba(255,255,255,.78);font-size:15px}
+.dir .tabrow nav.tabs button:hover{background:none;color:#fff}
+.dir .tabrow nav.tabs button[aria-selected="true"]{background:none;color:#fff;border-bottom-color:#fff;box-shadow:none}
+@media (min-width:900px){
+  .dir .hin{display:flex;align-items:center;gap:18px;min-height:52px}
+  .dir .brandrow,.dir .tabrow{display:contents}
+  .dir .brandrow img{order:1}.dir header.top h1{order:2;flex:0 0 auto;padding-right:10px;border-right:1px solid rgba(255,255,255,.3)}
+  .dir .tabrow nav.tabs{order:3;flex:1;align-self:stretch;align-items:stretch}
+  .dir .tabrow nav.tabs button{padding:0 12px}
+  .dir #exp-host{order:4}.dir #logout{order:5}
+  .dir header.top{padding-top:env(safe-area-inset-top,0px)}
+}
+.dir .wrap{max-width:1200px;padding:0 20px 40px}
+#gd,.g-kper,#kpi-out{max-width:1200px;margin:0 auto}
+#gd{padding-top:16px}
+.dir .banner,.dir .foot{max-width:1200px}
+@media (max-width:700px){.dir .wrap{padding:0 12px 32px}.dir .hin{padding:0 12px}#gd{padding-top:12px}}
+
+/* панель периода */
+.v-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.v-bar .g-seg{margin:0;flex:0 0 auto;border-radius:8px;padding:2px}
+.v-bar .g-seg button{flex:0 0 auto;padding:6px 16px;font-size:14px;border-radius:6px}
+.v-bar .g-mon{margin:0;gap:6px;justify-content:flex-start}
+.v-bar .g-mon h1{font-size:22px;min-width:170px;text-align:center}
+.v-bar .g-mon button{flex:0 0 34px;width:34px;height:34px;border-radius:8px;font-size:18px}
+.v-asof{margin-left:auto;font-size:13px;color:var(--g-mut);text-align:right}
+@media (max-width:700px){.v-bar{gap:8px}.v-bar .g-seg{width:100%}.v-bar .g-seg button{flex:1}.v-bar .g-mon{width:100%;justify-content:space-between}.v-bar .g-mon h1{min-width:0;font-size:20px}.v-asof{margin:0;text-align:left;width:100%}}
+
+/* карточки */
+.v-card{background:var(--g-card);border:1px solid var(--g-line);border-radius:10px;padding:16px 18px}
+.v-card h3{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--g-fg);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.v-card h3 small{font-weight:400;color:var(--g-mut);font-size:13px}
+
+/* показатели */
+.v-kpis{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.v-k{position:relative;overflow:hidden}
+.v-k .l{font-size:15px;font-weight:700;color:var(--brand);letter-spacing:.01em}
+:root[data-eff="dark"] .v-k .l{color:var(--g-ok)}
+.v-k .v{font-size:30px;font-weight:700;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v-k .v u{text-decoration:none;font-size:15px;font-weight:500;color:var(--g-mut);margin-left:4px}
+.v-k .s{font-size:13px;color:var(--g-mut);margin-top:4px}
+.v-k .s b{color:var(--g-fg);font-weight:600}
+.v-k.main{border-left:5px solid var(--g-plan)}
+.v-k.main.ok{border-left-color:var(--g-cok)}.v-k.main.warn{border-left-color:var(--g-cwarn)}.v-k.main.bad{border-left-color:var(--g-cbad)}
+.v-k .pf{display:flex;gap:18px;margin-top:6px;font-size:13px;color:var(--g-mut)}
+.v-k .pf b{display:block;font-size:17px;color:var(--g-fg);font-variant-numeric:tabular-nums}
+.v-k .g-bar{height:6px;margin-top:10px}
+.v-pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:5px}
+.v-pill.ok{background:var(--g-bok);color:var(--g-ok)}.v-pill.warn{background:var(--g-bwarn);color:var(--g-warn)}.v-pill.bad{background:var(--g-bbad);color:var(--g-bad)}.v-pill.none{background:var(--g-tag);color:var(--g-mut)}
+#gd .v-k .v.ok{color:var(--g-ok)}#gd .v-k .v.warn{color:var(--g-warn)}#gd .v-k .v.bad{color:var(--g-bad)}
+@media (max-width:1000px){.v-kpis{grid-template-columns:1fr 1fr}.v-k.main,.v-kpis>.v-k:nth-child(4){grid-column:1/-1}}
+@media (max-width:700px){.v-k .pf .u,.v-leg .hint-d{display:none}}
+@media (max-width:420px){.v-kpis{gap:8px}.v-card{padding:12px 13px}.v-k .v{font-size:24px}.v-k .pf{gap:12px}}
+
+/* график + внимание */
+.v-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+@media (max-width:1000px){.v-grid{grid-template-columns:1fr}}
+.v-ch{display:flex;align-items:flex-end;gap:4px;height:218px;padding-top:4px;border-bottom:1px solid var(--g-line)}
+.v-ch .c{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;background:none;padding:0 1px;font:inherit;color:inherit;cursor:pointer;border-radius:6px 6px 0 0;position:relative}
+.v-ch .c:hover{background:var(--g-tag)}
+.v-ch .c.in{background:var(--g-hl);box-shadow:inset 0 3px 0 var(--brand)}
+.v-ch .bars{display:flex;align-items:flex-end;justify-content:center;gap:2px;width:100%}
+.v-ch .b{width:44%;max-width:20px;border-radius:3px 3px 0 0;min-height:1px}
+.v-ch .b.p{background:var(--g-plan)}
+.v-ch .lab{font-size:11px;font-weight:600;line-height:13px;margin-bottom:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v-ch .lab.ok{color:var(--g-ok)}.v-ch .lab.warn{color:var(--g-warn)}.v-ch .lab.bad{color:var(--g-bad)}.v-ch .lab.none{color:var(--g-mut)}
+.v-ch-m{display:flex;gap:4px;margin-top:6px}
+.v-ch-m span{flex:1;min-width:0;text-align:center;font-size:12px;color:var(--g-mut)}
+.v-ch-m span.in{color:var(--g-fg);font-weight:700}
+.v-sel{font-size:14px;margin-top:10px}.v-sel b.ok{color:var(--g-ok)}.v-sel b.warn{color:var(--g-warn)}.v-sel b.bad{color:var(--g-bad)}
+.v-leg{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12px;color:var(--g-mut);margin-top:10px}
+.v-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media (max-width:700px){.v-ch{height:170px;gap:2px}.v-ch-m{gap:2px}.v-ch .lab{display:none}.v-ch-m span{font-size:10px}}
+
+.v-att .it{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--g-line)}
+.v-att .it:first-of-type{border-top:0;padding-top:2px}
+.v-att .d{flex:0 0 10px;height:10px;border-radius:50%;margin-top:6px;background:var(--g-plan)}
+.v-att .d.bad{background:var(--g-cbad)}.v-att .d.warn{background:var(--g-cwarn)}.v-att .d.ok{background:var(--g-cok)}
+.v-att b{display:block;font-size:15px;line-height:1.3}
+.v-att span{display:block;font-size:13px;color:var(--g-mut);margin-top:2px}
+.v-att ul{list-style:none;margin:6px 0 0;padding:0;font-size:13px}
+.v-att li{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.v-att li em{font-style:normal;color:var(--g-bad);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v-att li button{border:0;background:none;padding:0;font:inherit;color:var(--g-fg);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--g-line);text-underline-offset:3px}
+
+/* объекты */
+.v-objs{padding:16px 0 6px}
+.v-objs>h3,.v-objs>.g-chips{padding:0 18px}
+.v-objs .g-chips{margin-bottom:10px}
+.v-t{width:100%}
+.v-r{min-height:0;display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.1fr) 92px 92px minmax(150px,1.3fr) 110px;gap:12px;align-items:center;padding:9px 18px;border-top:1px solid var(--g-line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font:inherit;color:inherit}
+button.v-r{cursor:pointer}button.v-r:hover{background:var(--g-hl)}
+.v-r .n b{display:block;font-size:14px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.v-r .n small{display:none;font-size:12px;color:var(--g-mut)}
+.v-r .rk{font-size:13px;color:var(--g-mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-r .num{text-align:right;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v-r .pc{display:flex;align-items:center;gap:8px}
+.v-r .pc .g-bar{flex:1;height:6px;margin:0}
+.v-r .pc b{flex:0 0 48px;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+.v-r.h{font-size:12px;color:var(--g-mut);padding-top:4px;padding-bottom:6px;border-top:0}
+.v-r.h .num{font-size:12px}
+.v-r.tot{font-weight:700;background:var(--g-tag)}
+.v-r.tot .n b{font-weight:700}
+.v-gh{padding:12px 18px 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-top:1px solid var(--g-line);display:flex;align-items:center;gap:8px}
+.v-gh i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.v-gh.bad{color:var(--g-bad)}.v-gh.bad i{background:var(--g-cbad)}
+.v-gh.warn{color:var(--g-warn)}.v-gh.warn i{background:var(--g-cwarn)}
+.v-gh.ok{color:var(--g-ok)}.v-gh.ok i{background:var(--g-cok)}
+.v-gh.none{color:var(--g-mut)}.v-gh.none i{background:var(--g-plan)}
+.v-objs details>summary{list-style:none;cursor:pointer}
+.v-objs details>summary::-webkit-details-marker{display:none}
+.v-objs details>summary .v-gh:after{content:"показать ▾";margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500}
+.v-objs details[open]>summary .v-gh:after{content:"скрыть ▴"}
+#gd .v-r .ok{color:var(--g-ok)}#gd .v-r .warn{color:var(--g-warn)}#gd .v-r .bad{color:var(--g-bad)}
+@media (max-width:860px){
+  .v-r{grid-template-columns:minmax(0,1fr) 54px 54px 44px;gap:6px;padding:9px 13px}
+  .v-r .rk,.v-r .rem,.v-r .pc .g-bar{display:none}
+  .v-r .n small{display:block}
+  .v-r.h .pc-h{text-align:right}.v-r.h .pc-h:after{content:"%"}.v-r.h .pc-h span{display:none}
+  .v-r .pc b{flex:1}
+  .v-objs>h3,.v-objs>.g-chips{padding:0 13px}.v-gh{padding:12px 13px 6px}
+}
+
+/* карточка объекта */
+.v-back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--brand);font:600 15px var(--f-ui);padding:0;margin-bottom:10px;cursor:pointer}
+:root[data-eff="dark"] .v-back{color:var(--g-ok)}
+.v-oh{margin-bottom:12px}
+.v-oh h1{margin:0;font-size:24px;line-height:1.25}
+.v-oh div{color:var(--g-mut);font-size:14px;margin-top:2px}
+.v-ks{width:100%;border-collapse:collapse;font-size:14px}
+.v-ks th{font-size:12px;color:var(--g-mut);font-weight:500;padding:0 16px 6px 0;border:0;text-transform:none;letter-spacing:0;background:none}
+.v-ks th,.v-ks td{text-align:left!important}.v-ks td.num,.v-ks th.num{text-align:right!important}.v-ks th:first-child,.v-ks td:first-child{width:110px}
+.v-ks td{padding:8px 16px 8px 0;border-top:1px solid var(--g-line);border-bottom:0;vertical-align:top;font-family:var(--f-ui)}
+.v-ks td.num,.v-ks th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v-ks .g-tag{margin:0 4px 0 0}
+@media (max-width:700px){.v-ks .hide-m{display:none}}
 </style>
 <script src="pto-export.js" defer></script>
 <script>try{var o=JSON.parse(localStorage.getItem("pto-look")||"{}"),r=document.documentElement,t=o.theme||localStorage.getItem("pto-d-theme");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);r.setAttribute("data-eff",t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");if(o.bg)r.setAttribute("data-bg",o.bg);}catch(e){}</script>
@@ -759,7 +905,7 @@ table.g-mt tr.in td{background:var(--g-hl)}
   <div id="v-kpi" hidden><div class="g-kper" id="kpi-per"></div><div id="kpi-out"></div></div>
 
   <div class="foot" id="foot"><div class="g-tools"><button type="button" class="btn small" id="install" hidden>Установить как приложение</button><button type="button" class="btn small" id="lookbtn" hidden>Оформление</button></div>
-    <div id="upd"></div><div>Отчёт ПТО 2.2</div></div>
+    <div id="upd"></div><div>Отчёт ПТО 2.3</div></div>
 </div>
 <script>/* Расчёты отчёта ПТО — повторяют формулы старого Excel-отчёта (листы «Расчёт», «План_расч», «Объекты», «Журнал КС»).
    Работает и в браузере (window.PTO), и в node (module.exports) — для сверки с Excel. Даты — строки ГГГГ-ММ-ДД, месяцы — ГГГГ-ММ. */
@@ -1659,7 +1805,7 @@ root.WD = WD;
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-/* Сводка генерального 2.2: вход по логину и паролю, экран «главная → все объекты → карточка», KPI отдела. */
+/* Сводка генерального 2.3 (новое оформление): вход по логину и паролю, экран «главная → все объекты → карточка», KPI отдела. */
 (function(){
 "use strict";
 const {$,el}=U;
@@ -1785,100 +1931,107 @@ const P=ms=>sum(rows(ms),r=>r.p),F=ms=>sum(rows(ms),r=>r.f);
 function verdict(pc){if(pc==null)return["","Плана на период нет"];if(pc>=1)return["ok","План выполнен"];if(pc>=.8)return["warn","Почти выполнен"];return["bad","План не выполнен"];}
 function pfp(p,f,pc,big){return `<div class="g-pfp ${big?"big3":""}"><div><small>План</small><b>${mln1(p)}</b></div><div><small>Факт</small><b>${mln1(f)}</b></div><div><small>Выполнение</small><b class="${cls(pc)}">${pct(pc)}</b></div></div>`;}
 const bar=(pc,h)=>`<div class="g-bar"${h?` style="height:${h}px"`:""}><i style="width:${Math.max(0,Math.min(100,(pc||0)*100))}%;background:${col(pc)}"></i></div>`;
+// ---------- 2.3: экран сводки — одна страница: показатели → график и «Требует внимания» → таблица объектов; карточка объекта ----------
+const M1=v=>mln1(v)+" млн";
 function head(){
   const y=S.mode==="y",n=MS.length-1,pd=S.mode==="m"?S.mi<=0:S.qi<=0,nd=S.mode==="m"?S.mi>=n:S.qi>=Math.floor(n/3);
-  return `<div class="g-seg" role="group" aria-label="Период">${[["m","Месяц"],["q","Квартал"],["y","Год"]].map(([k,t])=>`<button type="button" data-mode="${k}" class="${S.mode===k?"on":""}" aria-pressed="${S.mode===k}">${t}</button>`).join("")}</div>
-  <div class="g-mon"><button type="button" data-d="-1" aria-label="Назад" class="${y?"inv":""}" ${y||pd?"disabled":""}>‹</button><h1>${period().title}</h1><button type="button" data-d="1" aria-label="Вперёд" class="${y?"inv":""}" ${y||nd?"disabled":""}>›</button></div>`;
+  return `<div class="v-bar"><div class="g-seg" role="group" aria-label="Период">${[["m","Месяц"],["q","Квартал"],["y","Год"]].map(([k,t])=>`<button type="button" data-mode="${k}" class="${S.mode===k?"on":""}" aria-pressed="${S.mode===k}">${t}</button>`).join("")}</div>
+  <div class="g-mon"><button type="button" data-d="-1" aria-label="Назад" class="${y?"inv":""}" ${y||pd?"disabled":""}>‹</button><h1>${period().title}</h1><button type="button" data-d="1" aria-label="Вперёд" class="${y?"inv":""}" ${y||nd?"disabled":""}>›</button></div>
+  <div class="v-asof">План и факт — только согласованные начальником ПТО<br>Данные на ${U.ru(TODAY)}</div></div>`;
 }
-function chart(pms){
-  const vis=MS,PF=vis.map(m=>[P([m]),F([m])]),mx=Math.max(1,...PF.map(x=>Math.max(x[0],x[1])));
-  const sel=S.sel&&vis.includes(S.sel)?S.sel:pms[pms.length-1];
-  const bars=vis.map((m,i)=>{const [p,f]=PF[i],pc=p?f/p:null,inP=pms.includes(m);
-    return `<button type="button" class="c ${inP?"cur":"dim"} ${m===sel?"sel":""}" data-m="${m}" aria-label="${MN[mi(m)]}"><div class="col" style="height:${Math.max(2,f/mx*125)}px;background:${col(pc)}"></div>${p?`<span class="pl" style="bottom:${23+p/mx*125}px"></span>`:""}<div class="m">${MNs[mi(m)]}</div></button>`;}).join("");
-  const [sp,sf]=PF[vis.indexOf(sel)];
-  return `<div class="g-chart">${bars}</div>
-  <div class="g-tip"><b>${MN[mi(sel)]}:</b> закрыто ${moneyT(sf)} из ${moneyT(sp)}${sp?` — <b class="${cls(sf/sp)}">${pct(sf/sp)}</b>`:""}</div>
-  <div class="g-leg"><span><i style="background:var(--g-cok)"></i>план выполнен</span><span><i style="background:var(--g-cwarn)"></i>80–99%</span><span><i style="background:var(--g-cbad)"></i>меньше 80%</span><span><i style="background:var(--g-fg);height:3px;vertical-align:3px"></i>план</span></div>`;
+/** Столбцы по месяцам года: серый — план, цветной — факт (светофор), подпись над столбцом — факт, млн. Нажатие — открыть месяц. */
+function chart(pms,PF){
+  const mx=Math.max(1,...PF.map(x=>Math.max(x[0],x[1]))),H=168;
+  const cols=MS.map((m,i)=>{const [p,f]=PF[i],pc=p?f/p:null,c=p?cls(pc):"none",inP=pms.includes(m);
+    const lab=(p||f)?`<div class="lab ${c}">${mln1(f)}</div>`:"";
+    return `<button type="button" class="c ${inP?"in":""}" data-mi="${i}" aria-label="${MN[mi(m)]}: план ${M1(p)}, факт ${M1(f)}${p?", "+pct(pc):""}" title="${MN[mi(m)]}: план ${M1(p)}, факт ${M1(f)}${p?" — "+pct(pc):""}">${lab}<div class="bars"><div class="b p" style="height:${Math.round(p/mx*H)}px"></div><div class="b" style="height:${Math.round(f/mx*H)}px;background:${col(pc)}"></div></div></button>`;}).join("");
+  const ms=MS.map(m=>`<span class="${pms.includes(m)?"in":""}">${MNs[mi(m)]}</span>`).join("");
+  const sp=sum(pms,m=>PF[MS.indexOf(m)][0]),sf=sum(pms,m=>PF[MS.indexOf(m)][1]),sc=sp?sf/sp:null;
+  return `<div class="v-ch">${cols}</div><div class="v-ch-m">${ms}</div>
+  <div class="v-sel"><b>${period().title}:</b> факт ${M1(sf)} из плана ${M1(sp)}${sp?` — <b class="${cls(sc)}">${pct(sc)}</b>`:""}</div>
+  <div class="v-leg"><span><i style="background:var(--g-plan)"></i>план</span><span><i style="background:var(--g-cok)"></i>факт: план выполнен</span><span><i style="background:var(--g-cwarn)"></i>80–99%</span><span><i style="background:var(--g-cbad)"></i>меньше 80%</span><span class="hint-d">Цифра над столбцом — факт, млн. Нажмите на месяц, чтобы открыть его.</span></div>`;
 }
+const pill=pc=>{const [c,t]=verdict(pc);return `<span class="v-pill ${c||"none"}">${t}</span>`;};
 function home(){
-  const pr=period(),ms=pr.ms,R=rows(ms),p=sum(R,r=>r.p),f=sum(R,r=>r.f),pc=p?f/p:null,[vc,vt]=verdict(pc);
+  const pr=period(),ms=pr.ms,R=rows(ms),p=sum(R,r=>r.p),f=sum(R,r=>r.f),pc=p?f/p:null;
   const lastM=ms[ms.length-1],yM=MS.slice(0,mi(lastM)+1),yR=rows(yM),yp=sum(yR,r=>r.p),yf=sum(yR,r=>r.f),y=yp?yf/yp:null;
-  const owe=sum(OR,o=>o.debt);                                            // подписанные, но не оплаченные КС (к оплате)
-  const uns=C.unsigned,unsS=sum(uns,k=>+k.ks2||0);
+  const owe=sum(OR,o=>o.debt),uns=C.unsigned,unsS=sum(uns,k=>+k.ks2||0);
+  const remN=OR.filter(o=>o.status!=="Завершён"&&+o.sum>0).length,remain=MC[LAST].money.remain;
   const lag=R.filter(r=>r.p>0&&r.f<r.p*.8).sort((a,b)=>(b.p-b.f)-(a.p-a.f)),lagS=sum(lag,r=>r.p-r.f);
   const nL=C.live.length,nPl=C.planned.length;
-  const iss=[];
-  if(lag.length)iss.push(["",`Отстают ${lag.length} ${plural(lag.length,"объект","объекта","объектов")} — недобор ${moneyT(lagS)}`,lag.slice(0,3).map(r=>esc(r.o.name)).join(", ")+(lag.length>3?" и другие":""),"list"]);
-  if(uns.length)iss.push(["",`Заказчики не подписали ${uns.length} КС на ${moneyT(unsS)}`,"Работа выполнена, но деньги не придут, пока КС не подписаны"]);
-  iss.push([nPl<nL?"w":"o",`Планы на ${MN[mi(C.planM)].toLowerCase()}: ${nPl} из ${nL} ${plural(nL,"объекта","объектов","объектов")}`,nPl<nL?"По остальным согласованного плана ещё нет":"Согласованы по всем объектам в работе"]);
-  const remN=OR.filter(o=>o.status!=="Завершён"&&+o.sum>0).length,remain=MC[LAST].money.remain;
-  const second=S.mode==="y"
-    ?`<section class="g-card g-mid"><small>Остаток по договорам</small><div class="v">${money(remain)}</div><div class="s">по ${remN} ${plural(remN,"объекту","объектам","объектам")} в работе</div></section>`
-    :`<section class="g-card g-mid"><small>С начала года</small><div class="v">${money(yf)}</div><div class="s">${pct(y)} от плана ${moneyT(yp)}</div>${bar(y,8)}</section>`;
-  return head()+`
-  <section class="g-card"><div class="g-ttl">Итого по всем объектам за ${pr.word}, млн</div>${pfp(p,f,pc,true)}${bar(pc)}<div class="g-verdict ${vc}">${vt}</div></section>
-  <div class="g-row2">${second}
-    <section class="g-card g-mid"><small>Заказчики должны</small><div class="v">${money(owe)}</div><div class="s">по подписанным КС</div></section></div>
-  <h2>Главное</h2>
-  <section class="g-card">${iss.slice(0,3).map((x,i)=>`<div class="g-issue" ${x[3]?`data-go="${x[3]}" role="button" tabindex="0"`:""}><div class="n ${x[0]}">${i+1}</div><div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join("")}</section>
-  <h2>По месяцам — нажмите на столбец</h2>
-  <section class="g-card">${chart(ms)}</section>
-  <button type="button" class="g-more" data-go="list">Все объекты (${R.length}) →</button>`;
+  const kpis=`<div class="v-kpis">
+    <section class="v-card v-k main ${cls(pc)}"><div class="l">Выполнение плана · ${pr.short}</div><div class="v ${cls(pc)}">${pct(pc)}${pill(pc)}</div>
+      <div class="pf"><span>План<b>${mln1(p)}</b></span><span>Факт<b>${mln1(f)}</b></span><span class="u">млн руб</span></div>${bar(pc)}</section>
+    <section class="v-card v-k"><div class="l">С начала года · факт</div><div class="v">${mln1(yf)}<u>млн</u></div><div class="s"><b>${pct(y)}</b> от плана ${M1(yp)}</div>${bar(y)}</section>
+    <section class="v-card v-k"><div class="l">Заказчики должны</div><div class="v">${mln1(owe)}<u>млн</u></div><div class="s">подписанные КС, ещё не оплачены</div></section>
+    <section class="v-card v-k"><div class="l">Остаток по договорам</div><div class="v">${mln1(remain)}<u>млн</u></div><div class="s">${remN} ${plural(remN,"объект","объекта","объектов")} в работе</div></section></div>`;
+  const it=(d,b,s,extra)=>`<div class="it"><div class="d ${d}"></div><div style="flex:1;min-width:0"><b>${b}</b>${s?`<span>${s}</span>`:""}${extra||""}</div></div>`;
+  let att="";
+  att+=lag.length?it("bad",`Отстают ${lag.length} ${plural(lag.length,"объект","объекта","объектов")} — недобор ${M1(lagS)}`,"выполнение меньше 80% плана за "+pr.word,
+      `<ul>${lag.slice(0,5).map(r=>`<li><button type="button" data-obj="${r.i}">${esc(r.o.name)}</button><em>−${mln1(r.p-r.f)}</em></li>`).join("")}${lag.length>5?`<li><span>и ещё ${lag.length-5}</span></li>`:""}</ul>`)
+    :it("ok","Отстающих объектов нет","все объекты с планом выполнили не меньше 80%");
+  att+=uns.length?it("warn",`Заказчики не подписали ${uns.length} КС на ${M1(unsS)}`,"работа выполнена, но оплаты не будет, пока КС не подписаны"):it("ok","Неподписанных КС нет","");
+  att+=it(nPl<nL?"warn":"ok",`Планы на ${MN[mi(C.planM)].toLowerCase()}: согласовано ${nPl} из ${nL}`,nPl<nL?"по остальным объектам согласованного плана ещё нет":"по всем объектам в работе");
+  const PF=MS.map(m=>[P([m]),F([m])]);
+  return head()+kpis+`<div class="v-grid">
+    <section class="v-card"><h3>План и факт по месяцам, млн <small>${YR} год</small></h3>${chart(ms,PF)}</section>
+    <section class="v-card v-att"><h3>Требует внимания</h3>${att}</section></div>`+objTable(pr,R);
 }
 const respOf=o=>o.resp||"Не назначен";
-function list(){
-  const pr=period(),R=rows(pr.ms);
+function objTable(pr,R){
   const resps=["Все",...[...new Set(R.map(r=>respOf(r.o)))].sort((a,b)=>a.localeCompare(b,"ru"))];
   if(!resps.includes(S.resp))S.resp="Все";
   const FR=R.filter(r=>S.resp==="Все"||respOf(r.o)===S.resp);
   const g={bad:[],warn:[],ok:[],none:[]};FR.forEach(r=>{g[r.p?cls(r.pc):"none"].push(r);});
   g.bad.sort((a,b)=>(b.p-b.f)-(a.p-a.f));g.warn.sort((a,b)=>a.pc-b.pc);g.ok.sort((a,b)=>b.f-a.f);g.none.sort((a,b)=>b.f-a.f||a.o.name.localeCompare(b.o.name,"ru"));
-  const item=r=>`<button type="button" class="g-o" data-obj="${r.i}"><div class="nm"><b>${esc(r.o.name)}</b><span>${esc(r.o.resp||"—")}${r.o.status&&r.o.status!=="В работе"?" · "+esc(r.o.status):""}</span></div><span class="v">${mln1(r.p)}</span><span class="v">${mln1(r.f)}</span><span class="v ${cls(r.pc)}">${pct(r.pc)}</span></button>`;
-  const hdr=`<div class="g-o h"><span>Объект</span><span class="v">План</span><span class="v">Факт</span><span class="v">%</span></div>`;
-  const grp=(k,t,c)=>g[k].length?`<div class="g-grp ${c}">${t} — ${g[k].length}</div><section class="g-card">${hdr}${g[k].map(item).join("")}</section>`:"";
-  const p=sum(FR,r=>r.p),f=sum(FR,r=>r.f);
-  return `<button type="button" class="g-back" data-go="home">‹ Сводка</button>`+head()+`
-  <section class="g-card g-tot"><div class="g-ttl">Итого${S.resp==="Все"?" по всем объектам":": "+esc(S.resp)} — ${FR.length} ${plural(FR.length,"объект","объекта","объектов")}, млн</div>${pfp(p,f,p?f/p:null)}${bar(p?f/p:null)}</section>
-  <div class="g-chips" role="group" aria-label="Руководитель">${resps.map(r=>`<button type="button" data-resp="${esc(r)}" class="${S.resp===r?"on":""}" aria-pressed="${S.resp===r}">${esc(r)}</button>`).join("")}</div>
-  ${grp("bad","Отстают (меньше 80%)","bad")}${grp("warn","Близко к плану (80–99%)","warn")}${grp("ok","План выполнен","ok")}
-  ${g.none.length?`<details class="g-card"><summary>Нет плана на период — ${g.none.length}</summary>${hdr}${g.none.map(item).join("")}</details>`:""}
-  ${FR.length?"":`<section class="g-card g-empty">Объектов нет</section>`}`;
+  const remOf=name=>{const x=OR.find(o=>o.name===name);return x&&+x.sum?x.remain:null;};
+  const row=r=>{const rm=remOf(r.o.name);return `<button type="button" class="v-r" data-obj="${r.i}"><div class="n"><b>${esc(r.o.name)}</b><small>${esc(respOf(r.o))}</small></div><div class="rk">${esc(respOf(r.o))}</div><div class="num">${mln1(r.p)}</div><div class="num">${mln1(r.f)}</div><div class="pc">${r.p?bar(r.pc):`<div class="g-bar"></div>`}<b class="${cls(r.pc)}">${pct(r.pc)}</b></div><div class="num rem">${rm==null?"—":mln1(rm)}</div></button>`;};
+  const hdr=`<div class="v-r h"><div>Объект</div><div class="rk">Руководитель</div><div class="num">План</div><div class="num">Факт</div><div class="num pc-h" style="text-align:left"><span>Выполнение</span></div><div class="num rem">Остаток договора</div></div>`;
+  const grp=(k,t)=>g[k].length?`<div class="v-gh ${k}"><i></i>${t} · ${g[k].length}</div>${g[k].map(row).join("")}`:"";
+  const p=sum(FR,r=>r.p),f=sum(FR,r=>r.f),pc=p?f/p:null,rmAll=sum(FR,r=>remOf(r.o.name)||0);
+  const tot=`<div class="v-r tot"><div class="n"><b>Итого · ${FR.length} ${plural(FR.length,"объект","объекта","объектов")}</b></div><div class="rk"></div><div class="num">${mln1(p)}</div><div class="num">${mln1(f)}</div><div class="pc">${bar(pc)}<b class="${cls(pc)}">${pct(pc)}</b></div><div class="num rem">${mln1(rmAll)}</div></div>`;
+  return `<section class="v-card v-objs" id="v-objs"><h3>Объекты · ${pr.title.toLowerCase()} <small>млн руб · нажмите на объект — откроется карточка</small></h3>
+  <div class="g-chips" role="group" aria-label="Руководитель проекта">${resps.map(r=>`<button type="button" data-resp="${esc(r)}" class="${S.resp===r?"on":""}" aria-pressed="${S.resp===r}">${esc(r)}</button>`).join("")}</div>
+  <div class="v-t">${hdr}${grp("bad","Отстают — меньше 80%")}${grp("warn","Близко к плану — 80–99%")}${grp("ok","План выполнен")}
+  ${g.none.length?`<details><summary><div class="v-gh none"><i></i>Нет плана на период · ${g.none.length}</div></summary>${g.none.map(row).join("")}</details>`:""}
+  ${FR.length?tot:`<div class="v-r"><div class="g-empty">Объектов нет</div></div>`}</div></section>`;
 }
 function ksTags(k){
   const s=k.sign==="Подписана"?["ok","Подписана"]:k.agr==="Согласована"?["warn","Согласована, не подписана"]:["warn","На согласовании"];
   const p=k.pay==="Оплачена"?["ok","Оплачена"+(k.payDate?" "+U.ru(k.payDate):"")]:k.pay==="Частично"?["warn","Оплачена частично"]:[k.sign==="Подписана"?"bad":"","Не оплачена"];
-  return `<span class="g-tag ${s[0]}">${s[1]}</span><span class="g-tag ${p[0]}">${p[1]}</span>`;
+  return [`<span class="g-tag ${s[0]}">${s[1]}</span>`,`<span class="g-tag ${p[0]}">${p[1]}</span>`];
 }
 function objScr(){
-  const o=RAW.objects[S.obj];if(!o){S.scr="list";return list();}
+  const o=RAW.objects[S.obj];if(!o){S.scr="home";return home();}
   const pr=period(),p=oP(o.name,pr.ms),f=oF(o.name,pr.ms),pc=p?f/p:null,orow=OR.find(x=>x.name===o.name)||{};
-  const ms=MS.concat(RM[NEXT]?[NEXT]:[]).filter(m=>(RM[m][o.name]||{}).planP||(m!==NEXT&&(RM[m][o.name]||{}).factPct));
   const by=PTO.index(RAW),ks=(RAW.ks||[]).filter(k=>k.obj===o.name&&pr.ms.includes(k.month)).map(k=>PTO.enrichKs(k,by)).sort((a,b)=>(b.date||b.wdate||"").localeCompare(a.date||a.wdate||""));
-  const sm=+o.sum||0;
-  return `<button type="button" class="g-back" data-go="list">‹ Все объекты</button>
-  <div class="g-oh"><h1>${esc(o.name)}</h1><div>Руководитель: ${esc(o.resp||"—")} · ПТО: ${esc(o.pto||"—")}${o.status&&o.status!=="В работе"?" · "+esc(o.status):""}</div></div>
+  const sm=+o.sum||0,PF=MS.map(m=>[oP(o.name,[m]),oF(o.name,[m])]);
+  const nx=RM[NEXT]&&(RM[NEXT][o.name]||{}).planP;
+  return `<button type="button" class="v-back" data-go="home">‹ Вся сводка</button>
+  <div class="v-oh"><h1>${esc(o.name)}</h1><div>Руководитель проекта: ${esc(o.resp||"—")} · Специалист ПТО: ${esc(o.pto||"—")}${o.contract?" · Договор № "+esc(o.contract):""}${o.status&&o.status!=="В работе"?" · "+esc(o.status):""}</div></div>
   ${head()}
-  <section class="g-card"><div class="g-ttl">За ${pr.short}, млн</div>${pfp(p,f,pc)}${bar(pc)}</section>
-  <section class="g-card"><div class="g-kv"><div><small>Договор</small><b>${sm?moneyT(sm):"—"}</b></div><div><small>Выполнено</small><b>${sm?pct(orow.doneAll/sm):"—"}</b></div><div><small>Остаток</small><b>${sm?moneyT(orow.remain):"—"}</b></div></div></section>
-  <h2>По месяцам, млн</h2>
-  <section class="g-card"><table class="g-mt"><tr><th>Месяц</th><th>План</th><th>Факт</th><th>%</th></tr>${ms.map(m=>{const r=RM[m][o.name]||{},pp=r.planP||0,ff=m===NEXT?null:(r.factPct||0),c=pp&&ff!=null?ff/pp:null;
-    return `<tr class="${pr.ms.includes(m)?"in":""}"><td>${MN[mi(m)]}${m===NEXT?" (план)":""}</td><td>${pp?mln1(pp):"—"}</td><td>${ff?mln1(ff):"—"}</td><td class="p ${cls(c)}">${pct(c)}</td></tr>`;}).join("")||`<tr><td colspan="4" class="g-empty">Нет данных за ${YR} год</td></tr>`}</table></section>
-  <h2>КС за ${pr.short} — ${ks.length}</h2>
-  <section class="g-card">${ks.length?ks.map(k=>`<div class="g-ksi"><div class="h"><span>${k.date?U.ru(k.date):PTO.monthLabel(k.month)}</span><b>${mln1(+k.ks2||0)} млн</b></div>${k.num?`<div class="nmk">${esc(k.num)}</div>`:""}${ksTags(k)}</div>`).join(""):`<span class="g-empty">КС за этот период нет</span>`}</section>`;
+  <div class="v-kpis">
+    <section class="v-card v-k main ${cls(pc)}"><div class="l">Выполнение плана · ${pr.short}</div><div class="v ${cls(pc)}">${pct(pc)}${pill(pc)}</div>
+      <div class="pf"><span>План<b>${mln1(p)}</b></span><span>Факт<b>${mln1(f)}</b></span><span class="u">млн руб</span></div>${bar(pc)}</section>
+    <section class="v-card v-k"><div class="l">Договор с доп. соглашениями</div><div class="v">${sm?mln1(sm):"—"}<u>млн</u></div><div class="s">${sm?`выполнено <b>${pct(orow.doneAll/sm)}</b>`:"сумма не указана"}</div>${sm?bar(orow.doneAll/sm):""}</section>
+    <section class="v-card v-k"><div class="l">Остаток по договору</div><div class="v">${sm?mln1(orow.remain):"—"}<u>млн</u></div><div class="s">${nx?`план на ${MN[mi(NEXT)].toLowerCase()}: <b>${M1(nx)}</b>`:"плана на следующий месяц нет"}</div></section>
+    <section class="v-card v-k"><div class="l">Заказчик должен</div><div class="v">${mln1(orow.debt||0)}<u>млн</u></div><div class="s">подписанные КС, ещё не оплачены</div></section></div>
+  <section class="v-card" style="margin-bottom:12px"><h3>План и факт по месяцам, млн <small>${YR} год</small></h3>${chart(pr.ms,PF)}</section>
+  <section class="v-card"><h3>КС за ${pr.short} · ${ks.length}</h3>${ks.length?`<table class="v-ks"><tr><th>Дата</th><th class="hide-m">№ / описание</th><th class="num">КС-2, млн</th><th>Подписание</th><th>Оплата</th></tr>${ks.map(k=>{const t=ksTags(k);return `<tr><td>${k.date?U.ru(k.date):PTO.monthLabel(k.month)}</td><td class="hide-m">${esc(k.num||"—")}</td><td class="num"><b>${mln1(+k.ks2||0)}</b></td><td>${t[0]}</td><td>${t[1]}</td></tr>`;}).join("")}</table>`:`<span class="g-empty">КС за этот период нет</span>`}</section>`;
 }
-function drawSum(){const h=$("gd");h.innerHTML=S.scr==="home"?home():S.scr==="list"?list():objScr();}
+function drawSum(){const h=$("gd");if(S.scr==="list")S.scr="home";h.innerHTML=S.scr==="obj"?objScr():home();}
 function kpiKey(){return S.mode==="m"?{kind:"month",period:MS[S.mi]}:S.mode==="q"?{kind:"quarter",period:YR+"-Q"+(S.qi+1)}:{kind:"year",period:YR};}
 function draw(){if(!RAW||!MS.length)return;if(view==="kpi"){$("kpi-per").innerHTML=head();drawKpi();}else drawSum();}
 function show(v){view=v==="kpi"?"kpi":"sum";$("v-sum").hidden=view!=="sum";$("v-kpi").hidden=view!=="kpi";["sum","kpi"].forEach(x=>$("tab-"+x).setAttribute("aria-selected",String(x===view)));U.sset("pto-d-tab",view);draw();}
 document.addEventListener("click",e=>{
-  const t=e.target.closest("#gd [data-mode],#gd [data-d],#gd [data-go],#gd [data-obj],#gd [data-resp],#gd .g-chart .c,#kpi-per [data-mode],#kpi-per [data-d]");if(!t||t.disabled)return;
+  const t=e.target.closest("#gd [data-mode],#gd [data-d],#gd [data-go],#gd [data-obj],#gd [data-resp],#gd [data-mi],#kpi-per [data-mode],#kpi-per [data-d]");if(!t||t.disabled)return;
   const n=MS.length-1;let top=false;
   if(t.dataset.mode){S.mode=t.dataset.mode;S.sel=null;U.sset("pto-d-mode",S.mode);}
   else if(t.dataset.d){const d=+t.dataset.d;if(S.mode==="m")S.mi=Math.max(0,Math.min(n,S.mi+d));else if(S.mode==="q")S.qi=Math.max(0,Math.min(Math.floor(n/3),S.qi+d));S.sel=null;}
   else if(t.dataset.go){S.scr=t.dataset.go;top=true;}
   else if(t.dataset.obj){S.obj=+t.dataset.obj;S.scr="obj";top=true;}
   else if(t.dataset.resp){S.resp=t.dataset.resp;}
-  else if(t.dataset.m){S.sel=t.dataset.m;}
+  else if(t.dataset.mi!==undefined){S.mode="m";S.mi=Math.max(0,Math.min(n,+t.dataset.mi));U.sset("pto-d-mode","m");}
   draw();if(top)window.scrollTo(0,0);
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches(".g-issue[data-go]")){S.scr=e.target.dataset.go;draw();window.scrollTo(0,0);}});
