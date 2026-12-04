@@ -2062,7 +2062,7 @@ async function drawKpi(){
   const out=$("kpi-out"),kk=kpiKey(),k2=kk.kind,p2=kk.period,key=k2+"|"+p2;
   let K=KPIC[key];
   if(!K){
-    if(window.DEMO_DATA){K=PTO.kpi(RAW,{today:U.todayISO(),kind:k2,period:p2});K.cfg=PTO.kpiCfg(RAW,U.todayISO().slice(0,7));}
+    if(window.DEMO_DATA){K=PTO.kpi(RAW,{today:U.todayISO(),kind:k2,period:p2});K.cfg=PTO.kpiCfg(RAW,U.todayISO().slice(0,7));K.cfgPrev=PTO.kpiCfg(RAW,PTO.addM(U.todayISO().slice(0,7),-1));}
     else{out.innerHTML="";const c=el("section","card");c.appendChild(el("div","empty","Считаю KPI…"));out.appendChild(c);
       try{K=await U.get(db,{a:"kpi",kind:k2,period:p2});}catch(e){out.innerHTML="";const c2=el("section","card");c2.appendChild(el("div","empty","KPI не загрузился: "+e.message));out.appendChild(c2);return;}}
     KPIC[key]=K;
@@ -2098,13 +2098,13 @@ function kpiIntro(K){
 function kpiSettings(K){
   const sec=el("section","card kset"),cfg=K.cfg||PTO.kpiCfg({kpi:[]},U.todayISO().slice(0,7)),can=!!db&&!window.DEMO_DATA;
   sec.appendChild(el("h2",null,"Настройки KPI — задаёт руководитель"));
-  sec.appendChild(el("div","sumline","Сумма премии и важность показателей. Изменения действуют с выбранного месяца и позже; уже прошедшие месяцы не пересчитываются."));
+  sec.appendChild(el("div","sumline","Сумма премии и важность показателей. Настройки действуют с выбранного месяца и дальше — до месяца, для которого сохранены свои. Прошлый месяц можно выбрать, чтобы задать премию за него; более ранние месяцы закрыты."));
   const r1=el("div","row"),l1=el("label",null,"Фонд премии отдела в месяц, руб");l1.appendChild(el("span","sub","Сумма, которую вы готовы выплатить отделу за месяц при KPI 100%"));
   const fi=el("input");fi.inputMode="numeric";fi.value=cfg.fund?U.rub0(cfg.fund):"";fi.placeholder="например, 500 000";fi.setAttribute("aria-label","Фонд премии отдела в месяц, руб");
   fi.onblur=()=>{const v=U.parseNum(fi.value);if(v!==null&&!isNaN(v))fi.value=U.rub0(v);};
   r1.appendChild(l1);r1.appendChild(fi);sec.appendChild(r1);
-  const r2=el("div","row"),l2=el("label",null,"Действует с месяца");l2.appendChild(el("span","sub","Выбранный месяц и все следующие"));
-  const fs=el("select");fs.setAttribute("aria-label","Действует с месяца");let m=cfg.month;for(let i=0;i<4;i++){const o=el("option",null,PTO.monthLabel(m));o.value=m;fs.appendChild(o);m=PTO.addM(m,1);}
+  const r2=el("div","row"),l2=el("label",null,"Действует с месяца");l2.appendChild(el("span","sub","Прошлый месяц — чтобы задать премию за него"));
+  const fs=el("select");fs.setAttribute("aria-label","Действует с месяца");const prevM=PTO.addM(cfg.month,-1);let m=prevM;for(let i=0;i<5;i++){const o=el("option",null,PTO.monthLabel(m)+(m===prevM?" (прошлый)":m===cfg.month?" (текущий)":""));o.value=m;fs.appendChild(o);m=PTO.addM(m,1);}fs.value=cfg.month;
   r2.appendChild(l2);r2.appendChild(fs);sec.appendChild(r2);
   const ins={},sums={},g=el("div","grid2"),msg=el("div","msg");sec.appendChild(g);
   const upd=set=>{let s=0;PTO.KPI_SETS[set].forEach(d=>{const v=U.parseNum(ins[set+"."+d.k].value);if(v!==null&&!isNaN(v))s+=v;});s=Math.round(s*10)/10;
@@ -2117,6 +2117,9 @@ function kpiSettings(K){
     wt.appendChild(el("span","tot"));const st=el("span","tot");sums[set]=st;wt.appendChild(st);g.appendChild(box);
   });
   updAll();
+  // 2.3: при выборе прошлого месяца — подставить фонд и веса, действовавшие в нём (с сервера cfgPrev)
+  const fillFrom=c=>{if(!c)return;fi.value=c.fund?U.rub0(c.fund):"";["dept","head"].forEach(set=>PTO.KPI_SETS[set].forEach(d=>{const v=c.w&&c.w[set+"."+d.k];if(v!==undefined&&ins[set+"."+d.k])ins[set+"."+d.k].value=String(Math.round(v*1000)/10).replace(".",",");}));updAll();msg.textContent="";msg.className="msg";};
+  fs.onchange=()=>fillFrom(fs.value===prevM?K.cfgPrev:cfg);
   const acts=el("div","acts");sec.appendChild(acts);
   const save=el("button","btn primary","Сохранить настройки");save.type="button";save.disabled=!can;
   const reset=el("button","btn","Вернуть стандартные веса");reset.type="button";
