@@ -1254,6 +1254,13 @@ const KPI_SETS = {
     { k: "close", n: "Работы по рапортам закрыты КС", w: 0.15, t: 1, how: "По всем объектам отдела" },
     { k: "hang", n: "Без «зависших» КС", w: 0.15, t: 0, how: "Доля КС-2, которые больше 30 дней не согласованы заказчиком (цель — 0)" },
     { k: "disc", n: "Дисциплина данных", w: 0.10, t: 1, how: "По всем объектам отдела" }
+  ],
+  // 2.3: специалист по ППР/ПОР — по журналу «ППР и ПОР» (заявки ставит начальник ПТО со сроком, статусы — специалист)
+  ppr: [
+    { k: "pOnTime", n: "ППР/ПОР сданы в срок", w: 0.30, t: 1, how: "Документы со сроком сдачи в периоде: сдан заказчику не позже срока / всего со сроком в периоде (срок ещё не наступил и не сдан — не учитывается)" },
+    { k: "pFirst", n: "Согласованы с первого раза", w: 0.25, t: 1, how: "Документы, согласованные в периоде: с 1-го раза — 100%, со 2-го — 50%, с 3-го — 33% (1 / номер попытки); оценка — среднее" },
+    { k: "pBefore", n: "Готовы до начала работ", w: 0.25, t: 1, how: "Документы с датой начала работ на объекте в периоде: согласованы не позже этой даты / всего таких" },
+    { k: "pVolume", n: "Объём: сдано из заявленного", w: 0.20, t: 1, how: "Сдано заказчику в периоде / документов со сроком сдачи в периоде (больше 100% — сдано с опережением, оценка до 120%)" }
   ]
 };
 const accepted = k => k.agr === "Согласована" || k.sign === "Подписана" || k.pay === "Оплачена";
@@ -1263,7 +1270,7 @@ const msk = iso => iso ? new Date(Date.parse(iso) + 3 * 3600e3).toISOString().sl
 function workDays(a, b) { let n = 0; for (let d = addDays(a, 1); d <= b; d = addDays(d, 1)) { const w = new Date(D(d)).getUTCDay(); if (w !== 0 && w !== 6) n++; } return n; }   // рабочие дни после a до b включительно, пн–пт
 // Настройки: «fund» и «w:набор.показатель» — действуют всегда; «fund@2026-11», «w:набор.показатель@2026-11» — действуют с этого месяца и позже (их задаёт руководитель).
 function kpiSettings(data) {
-  const s = { w: {}, fund: 0, share: {}, fundV: [], wV: {}, head0: null, headV: [] };
+  const s = { w: {}, fund: 0, share: {}, fundV: [], wV: {}, head0: null, headV: [], ppr0: null, pprV: [] };
   (data.kpi || []).forEach(r => {
     if (!r || !r.id) return; let v = r.value; try { v = JSON.parse(r.value); } catch (e) {}
     const id = String(r.id);
@@ -1272,19 +1279,22 @@ function kpiSettings(data) {
     if (base.indexOf("w:") === 0) { const k = base.slice(2); if (at < 0) s.w[k] = +v; else (s.wV[k] = s.wV[k] || []).push({ from, v: +v }); }
     else if (base === "fund") { if (at < 0) s.fund = +v || 0; else s.fundV.push({ from, v: +v || 0 }); }
     else if (base === "headShare") { if (at < 0) s.head0 = +v; else s.headV.push({ from, v: +v }); }   // 2.3: доля начальника ПТО (задаёт генеральный)
+    else if (base === "pprShare") { if (at < 0) s.ppr0 = +v; else s.pprV.push({ from, v: +v }); }     // 2.3: доля специалиста ППР/ПОР (задаёт генеральный)
   });
   return s;
 }
 const kpiPick = (list, m, dflt) => { let r = dflt; (list || []).slice().sort((a, b) => a.from < b.from ? -1 : 1).forEach(x => { if (x.from <= m) r = x.v; }); return r; };
 const kpiFundAt = (S, m) => kpiPick(S.fundV, m, S.fund);
 const HEAD_SHARE = 0.25;   // 2.3: доля начальника ПТО по умолчанию; остальное — между специалистами по нагрузке
+const PPR_SHARE = 0.15;   // 2.3: доля специалиста по ППР/ПОР по умолчанию
+const kpiPprAt = (S, m) => { const v = kpiPick(S.pprV, m, S.ppr0 === null || !isFinite(S.ppr0) ? PPR_SHARE : S.ppr0); return isFinite(v) && v >= 0 && v <= 1 ? v : PPR_SHARE; };
 const kpiHeadAt = (S, m) => { const v = kpiPick(S.headV, m, S.head0 === null || !isFinite(S.head0) ? HEAD_SHARE : S.head0); return isFinite(v) && v >= 0 && v <= 1 ? v : HEAD_SHARE; };
 const kpiWeightAt = (S, wk, m, def) => { const v = kpiPick(S.wV[wk], m, (wk in S.w && isFinite(S.w[wk])) ? S.w[wk] : def); return isFinite(v) ? v : def; };
 /** Что действует в месяце m: фонд на месяц и веса показателей (для окна настроек руководителя). */
 function kpiCfg(data, m) {
   const S = kpiSettings(data), w = {};
-  ["dept", "head"].forEach(set => KPI_SETS[set].forEach(d => { w[set + "." + d.k] = kpiWeightAt(S, set + "." + d.k, m, d.w); }));
-  return { month: m, fund: kpiFundAt(S, m), headShare: kpiHeadAt(S, m), w };
+  ["dept", "head", "ppr"].forEach(set => KPI_SETS[set].forEach(d => { w[set + "." + d.k] = kpiWeightAt(S, set + "." + d.k, m, d.w); }));
+  return { month: m, fund: kpiFundAt(S, m), headShare: kpiHeadAt(S, m), pprShare: kpiPprAt(S, m), w };
 }
 /** opt: { today, kind, period, act: { "Объект": ["2026-09", …] } — месяцы с работами по рапортам (не обязательно) } */
 function kpi(data, opt) {
@@ -1422,7 +1432,35 @@ function kpi(data, opt) {
     return R(n, d, iss);
   }
   // ---- сборка ----
-  const FN = { ksTime, close, ds, remarks, disc, plan, hang, review, planOnTime, overdue, reopen, note };
+  // ---- 2.3: специалист по ППР/ПОР (журнал data.ppr, исполнитель — поле author) ----
+  const pprAll = (data.ppr || []).filter(x => x && String(x.author || "").trim());
+  const pprOf = nm => pprAll.filter(x => String(x.author).trim() === nm);
+  const inPer = d => !!d && d >= P.start && d <= P.end;
+  const plbl = x => (x.obj || "без объекта") + " · " + (x.kind || "документ") + (x.title ? " «" + x.title + "»" : "");
+  function pOnTime(nm) {
+    let n = 0, d = 0; const iss = [];
+    pprOf(nm).forEach(x => { if (!inPer(x.due)) return; if (!x.sentDate && x.due >= today) return;
+      d++; if (x.sentDate && x.sentDate <= x.due) n++; else iss.push(plbl(x) + ": " + (x.sentDate ? "сдан " + ru(x.sentDate) + ", срок был " + ru(x.due) : "не сдан, срок " + ru(x.due))); });
+    return R(n, d, iss);
+  }
+  function pFirst(nm) {             // с 1-го раза — 100%, со 2-го — 50%, с 3-го — 33% (1 / номер попытки)
+    let n = 0, d = 0; const iss = [];
+    pprOf(nm).forEach(x => { if (!inPer(x.apprDate)) return; d++; const at = num(x.returns) + 1; n += 1 / at;
+      if (at > 1) iss.push(plbl(x) + ": согласован с " + at + "-го раза (оценка " + Math.round(100 / at) + "%)"); });
+    return { num: Math.round(n * 100) / 100, den: d, value: d ? n / d : null, issues: iss };
+  }
+  function pBefore(nm) {
+    let n = 0, d = 0; const iss = [];
+    pprOf(nm).forEach(x => { if (!inPer(x.start) || x.start > today) return; d++;
+      if (x.apprDate && x.apprDate <= x.start) n++; else iss.push(plbl(x) + ": начало работ " + ru(x.start) + ", " + (x.apprDate ? "согласован " + ru(x.apprDate) : "не согласован")); });
+    return R(n, d, iss);
+  }
+  function pVolume(nm) {
+    const L = pprOf(nm), due = L.filter(x => inPer(x.due)), sent = L.filter(x => inPer(x.sentDate));
+    return { num: sent.length, den: due.length, value: due.length ? sent.length / due.length : null,
+      issues: due.filter(x => !x.sentDate).map(x => plbl(x) + ": не сдан, срок " + ru(x.due)) };
+  }
+  const FN = { ksTime, close, ds, remarks, disc, plan, hang, review, planOnTime, overdue, reopen, note, pOnTime, pFirst, pBefore, pVolume };
   function build(set, os) {
     const items = KPI_SETS[set].map(def => {
       const r = FN[def.k](os), wk = set + "." + def.k, w = kpiWeightAt(S, wk, b, def.w);
@@ -1435,13 +1473,15 @@ function kpi(data, opt) {
   const names = []; objs.forEach(o => { if (o.pto && names.indexOf(o.pto) < 0) names.push(o.pto); });
   const people = names.map(nm => { const os = objs.filter(o => o.pto === nm); return Object.assign({ name: nm, objects: os.length }, build("spec", os)); });
   const dept = build("dept", objs), head = build("head", objs);
+  const ppr = [...new Set(pprAll.map(x => String(x.author).trim()))].map(nm => Object.assign({ name: nm, docs: pprOf(nm).length }, build("ppr", nm)));   // 2.3
   const n = months.length, fund = months.reduce((s, m) => s + kpiFundAt(S, m), 0);
   // 2.3: премия распределяется автоматически. Начальнику ПТО — его доля (по умолчанию 25%, меняет генеральный),
   // остальное — между специалистами по нагрузке. К выплате = фонд × доля × итоговый KPI сотрудника (KPI 0…120%).
   // Строка начальника ПТО «объекты без специалиста» (data.headName) в делёж специалистов не входит.
   // 2.3: доля специалиста — по нагрузке за период: половина — по числу объектов в работе (есть план или КС-2 в периоде),
   // половина — по сумме плана закрытия (план не больше остатка договора). Если плана нет ни у кого — только по объектам.
-  const hs = kpiHeadAt(S, b), specs = people.filter(p => !(data.headName && p.name === data.headName));
+  // 2.3: специалисту по ППР/ПОР — своя доля фонда (по умолчанию 15%, задаёт генеральный); если журнала нет — доля 0.
+  const hs = kpiHeadAt(S, b), ps = ppr.length ? Math.min(kpiPprAt(S, b), Math.max(0, 1 - hs)) : 0, specs = people.filter(p => !(data.headName && p.name === data.headName) && !ppr.some(q => q.name === p.name));
   const load = {};
   specs.forEach(p => {
     let n = 0, v = 0;
@@ -1454,15 +1494,16 @@ function kpi(data, opt) {
   });
   const sumN = specs.reduce((s, p) => s + load[p.name].n, 0), sumV = specs.reduce((s, p) => s + load[p.name].v, 0);
   const wN = sumV > 0 ? 0.5 : 1, wV = sumV > 0 ? 0.5 : 0;
-  const shareOf = p => { const L = load[p.name]; if (!L) return 0; if (!sumN) return specs.length ? (1 - hs) / specs.length : 0; return (1 - hs) * (wN * L.n / sumN + (sumV ? wV * L.v / sumV : 0)); };
+  const rs = Math.max(0, 1 - hs - ps), shareOf = p => { const L = load[p.name]; if (!L) return 0; if (!sumN) return specs.length ? rs / specs.length : 0; return rs * (wN * L.n / sumN + (sumV ? wV * L.v / sumV : 0)); };
   const money = fund > 0 ? {
     fund, dept: dept.coef === null ? null : fund * dept.coef, auto: true, specN: specs.length, sumN, sumV, wN, wV,
     people: people.map(p => { const sh = specs.indexOf(p) >= 0 ? shareOf(p) : 0, L = load[p.name] || { n: 0, v: 0 }; return { name: p.name, share: sh, coef: p.coef, active: L.n, vol: L.v, pay: p.coef === null ? 0 : fund * sh * p.coef }; }),
-    headShare: hs
+    headShare: hs, pprShare: ps, specShare: rs,
+    ppr: ppr.map(p => ({ name: p.name, share: ps / ppr.length, coef: p.coef, docs: p.docs, pay: p.coef === null ? 0 : fund * ps / ppr.length * p.coef }))
   } : null;
-  if (money) { money.headCoef = head.coef; money.head = head.coef === null ? 0 : fund * money.headShare * head.coef; money.shareSum = money.people.reduce((s, x) => s + x.share, 0) + money.headShare;
-    money.total = money.people.reduce((s, x) => s + x.pay, 0) + money.head; money.rest = fund - money.total; }
-  return { period: P, list, months: n, done: done.length, hasAct: !!act, dept, head, people, money, settings: S };
+  if (money) { money.headCoef = head.coef; money.head = head.coef === null ? 0 : fund * money.headShare * head.coef; money.shareSum = money.people.reduce((s, x) => s + x.share, 0) + money.headShare + money.ppr.reduce((s, x) => s + x.share, 0);
+    money.total = money.people.reduce((s, x) => s + x.pay, 0) + money.head + money.ppr.reduce((s, x) => s + x.pay, 0); money.rest = fund - money.total; }
+  return { period: P, list, months: n, done: done.length, hasAct: !!act, dept, head, people, ppr, money, settings: S };
 }
 
 const api = { BASE, compute, kpi, kpiSettings, kpiCfg, KPI_SETS, periods, defaultPeriod, objectRows, enrichKs, index, ksStatus, STATUS_LABEL, monthLabel, ru, ym, eom, addM, addDays, MN };
@@ -2153,9 +2194,14 @@ function kpiPeople(K){
     PTO.KPI_SETS.spec.forEach(()=>tr.appendChild(el("td",null,"")));const hc=cell(K.head&&K.head.coef);hc.innerHTML="<b>"+hc.textContent+"</b>";tr.appendChild(hc);
     if(hasM){tr.appendChild(el("td",null,U.pct(M.headShare,1)));const pc=el("td");pc.innerHTML="<b>"+U.rub0(M.head)+"</b>";tr.appendChild(pc);}
     tb.appendChild(tr);}
+  (K.ppr||[]).forEach(q=>{const tr=el("tr",q.name===KPSEL?"sel":null);tr.style.cursor="pointer";   // 2.3: специалист ППР/ПОР
+    tr.appendChild(el("td","kp-nm","ППР/ПОР · "+q.name+(q.name===KPSEL?" ▾":" ›")));tr.appendChild(el("td",null,q.docs+" док."));
+    PTO.KPI_SETS.spec.forEach(()=>tr.appendChild(el("td",null,"")));const qc=cell(q.coef);qc.innerHTML="<b>"+qc.textContent+"</b>";tr.appendChild(qc);
+    if(hasM){const m=(M.ppr||[]).find(x=>x.name===q.name)||{share:0,pay:0};tr.appendChild(el("td",null,U.pct(m.share,1)));const pc=el("td");pc.innerHTML="<b>"+U.rub0(m.pay)+"</b>";tr.appendChild(pc);}
+    tr.title="Открыть разбор KPI";tr.onclick=async()=>{KPSEL=KPSEL===q.name?"":q.name;await drawKpi();if(KPSEL){const c=document.querySelector(".kpi-people .kp-card");if(c)c.scrollIntoView({behavior:"smooth",block:"start"});}};tb.appendChild(tr);});
   if(hasM){const tr=el("tr","kp-tot");tr.appendChild(el("td",null,"Итого к выплате"));for(let i=0;i<PTO.KPI_SETS.spec.length+2;i++)tr.appendChild(el("td",null,""));
     tr.appendChild(el("td",null,U.pct(M.shareSum,1)));const pc=el("td");pc.innerHTML="<b>"+U.rub0(M.total)+"</b>";tr.appendChild(pc);tb.appendChild(tr);}
-  if(KPSEL){const p=P.find(x=>x.name===KPSEL);if(p){const card=U.kpiCard("Разбор KPI · "+p.name+" · "+K.period.label,p,{sub:"Объектов: "+p.objects+". Нажмите на показатель — увидите, как он считается и что именно снизило оценку.",plainOf:it=>it.how});card.classList.add("kp-card");
+  if(KPSEL){const p=P.find(x=>x.name===KPSEL)||(K.ppr||[]).find(x=>x.name===KPSEL);if(p){const card=U.kpiCard("Разбор KPI · "+p.name+" · "+K.period.label,p,{sub:(p.docs!==undefined?"Документов ППР/ПОР в журнале: "+p.docs:"Объектов: "+p.objects)+". Нажмите на показатель — увидите, как он считается и что именно снизило оценку.",plainOf:it=>it.how});card.classList.add("kp-card");
     const cl=el("button","btn small","Закрыть разбор");cl.type="button";cl.onclick=()=>{KPSEL="";drawKpi();};card.appendChild(cl);sec.appendChild(card);}}
   if(!hasM){sec.appendChild(el("div","hint","Фонд премии за этот период не задан — суммы к выплате не считаются. Задайте фонд в «Настройках KPI» внизу страницы (можно и за прошлый месяц)."));}
   else sec.appendChild(kpiMoneyHow(K,specs));
@@ -2168,18 +2214,19 @@ function kpiMoneyHow(K,specs){
   const ol=el("ol");
   const li=(html)=>{const x=el("li");x.innerHTML=html;ol.appendChild(x);};
   li("<b>Фонд премии за период: "+r(M.fund)+" руб.</b> "+(K.months>1?"Сумма фондов "+K.months+" месяцев периода. ":"")+"Задаёте вы в «Настройках KPI».");
-  li("<b>Делёж фонда.</b> Начальнику ПТО — <b>"+pc(M.headShare)+"</b> (задаёте вы). Остальное — <b>"+pc(1-M.headShare)+"</b> — между специалистами по нагрузке за период: "+(M.wV?"<b>половина</b> — по числу объектов в работе (всего "+M.sumN+"), <b>половина</b> — по сумме плана закрытия (всего "+U.mln(M.sumV)+" млн)":"по числу объектов в работе (всего "+M.sumN+"; плана в периоде нет)")+". Объект в работе — по нему в периоде есть план или КС-2.");
-  li("<b>Итоговый KPI</b> каждого — от 0 до 120%: показатели сотрудника × их веса (как считается каждый показатель — в разборе по нажатию на сотрудника). KPI начальника ПТО — по его набору показателей.");
+  li("<b>Делёж фонда.</b> Начальнику ПТО — <b>"+pc(M.headShare)+"</b>"+((M.ppr||[]).length?", специалисту ППР/ПОР — <b>"+pc(M.pprShare)+"</b>":"")+" (задаёте вы). Остальное — <b>"+pc(M.specShare!==undefined?M.specShare:1-M.headShare)+"</b> — между специалистами по нагрузке за период: "+(M.wV?"<b>половина</b> — по числу объектов в работе (всего "+M.sumN+"), <b>половина</b> — по сумме плана закрытия (всего "+U.mln(M.sumV)+" млн)":"по числу объектов в работе (всего "+M.sumN+"; плана в периоде нет)")+". Объект в работе — по нему в периоде есть план или КС-2.");
+  li("<b>Итоговый KPI</b> каждого — от 0 до 120%: показатели сотрудника × их веса (как считается каждый показатель — в разборе по нажатию на сотрудника). KPI начальника ПТО — по его набору показателей"+((M.ppr||[]).length?"; специалиста ППР/ПОР — по журналу ППР/ПОР: сдан в срок, согласован с первого раза (со 2-го — 50%, с 3-го — 33%), готов до начала работ, объём":"")+".");
   li("<b>К выплате = фонд × доля × итоговый KPI.</b> При KPI 100% сотрудник получает ровно свою долю фонда, при KPI ниже — меньше, при перевыполнении — до 120% доли.");
   d.appendChild(ol);
   const tw=el("div","tablewrap"),t=el("table","kpi-t kp-calc");tw.appendChild(t);
   const hd=el("tr");["Сотрудник","Объектов в работе","План периода, млн","Как получена доля","Фонд, руб","×","Доля","×","Итог KPI","=","К выплате, руб"].forEach(x=>hd.appendChild(el("th",null,x)));t.appendChild(hd);
   const row=(n,act,vol,how,sh,c,pay)=>{const tr=el("tr");[n,act,vol,how,r(M.fund),"×",pc(sh),"×",c===null||c===undefined?"нет данных":pc(c),"=",r(pay)].forEach((x,i)=>{const td=el("td",null,x);if(i===10)td.innerHTML="<b>"+x+"</b>";if(i===3)td.className="kp-f";tr.appendChild(td);});t.appendChild(tr);};
-  const part=m=>{const po=M.sumN?m.active/M.sumN:0,pv=M.sumV?m.vol/M.sumV:0;return pc(1-M.headShare)+" × ("+(M.wV?"½ × "+pc(po)+" + ½ × "+pc(pv):pc(po))+")";};
+  const part=m=>{const po=M.sumN?m.active/M.sumN:0,pv=M.sumV?m.vol/M.sumV:0;return pc(M.specShare!==undefined?M.specShare:1-M.headShare)+" × ("+(M.wV?"½ × "+pc(po)+" + ½ × "+pc(pv):pc(po))+")";};
   specs.forEach(p=>{const m=M.people.find(x=>x.name===p.name)||{share:0,pay:0,active:0,vol:0};row(p.name,String(m.active||0),U.mln(m.vol||0),part(m),m.share,p.coef,m.pay);});
   row("Начальник ПТО"+(K.headName?" · "+K.headName:""),"","","задаёте вы",M.headShare,M.headCoef,M.head);
+  (M.ppr||[]).forEach(m=>row("Специалист ППР/ПОР · "+m.name,(m.docs||0)+" док.","","задаёте вы",m.share,m.coef,m.pay));
   const tr=el("tr","kp-tot");["Итого",String(M.sumN),U.mln(M.sumV),"",r(M.fund),"","100%","","","",r(M.total)].forEach((x,i)=>{const td=el("td",null,x);if(i===10)td.innerHTML="<b>"+x+"</b>";tr.appendChild(td);});t.appendChild(tr);
-  d.appendChild(el("div","hint","Доля фонда специалиста = "+pc(1-M.headShare)+" × ("+(M.wV?"½ × его объекты в работе / все объекты в работе + ½ × его план / весь план":"его объекты в работе / все объекты в работе")+"). Сумма долей всех сотрудников — 100%."));
+  d.appendChild(el("div","hint","Доля фонда специалиста = "+pc(M.specShare!==undefined?M.specShare:1-M.headShare)+" × ("+(M.wV?"½ × его объекты в работе / все объекты в работе + ½ × его план / весь план":"его объекты в работе / все объекты в работе")+"). Сумма долей всех сотрудников — 100%."));
   d.appendChild(tw);
   const sm=el("div","kp-sum");sm.innerHTML="<b>Итого к выплате: "+r(M.total)+" руб</b> из фонда "+r(M.fund)+" руб ("+pc(M.fund?M.total/M.fund:0)+"). "+(M.rest>=0?"Не выплачивается из-за KPI ниже 100%: <b>"+r(M.rest)+" руб</b>.":"Сверх фонда из-за перевыполнения KPI: <b>"+r(-M.rest)+" руб</b>.");
   d.appendChild(sm);
@@ -2215,18 +2262,23 @@ function kpiSettings(K){
   fi.onblur=()=>{const v=U.parseNum(fi.value);if(v!==null&&!isNaN(v))fi.value=U.rub0(v);};
   r1.appendChild(l1);r1.appendChild(fi);sec.appendChild(r1);
   // 2.3: доля начальника ПТО в фонде; остальное делится между специалистами по нагрузке
-  const rh=el("div","row"),lh=el("label",null,"Доля начальника ПТО в фонде, %");lh.appendChild(el("span","sub","Остальное делится между специалистами по нагрузке"));
+  const rh=el("div","row"),lh=el("label",null,"Доля начальника ПТО в фонде, %");lh.appendChild(el("span","sub","Остальное (за вычетом доли ППР/ПОР) — между специалистами по нагрузке"));
   const hsOf=c=>c&&c.headShare!==undefined&&c.headShare!==null?c.headShare:0.25;
   const hi=el("input");hi.inputMode="decimal";hi.value=String(Math.round(hsOf(cfg)*1000)/10).replace(".",",");hi.setAttribute("aria-label","Доля начальника ПТО в фонде, %");
   rh.appendChild(lh);rh.appendChild(hi);sec.appendChild(rh);
+  // 2.3: доля специалиста по ППР/ПОР
+  const rp=el("div","row"),lp=el("label",null,"Доля специалиста ППР/ПОР в фонде, %");lp.appendChild(el("span","sub","Если журнала ППР/ПОР за период нет — доля не выделяется"));
+  const psOf=c=>c&&c.pprShare!==undefined&&c.pprShare!==null?c.pprShare:0.15;
+  const pi=el("input");pi.inputMode="decimal";pi.value=String(Math.round(psOf(cfg)*1000)/10).replace(".",",");pi.setAttribute("aria-label","Доля специалиста ППР/ПОР в фонде, %");
+  rp.appendChild(lp);rp.appendChild(pi);sec.appendChild(rp);
   const r2=el("div","row"),l2=el("label",null,"Действует с месяца");l2.appendChild(el("span","sub","Прошлый месяц — чтобы задать премию за него"));
   const fs=el("select");fs.setAttribute("aria-label","Действует с месяца");const prevM=PTO.addM(cfg.month,-1);let m=prevM;for(let i=0;i<5;i++){const o=el("option",null,PTO.monthLabel(m)+(m===prevM?" (прошлый)":m===cfg.month?" (текущий)":""));o.value=m;fs.appendChild(o);m=PTO.addM(m,1);}fs.value=cfg.month;
   r2.appendChild(l2);r2.appendChild(fs);sec.appendChild(r2);
   const ins={},sums={},g=el("div","grid2"),msg=el("div","msg");sec.appendChild(g);
   const upd=set=>{let s=0;PTO.KPI_SETS[set].forEach(d=>{const v=U.parseNum(ins[set+"."+d.k].value);if(v!==null&&!isNaN(v))s+=v;});s=Math.round(s*10)/10;
     const ok=Math.abs(s-100)<0.6,st=sums[set],lb=st.previousSibling;st.textContent=String(s).replace(".",",")+" %";lb.textContent=ok?"Итого — 100% ✓":"Итого — нужно 100%";lb.className=st.className="tot "+(ok?"ok":"bad");};
-  const updAll=()=>{upd("dept");upd("head");};
-  [["dept","Показатели отдела ПТО — вес, %"],["head","Показатели начальника ПТО — вес, %"]].forEach(([set,title])=>{
+  const updAll=()=>{upd("dept");upd("head");upd("ppr");};
+  [["dept","Показатели отдела ПТО — вес, %"],["head","Показатели начальника ПТО — вес, %"],["ppr","Показатели специалиста ППР/ПОР — вес, %"]].forEach(([set,title])=>{
     const box=el("div");box.appendChild(el("h3",null,title));const wt=el("div","wt");box.appendChild(wt);
     PTO.KPI_SETS[set].forEach(d=>{wt.appendChild(el("span",null,d.n));const i=el("input");i.inputMode="decimal";i.value=String(Math.round(cfg.w[set+"."+d.k]*1000)/10).replace(".",",");i.setAttribute("aria-label",d.n+", вес в процентах");
       i.oninput=()=>{updAll();msg.textContent="";msg.className="msg";};ins[set+"."+d.k]=i;wt.appendChild(i);});
@@ -2234,19 +2286,21 @@ function kpiSettings(K){
   });
   updAll();
   // 2.3: при выборе прошлого месяца — подставить фонд и веса, действовавшие в нём (с сервера cfgPrev)
-  const fillFrom=c=>{if(!c)return;fi.value=c.fund?U.rub0(c.fund):"";hi.value=String(Math.round(hsOf(c)*1000)/10).replace(".",",");["dept","head"].forEach(set=>PTO.KPI_SETS[set].forEach(d=>{const v=c.w&&c.w[set+"."+d.k];if(v!==undefined&&ins[set+"."+d.k])ins[set+"."+d.k].value=String(Math.round(v*1000)/10).replace(".",",");}));updAll();msg.textContent="";msg.className="msg";};
+  const fillFrom=c=>{if(!c)return;fi.value=c.fund?U.rub0(c.fund):"";hi.value=String(Math.round(hsOf(c)*1000)/10).replace(".",",");pi.value=String(Math.round(psOf(c)*1000)/10).replace(".",",");["dept","head","ppr"].forEach(set=>PTO.KPI_SETS[set].forEach(d=>{const v=c.w&&c.w[set+"."+d.k];if(v!==undefined&&ins[set+"."+d.k])ins[set+"."+d.k].value=String(Math.round(v*1000)/10).replace(".",",");}));updAll();msg.textContent="";msg.className="msg";};
   fs.onchange=()=>fillFrom(fs.value===prevM?K.cfgPrev:cfg);
   const acts=el("div","acts");sec.appendChild(acts);
   const save=el("button","btn primary","Сохранить настройки");save.type="button";save.disabled=!can;
   const reset=el("button","btn","Вернуть стандартные веса");reset.type="button";
-  reset.onclick=()=>{["dept","head"].forEach(set=>PTO.KPI_SETS[set].forEach(d=>{ins[set+"."+d.k].value=String(Math.round(d.w*1000)/10).replace(".",",");}));updAll();msg.textContent="Стандартные веса подставлены — нажмите «Сохранить настройки», чтобы применить.";msg.className="msg";};
+  reset.onclick=()=>{["dept","head","ppr"].forEach(set=>PTO.KPI_SETS[set].forEach(d=>{ins[set+"."+d.k].value=String(Math.round(d.w*1000)/10).replace(".",",");}));updAll();msg.textContent="Стандартные веса подставлены — нажмите «Сохранить настройки», чтобы применить.";msg.className="msg";};
   save.onclick=async()=>{
     const fund=U.parseNum(fi.value);if(fund===null||isNaN(fund)||fund<0){msg.textContent="Введите сумму фонда премии в рублях (можно 0).";msg.className="msg bad";return;}
-    const w={};let bad="";["dept","head"].forEach(set=>{let s=0;PTO.KPI_SETS[set].forEach(d=>{const v=U.parseNum(ins[set+"."+d.k].value);if(v===null||isNaN(v)||v<0||v>100)bad="Вес «"+d.n+"» — число от 0 до 100.";else{w[set+"."+d.k]=Math.round(v*10)/1000;s+=v;}});if(!bad&&Math.abs(s-100)>=0.6)bad="Веса "+(set==="dept"?"отдела":"начальника ПТО")+" должны давать 100% (сейчас "+String(Math.round(s*10)/10).replace(".",",")+"%).";});
+    const w={};let bad="";["dept","head","ppr"].forEach(set=>{let s=0;PTO.KPI_SETS[set].forEach(d=>{const v=U.parseNum(ins[set+"."+d.k].value);if(v===null||isNaN(v)||v<0||v>100)bad="Вес «"+d.n+"» — число от 0 до 100.";else{w[set+"."+d.k]=Math.round(v*10)/1000;s+=v;}});if(!bad&&Math.abs(s-100)>=0.6)bad="Веса "+(set==="dept"?"отдела":"начальника ПТО")+" должны давать 100% (сейчас "+String(Math.round(s*10)/10).replace(".",",")+"%).";});
     if(bad){msg.textContent=bad;msg.className="msg bad";return;}
     save.disabled=true;msg.textContent="Сохраняю…";msg.className="msg";
     const hv=U.parseNum(hi.value);if(hv===null||isNaN(hv)||hv<0||hv>100){msg.textContent="Доля начальника ПТО — число от 0 до 100.";msg.className="msg bad";save.disabled=false;return;}
-    try{await U.post(db,{a:"kpiset",from:fs.value,fund,w,headShare:Math.round(hv*10)/1000});for(const k in KPIC)delete KPIC[k];msg.textContent="Сохранено. Действует с месяца: "+PTO.monthLabel(fs.value).toLowerCase()+".";msg.className="msg ok";await drawKpi();const m2=document.querySelector(".kset .msg");if(m2){m2.textContent="Сохранено. Действует с месяца: "+PTO.monthLabel(fs.value).toLowerCase()+".";m2.className="msg ok";}}
+    const pv=U.parseNum(pi.value);if(pv===null||isNaN(pv)||pv<0||pv>100){msg.textContent="Доля специалиста ППР/ПОР — число от 0 до 100.";msg.className="msg bad";save.disabled=false;return;}
+    if(hv+pv>100){msg.textContent="Доли начальника ПТО и специалиста ППР/ПОР вместе больше 100%.";msg.className="msg bad";save.disabled=false;return;}
+    try{await U.post(db,{a:"kpiset",from:fs.value,fund,w,headShare:Math.round(hv*10)/1000,pprShare:Math.round(pv*10)/1000});for(const k in KPIC)delete KPIC[k];msg.textContent="Сохранено. Действует с месяца: "+PTO.monthLabel(fs.value).toLowerCase()+".";msg.className="msg ok";await drawKpi();const m2=document.querySelector(".kset .msg");if(m2){m2.textContent="Сохранено. Действует с месяца: "+PTO.monthLabel(fs.value).toLowerCase()+".";m2.className="msg ok";}}
     catch(e){msg.textContent="Не удалось сохранить: "+(e.message||"нет связи");msg.className="msg bad";save.disabled=false;}
   };
   acts.appendChild(save);acts.appendChild(reset);acts.appendChild(msg);
