@@ -444,6 +444,8 @@ nav.tabs button{font-size:16px;opacity:.85;padding:12px 10px 13px}
 nav.tabs button[aria-selected="true"]{opacity:1;border-bottom-width:4px}
 .pill{display:inline-block;font-size:14px;line-height:1.3;padding:5px 11px;border-radius:8px;background:var(--sunk)}
 .pill.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.kp-share input{width:64px;text-align:right}.kp-ov{font-size:11px;color:var(--warn);max-width:180px;white-space:normal}.kp-shbox{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--sunk)}.kp-shbox h3{margin:0 0 8px;font-size:15px}.kp-shrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}.kp-shrow input{flex:1;min-width:240px}.kp-shbox .hint.bad{color:var(--bad)}
+.us-ro #us-add,.us-ro #ro-add,.us-ro #ro-out button,.us-ro .us-adm{display:none!important}.pp-fin{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:6px}.pp-fin input{width:auto;min-height:0}
 .pp-t td,.pp-t th{white-space:nowrap}.pp-t td:nth-child(3){white-space:normal;min-width:160px}.pp-t td.bad{color:var(--bad);font-weight:600}.pp-t td.warnc{color:var(--warn);font-weight:600}.pp-t .pill.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
 
 .pill.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
@@ -831,7 +833,7 @@ table.wd-t td small{display:block;color:var(--muted);font-size:11px}
   <!-- СОТРУДНИКИ (администратор) -->
   <div id="v-users" hidden>
     <section class="card"><h2><span>Сотрудники и личные ссылки</span><button type="button" class="btn small primary" id="us-add">+ Сотрудник</button></h2>
-      <div class="hint" style="margin-bottom:8px">У каждого сотрудника своя ссылка, логин и пароль. При первом входе система просит сменить временный пароль. Специалист видит только закреплённые объекты. Забыл пароль — «Изменить» → «Сбросить пароль». «Скопировать приглашение» — готовый текст со ссылкой, логином и паролем.</div>
+      <div class="hint us-adm" style="margin-bottom:8px">У каждого сотрудника своя ссылка, логин и пароль. При первом входе система просит сменить временный пароль. Специалист видит только закреплённые объекты. Забыл пароль — «Изменить» → «Сбросить пароль». «Скопировать приглашение» — готовый текст со ссылкой, логином и паролем.</div>
       <div class="list" id="us-out"></div></section>
     <section class="card"><h2><span>Роли и права</span><button type="button" class="btn small primary" id="ro-add">+ Роль</button></h2>
       <div class="hint" style="margin-bottom:8px">Роль определяет, какие разделы видит сотрудник, какие объекты (только закреплённые или все) и что может делать. Роль назначается сотруднику в его карточке («Изменить»). Изменения действуют при следующем открытии страницы сотрудником.</div>
@@ -1255,11 +1257,18 @@ const msk = iso => iso ? new Date(Date.parse(iso) + 3 * 3600e3).toISOString().sl
 function workDays(a, b) { let n = 0; for (let d = addDays(a, 1); d <= b; d = addDays(d, 1)) { const w = new Date(D(d)).getUTCDay(); if (w !== 0 && w !== 6) n++; } return n; }   // рабочие дни после a до b включительно, пн–пт
 // Настройки: «fund» и «w:набор.показатель» — действуют всегда; «fund@2026-11», «w:набор.показатель@2026-11» — действуют с этого месяца и позже (их задаёт руководитель).
 function kpiSettings(data) {
-  const s = { w: {}, fund: 0, share: {}, fundV: [], wV: {}, head0: null, headV: [], ppr0: null, pprV: [] };
+  const s = { w: {}, fund: 0, share: {}, fundV: [], wV: {}, head0: null, headV: [], ppr0: null, pprV: [], shareV: {}, whyV: {} };
   (data.kpi || []).forEach(r => {
     if (!r || !r.id) return; let v = r.value; try { v = JSON.parse(r.value); } catch (e) {}
     const id = String(r.id);
-    if (id.indexOf("share:") === 0) { s.share[id.slice(6)] = +v || 0; return; }
+    // 2.3: «share:ФИО@ГГГГ-ММ» — доля фонда, которую поставил начальник ПТО (или «auto» — вернуть авторасчёт); «shareWhy:…» — причина
+    if (id.indexOf("share:") === 0 || id.indexOf("shareWhy:") === 0) {
+      const why = id.indexOf("shareWhy:") === 0, rest = id.slice(why ? 9 : 6), at2 = rest.lastIndexOf("@"), m2 = at2 > 0 ? rest.slice(at2 + 1) : "";
+      if (/^\d{4}-\d{2}$/.test(m2)) { const nm = rest.slice(0, at2), L = why ? s.whyV : s.shareV;
+        (L[nm] = L[nm] || []).push({ from: m2, v: why ? String(r.value || "") : (String(r.value) === "auto" || r.value === "" ? "auto" : +v) }); }
+      else if (!why) s.share[rest] = +v || 0;   // старые доли без месяца (до 2.3) — в расчёте не участвуют
+      return;
+    }
     const at = id.indexOf("@"), base = at < 0 ? id : id.slice(0, at), from = at < 0 ? "" : id.slice(at + 1);
     if (base.indexOf("w:") === 0) { const k = base.slice(2); if (at < 0) s.w[k] = +v; else (s.wV[k] = s.wV[k] || []).push({ from, v: +v }); }
     else if (base === "fund") { if (at < 0) s.fund = +v || 0; else s.fundV.push({ from, v: +v || 0 }); }
@@ -1480,9 +1489,19 @@ function kpi(data, opt) {
   const sumN = specs.reduce((s, p) => s + load[p.name].n, 0), sumV = specs.reduce((s, p) => s + load[p.name].v, 0);
   const wN = sumV > 0 ? 0.5 : 1, wV = sumV > 0 ? 0.5 : 0;
   const rs = Math.max(0, 1 - hs - ps), shareOf = p => { const L = load[p.name]; if (!L) return 0; if (!sumN) return specs.length ? rs / specs.length : 0; return rs * (wN * L.n / sumN + (sumV ? wV * L.v / sumV : 0)); };
+  // 2.3: правка начальника ПТО — доля фонда специалиста с причиной; остальные делят оставшееся по нагрузке (сумма долей не меняется)
+  const ovs = {}; let ovSum = 0;
+  specs.forEach(p => { const v = kpiPick((S.shareV || {})[p.name], b, null); if (v !== null && v !== "auto" && isFinite(+v)) { ovs[p.name] = Math.max(0, +v); ovSum += ovs[p.name]; } });
+  if (ovSum > rs && ovSum > 0) { Object.keys(ovs).forEach(nm => { ovs[nm] *= rs / ovSum; }); ovSum = rs; }
+  const autoSp = specs.filter(p => !(p.name in ovs)), restS = Math.max(0, rs - ovSum);
+  const aN = autoSp.reduce((x, p) => x + load[p.name].n, 0), aV = autoSp.reduce((x, p) => x + load[p.name].v, 0), aWN = aV > 0 ? 0.5 : 1, aWV = aV > 0 ? 0.5 : 0;
+  const finalOf = p => { if (p.name in ovs) return ovs[p.name]; const L = load[p.name]; if (!L) return 0; if (!aN) return autoSp.length ? restS / autoSp.length : 0; return restS * (aWN * L.n / aN + (aV ? aWV * L.v / aV : 0)); };
   const money = fund > 0 ? {
     fund, dept: dept.coef === null ? null : fund * dept.coef, auto: true, specN: specs.length, sumN, sumV, wN, wV,
-    people: people.map(p => { const sh = specs.indexOf(p) >= 0 ? shareOf(p) : 0, L = load[p.name] || { n: 0, v: 0 }; return { name: p.name, share: sh, coef: p.coef, active: L.n, vol: L.v, pay: p.coef === null ? 0 : fund * sh * p.coef }; }),
+    people: people.map(p => { const sp = specs.indexOf(p) >= 0, sh = sp ? finalOf(p) : 0, L = load[p.name] || { n: 0, v: 0 };
+      return { name: p.name, share: sh, coef: p.coef, active: L.n, vol: L.v, pay: p.coef === null ? 0 : fund * sh * p.coef,
+        auto: !(p.name in ovs), autoShare: sp ? shareOf(p) : 0, why: p.name in ovs ? kpiPick((S.whyV || {})[p.name], b, "") : "" }; }),
+    ovCount: Object.keys(ovs).length, aN, aV, aWN, aWV, restS, shareMonth: b,
     headShare: hs, pprShare: ps, specShare: rs,
     ppr: ppr.map(p => ({ name: p.name, share: ps / ppr.length, coef: p.coef, docs: p.docs, pay: p.coef === null ? 0 : fund * ps / ppr.length * p.coef }))
   } : null;
@@ -2696,7 +2715,8 @@ const isAdmin=()=>!!ME&&ME.role==="admin";
 /* права роли (v2.0). Старый скрипт базы прав не присылает — тогда как раньше: начальник ПТО — всё, специалист — только свои данные. */
 const can=r=>{if(!ME)return false;if(ME.role==="admin")return true;if(ME.perm&&Array.isArray(ME.perm.rights))return ME.perm.rights.includes(r);return ME.role==="head";};
 const canObj=o=>!!o&&(can("objAdd")||(can("objEdit")&&(!ME.objects||ME.objects.includes(o.name))));
-function tabsFor(){const t=tabsFor0();if(!t.includes("ppr")&&(isHead()||pprMine().length)){const i=t.indexOf("obj");t.splice(i>=0?i+1:t.length,0,"ppr");}   // 2.3: журнал ППР/ПОР — начальнику и исполнителю всегда
+function tabsFor(){const t=tabsFor0();if(!t.includes("users")&&ME&&ME.role!=="admin"&&can("staff")){const i=t.indexOf("more");t.splice(i>=0?i:t.length,0,"users");}   // 2.3: просмотр сотрудников
+  if(!t.includes("ppr")&&(isHead()||pprMine().length)){const i=t.indexOf("obj");t.splice(i>=0?i+1:t.length,0,"ppr");}   // 2.3: журнал ППР/ПОР — начальнику и исполнителю всегда
   if(isHead()&&!t.includes("desk"))t.unshift("desk");if(!isHead())return t.filter(x=>x!=="desk");return t;}
 function tabsFor0(){if(!ME)return ["my"];if(ME.role==="admin")return ALLTABS;if(ME.perm&&Array.isArray(ME.perm.tabs)){const t=ALLTABS.filter(x=>x!=="users"&&x!=="hist"&&ME.perm.tabs.includes(x));return t.length?t:["my"];}if(ME.role==="head")return ["desk","my","rep","kpi","ks","money","plan","obj","ppr","more"];return ["my","rep","kpi","ks","plan","obj","ppr","more"];}
 const STATUSES=["В работе","Нет ДС","Нет договора","Приостановлен","Завершён"];
@@ -2708,7 +2728,7 @@ function applyRole(){
   $("who-h").textContent=(ME.role==="admin"?"Администратор":ME.name+" · "+(ME.roleName||ROLE_RU[ME.role]))+(ME.objects?" · объектов: "+ME.objects.length:"");
   const tabs=tabsFor();ALLTABS.forEach(x=>{$("tab-"+x).hidden=!tabs.includes(x);});
   $("logout").hidden=!viaLogin;document.querySelector(".tabs").hidden=false;$("login").hidden=true;
-  $("ob-add").hidden=!can("objAdd");$("ob-assign").hidden=!can("objAdd");$("ob-bulk").hidden=!can("objAdd");$("more-note").hidden=!can("lists");$("more-lists").hidden=!can("lists");$("pay-add").hidden=!can("money");$("gar-add").hidden=!can("money");$("more-edit").hidden=!isAdmin();
+  $("ob-add").hidden=!can("objAdd");$("ob-assign").hidden=!(can("assign")||(ME&&ME.role==="head"&&!(ME.perm&&ME.perm.rights)));$("ob-bulk").hidden=!can("objAdd");$("more-note").hidden=!can("lists");$("more-lists").hidden=!can("lists");$("pay-add").hidden=!can("money");$("gar-add").hidden=!can("money");$("more-edit").hidden=!isAdmin();
   if(isHead()&&!U.sget("pto-desk1")){U.sset("pto-desk1","1");if(view!=="desk"){view="desk";U.sset("pto-tab2","desk");}}   // новая первая вкладка — один раз открыть её начальнику ПТО
   if(!tabs.includes(view))show(tabs[0]);
   else ALLTABS.forEach(x=>{$("v-"+x).hidden=x!==view;$("tab-"+x).setAttribute("aria-selected",String(x===view));});
@@ -2852,13 +2872,16 @@ const numOk=(v,name)=>{if(v!==null&&isNaN(v))throw new Error("Неверное �
 // Заявку (объект, вид, исполнитель, дата заявки, дней на разработку, начало работ) создаёт начальник ПТО; срок = дата заявки + дни.
 // Исполнитель отмечает статус; даты сдачи/согласования ставятся сами, возвраты на доработку считает сервер.
 const PPR_ST=["Заявка","В работе","Сдан на согласование","На доработке","Согласован"],PPR_KIND=["ППР","ПОР","ППРв (высотные)","Тех. карта","Другое"];
+const isPprRole=r=>/ППР|ПОР/i.test(String(r||""));   // 2.3: роль «Специалист ППР/ПОР» — делает документы, объекты не ведёт
+const pprStaff=()=>((RAW&&RAW.staff)||[]).filter(u=>isPprRole(u.role)).map(u=>u.name);
 const pprMine=()=>RAW&&ME?(RAW.ppr||[]).filter(x=>String(x.author||"").trim()===String(ME.name||"").trim()):[];
 const pprLate=x=>x.status!=="Согласован"&&!x.sentDate&&x.due&&x.due<U.todayISO();
 const pprDays=(a,b)=>a&&b?Math.round((Date.parse(b)-Date.parse(a))/864e5):null;
 const pprTry=x=>(+x.returns||0)+1;
-function pprPeople(){return [...new Set([].concat((RAW.lists&&RAW.lists.pto)||[],(RAW.ppr||[]).map(x=>x.author||"")).map(x=>String(x||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ru"));}
+function pprPeople(){const ps=pprStaff();if(ps.length)return [...new Set(ps.concat((RAW.ppr||[]).map(x=>x.author||"")).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ru"));   // сначала — сотрудники с ролью ППР/ПОР
+  return [...new Set([].concat((RAW.lists&&RAW.lists.pto)||[],((RAW.staff)||[]).map(u=>u.name),(RAW.ppr||[]).map(x=>x.author||"")).map(x=>String(x||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ru"));}
 function renderPpr(){
-  const boss=can("objAdd");$("pp-add").hidden=!boss;
+  const boss=can("ppr")||(ME&&ME.role==="head"&&!(ME.perm&&ME.perm.rights));$("pp-add").hidden=!boss;
   const ws=$("pp-who"),wv=ws.value;ws.innerHTML="";[["","Все"]].concat([...new Set((RAW.ppr||[]).map(x=>x.author||"").filter(Boolean))].sort().map(x=>[x,x])).forEach(([v,t])=>{const o=el("option",null,t);o.value=v;ws.appendChild(o);});ws.value=wv;
   const q=$("pp-q").value.trim().toLowerCase(),st=$("pp-st").value,who=ws.value;
   const all=(RAW.ppr||[]).slice();
@@ -2880,9 +2903,9 @@ function renderPpr(){
 }
 ["pp-q"].forEach(id=>$(id).oninput=renderPpr);["pp-st","pp-who"].forEach(id=>$(id).onchange=renderPpr);
 function pprEditor(x){
-  const isNew=!x,boss=can("objAdd"),mine=!!x&&String(x.author||"").trim()===String(ME.name||"").trim();
+  const isNew=!x,boss=can("ppr")||(ME&&ME.role==="head"&&!(ME.perm&&ME.perm.rights)),mine=!!x&&String(x.author||"").trim()===String(ME.name||"").trim();
   if(!isNew&&!boss&&!mine){status("Документ закреплён за другим исполнителем — менять его нельзя","bad",4000);return;}
-  x=x||{id:"y"+Date.now().toString(36),obj:"",kind:"ППР",title:"",author:(pprPeople().find(n=>(RAW.ppr||[]).some(p=>p.author===n))||""),reqDate:U.todayISO(),days:"10",start:"",status:"Заявка"};
+  x=x||{id:"y"+Date.now().toString(36),obj:"",kind:"ППР",title:"",author:(pprStaff().length===1?pprStaff()[0]:(pprPeople().find(n=>(RAW.ppr||[]).some(p=>p.author===n))||"")),reqDate:U.todayISO(),days:"10",start:"",status:"Заявка"};
   const info=[x.obj,x.kind,x.title].filter(Boolean).join(" · ")+(x.due?" · срок "+U.ru(x.due):"")+(x.start?" · начало работ "+U.ru(x.start):"");
   const statusLine=[{f:"status",label:"Статус",type:"seg",opts:PPR_ST}];
   const layout=boss?[[{f:"obj",label:"Объект",type:"obj",req:1},{f:"kind",label:"Вид документа",type:"select",opts:PPR_KIND,blank:false}],
@@ -2915,7 +2938,8 @@ $("pp-add").onclick=()=>pprEditor(null);
 // ---------- 2.3: РАСПРЕДЕЛЕНИЕ ОБЪЕКТОВ (начальник ПТО и администратор) ----------
 // Одна галочка = специалист ПТО объекта: он отвечает за объект в KPI и премии и видит объект у себя (доступ даёт сервер).
 function assignEditor(pick){
-  const names=[...new Set([].concat((RAW.lists&&RAW.lists.pto)||[],RAW.objects.map(o=>o.pto||""),RAW.headName?[RAW.headName]:[]).map(x=>String(x||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ru"));
+  const ppr=pprStaff(),staff=((RAW.staff)||[]).filter(u=>!isPprRole(u.role)).map(u=>u.name);
+  const names=[...new Set([].concat((RAW.lists&&RAW.lists.pto)||[],staff,RAW.objects.map(o=>o.pto||""),RAW.headName?[RAW.headName]:[]).map(x=>String(x||"").trim()).filter(x=>x&&!ppr.includes(x)))].sort((a,b)=>a.localeCompare(b,"ru"));
   if(!names.length){status("Нет списка специалистов ПТО: добавьте их во вкладке «Ещё» → «Списки»","bad",5000);return;}
   const cur=pick&&names.includes(pick)?pick:names[0];
   openEd({title:"Распределение объектов",row:{who:cur},isNew:false,
@@ -2923,9 +2947,10 @@ function assignEditor(pick){
     meta:"Отмеченные объекты закрепляются за выбранным специалистом: он отвечает за них в KPI и премии и видит их у себя. Объект, закреплённый за другим, при отметке перейдёт к выбранному. Снимите галочку — у объекта не будет специалиста.",
     init(){
       const w=el("div","f");w.appendChild(el("span",null,"Объекты"));const box=el("div","chk");w.appendChild(box);$("ed-b").insertBefore(w,ED.calcBox);ED.box=box;
+      const sf=el("label","pp-fin");const sc=el("input");sc.type="checkbox";sf.appendChild(sc);sf.appendChild(document.createTextNode(" показать завершённые объекты"));w.appendChild(sf);sc.onchange=()=>draw();
       const sel=ED.inp.who.querySelector("select")||ED.inp.who;
       const draw=()=>{const who=val("who");box.innerHTML="";
-        RAW.objects.slice().sort((a,b)=>(a.status==="Завершён")-(b.status==="Завершён")||((a.pto||"")===who?0:1)-((b.pto||"")===who?0:1)||a.name.localeCompare(b.name,"ru")).forEach(o=>{
+        RAW.objects.filter(o=>sc.checked||o.status!=="Завершён"||(o.pto||"")===who).sort((a,b)=>(a.status==="Завершён")-(b.status==="Завершён")||((a.pto||"")===who?0:1)-((b.pto||"")===who?0:1)||a.name.localeCompare(b.name,"ru")).forEach(o=>{
           const l=el("label");const c=el("input");c.type="checkbox";c.value=o.id;c.checked=(o.pto||"")===who;l.appendChild(c);
           l.appendChild(document.createTextNode(" "+o.name));
           const note=[(o.pto&&o.pto!==who)?"сейчас: "+o.pto:"",o.status==="Завершён"?"завершён":""].filter(Boolean).join(" · ");
@@ -3646,7 +3671,7 @@ function renderKpi(){
   }
   // начальник и администратор
   const g=el("div","grid2");out.appendChild(g);
-  g.appendChild(U.kpiCard("KPI отдела ПТО",K.dept,{sub:"Это видит генеральный. "+sub,money:K.money?"Фонд премии за период: "+U.rub0(K.money.fund)+" руб · к выплате отделу: "+U.rub0(K.money.dept)+" руб":""}));
+  g.appendChild(U.kpiCard("KPI отдела ПТО",K.dept,{sub:"Это видит генеральный. "+sub,money:K.money?"Фонд премии за период: "+U.rub0(K.money.fund)+" руб · к выплате всего: "+U.rub0(K.money.total!==undefined?K.money.total:K.money.dept)+" руб (по сотрудникам — ниже)":""}));
   g.appendChild(U.kpiCard("KPI начальника ПТО",K.head,{sub:"Это видит генеральный.",money:K.money&&K.money.headShare?"Доля "+U.pct(K.money.headShare)+" · к выплате: "+U.rub0(K.money.head)+" руб":""}));
   // специалисты
   const sec=el("section","card");out.appendChild(sec);
@@ -3655,14 +3680,21 @@ function renderKpi(){
   const tw=el("div","tablewrap"),t=el("table","kpi-t");tw.appendChild(t);sec.appendChild(tw);
   const hd=el("tr");["Специалист","Объектов"].concat(PTO.KPI_SETS.spec.map(x=>x.n)).concat(["Итог"]).concat(K.money?["Доля премии","К выплате, руб"]:[]).forEach(x=>hd.appendChild(el("th",null,x)));
   const th=el("thead");th.appendChild(hd);t.appendChild(th);const tb=el("tbody");t.appendChild(tb);
-  const shareCh={};
+  const shareCh={},curM=U.todayISO().slice(0,7),shM=K.money&&K.money.shareMonth,shEdit=!!(K.money&&can("shares")&&shM&&shM>=PTO.addM(curM,-1));let shBox=()=>{};
   K.people.forEach(p=>{
     const tr=el("tr",p.name===KSEL?"sel":null);tr.appendChild(el("td",null,p.name===RAW.headName?p.name+" (объекты без специалиста)":p.name));tr.appendChild(el("td",null,String(p.objects)));
     p.items.forEach(i=>tr.appendChild(el("td",U.kpiCls(i.coef),i.coef===null?"—":U.pct(i.coef))));
     tr.appendChild(Object.assign(el("td",U.kpiCls(p.coef)),{innerHTML:"<b>"+(p.coef===null?"—":U.pct(p.coef))+"</b>"}));
     if(K.money&&p.name===RAW.headName){tr.appendChild(el("td",null,"см. ниже"));tr.appendChild(el("td",null,""));}
-    else if(K.money){const m=K.money.people.find(x=>x.name===p.name)||{share:0,pay:0};const td=el("td");
-      td.textContent=U.pct(m.share,1);tr.appendChild(td);/* 2.3: доли считаются автоматически */tr.appendChild(el("td",null,U.rub0(m.pay)));}
+    else if(K.money){const m=K.money.people.find(x=>x.name===p.name)||{share:0,pay:0,auto:true};const td=el("td","kp-share");
+      if(shEdit){   // 2.3: начальник ПТО правит долю (с причиной); пусто — авторасчёт
+        const inp=el("input");inp.inputMode="decimal";inp.placeholder=String(Math.round(m.autoShare*1000)/10).replace(".",",");inp.value=m.auto?"":String(Math.round(m.share*1000)/10).replace(".",",");
+        inp.title="Авторасчёт по нагрузке: "+U.pct(m.autoShare,1)+". Оставьте пустым — будет авторасчёт.";inp.onclick=e=>e.stopPropagation();
+        inp.oninput=()=>{shareCh[p.name]={v:inp.value.trim(),was:m.auto?"":inp.dataset.was,why:(shareCh[p.name]||{}).why||(m.auto?"":m.why||"")};shBox();};inp.dataset.was=inp.value;
+        td.appendChild(inp);td.appendChild(document.createTextNode(" %"));}
+      else td.textContent=U.pct(m.share,1);
+      if(!m.auto){const mk=el("div","kp-ov","✎ изменено"+(m.why?": "+m.why:""));mk.title="Авторасчёт по нагрузке: "+U.pct(m.autoShare,1);td.appendChild(mk);}
+      tr.appendChild(td);tr.appendChild(el("td",null,U.rub0(m.pay)));}
     tr.onclick=()=>{KSEL=KSEL===p.name?"":p.name;renderKpi();};
     tb.appendChild(tr);});
   if(K.money){const tr=el("tr");tr.appendChild(el("td",null,"Начальник ПТО (доля)"));for(let i=0;i<PTO.KPI_SETS.spec.length+2;i++)tr.appendChild(el("td",null,i===PTO.KPI_SETS.spec.length+1?(K.head.coef===null?"—":U.pct(K.head.coef)):""));
@@ -3671,7 +3703,25 @@ function renderKpi(){
     (K.money.ppr||[]).forEach(m=>{const pp=(K.ppr||[]).find(x=>x.name===m.name);const r=el("tr");r.appendChild(el("td",null,"Специалист ППР/ПОР · "+m.name));   // 2.3
       for(let i=0;i<PTO.KPI_SETS.spec.length+2;i++)r.appendChild(el("td",null,i===PTO.KPI_SETS.spec.length+1?(m.coef===null||m.coef===undefined?"—":U.pct(m.coef)):(i===0?String(m.docs||0)+" док.":"")));
       r.appendChild(el("td",null,U.pct(m.share,1)));r.appendChild(el("td",null,U.rub0(m.pay)));r.style.cursor="pointer";r.onclick=()=>{KSEL=KSEL===m.name?"":m.name;renderKpi();};tb.appendChild(r);});
-    const sl=el("div","sumline","Доли считаются автоматически: начальнику ПТО — "+U.pct(K.money.headShare,1)+" (задаёт генеральный), специалисту ППР/ПОР — "+U.pct(K.money.pprShare||0,1)+", остальное — между специалистами по нагрузке: половина по числу объектов в работе, половина по сумме плана периода. К выплате = фонд "+U.rub0(K.money.fund)+" руб × доля × итоговый KPI. Итого к выплате: "+U.rub0(K.money.total)+" руб.");sec.appendChild(sl);
+    const box=el("div","kp-shbox");box.hidden=true;
+    shBox=()=>{const names=Object.keys(shareCh).filter(n=>{const c=shareCh[n];return c.v!==c.was;});box.hidden=!names.length;box.innerHTML="";if(!names.length)return;
+      box.appendChild(el("h3",null,"Правка долей за "+PTO.monthLabel(shM).toLowerCase()+" и дальше"));
+      let sumOv=0;K.money.people.forEach(m=>{const c=shareCh[m.name];const v=c?U.parseNum(c.v):(!m.auto?m.share*100:null);if(v!==null&&!isNaN(v))sumOv+=v;});
+      names.forEach(n=>{const c=shareCh[n],row=el("div","kp-shrow"),v=U.parseNum(c.v);
+        row.appendChild(el("b",null,n+": "+(c.v===""?"вернуть авторасчёт":(v===null||isNaN(v)?"неверное число":String(v).replace(".",",")+" %"))));
+        if(c.v!==""){const wi=el("input");wi.placeholder="Причина (обязательно) — её увидит генеральный";wi.value=c.why||"";wi.oninput=()=>{c.why=wi.value;};row.appendChild(wi);}
+        box.appendChild(row);});
+      const lim=(K.money.specShare||0)*100,okSum=sumOv<=lim+0.05;
+      box.appendChild(el("div",okSum?"hint":"hint bad","Доли с правкой вместе: "+String(Math.round(sumOv*10)/10).replace(".",",")+" % из "+String(Math.round(lim*10)/10).replace(".",",")+" % фонда специалистов. Остальные специалисты делят оставшееся по нагрузке."+(okSum?"":" Больше лимита — уменьшите.")));
+      const sb=el("button","btn primary","Сохранить доли");sb.type="button";sb.disabled=!okSum;
+      sb.onclick=async()=>{const rows=[];for(const n of names){const c=shareCh[n];
+          if(c.v===""){rows.push({id:"share:"+n+"@"+shM,value:"auto"},{id:"shareWhy:"+n+"@"+shM,value:""});continue;}
+          const v=U.parseNum(c.v);if(v===null||isNaN(v)||v<0||v>100){status("Доля «"+n+"» — число от 0 до 100","bad",4000);return;}
+          if(!String(c.why||"").trim()){status("Укажите причину правки доли «"+n+"»","bad",4000);return;}
+          rows.push({id:"share:"+n+"@"+shM,value:String(Math.round(v*10)/1000)},{id:"shareWhy:"+n+"@"+shM,value:String(c.why).trim()});}
+        sb.disabled=true;sb.textContent="Сохраняю…";try{await save("Q",rows);status("Доли сохранены","okb",2500);renderKpi();}catch(e){status("Не сохранилось: "+e.message,"bad");sb.disabled=false;sb.textContent="Сохранить доли";}};
+      box.appendChild(sb);};
+    const sl=el("div","sumline",(shEdit?"Долю специалиста можно поправить — впишите % в колонке «Доля премии» и причину (пусто — авторасчёт). ":"")+"Доли считаются автоматически: начальнику ПТО — "+U.pct(K.money.headShare,1)+" (задаёт генеральный), специалисту ППР/ПОР — "+U.pct(K.money.pprShare||0,1)+", остальное — между специалистами по нагрузке: половина по числу объектов в работе, половина по сумме плана периода. К выплате = фонд "+U.rub0(K.money.fund)+" руб × доля × итоговый KPI. Итого к выплате: "+U.rub0(K.money.total)+" руб.");sec.appendChild(sl);sec.appendChild(box);
   }
   if(KSEL){const p=K.people.find(x=>x.name===KSEL);if(p)out.appendChild(U.kpiCard("KPI · "+p.name+" · "+K.period.label,p,{sub:"Объектов: "+p.objects+". "+sub}));
     const q=(K.ppr||[]).find(x=>x.name===KSEL);if(q)out.appendChild(U.kpiCard("KPI по ППР/ПОР · "+q.name+" · "+K.period.label,q,{sub:"Документов в журнале: "+q.docs+". "+sub}));}
@@ -3846,18 +3896,20 @@ function invite(u){return "Отчёт ПТО — ГК КРАШМАШ\nВаша �
 async function copyText(t,msg){try{await navigator.clipboard.writeText(t);status(msg||"Скопировано","okb",2500);}catch(e){prompt("Скопируйте ссылку:",t);}}
 async function loadUsers(){try{const j=await U.get(db,{a:"users"});USERS=j.users;ROLES=j.roles||null;RTABS=j.tabs||null;RRIGHTS=j.rights||null;renderUsers();}catch(e){status("Не удалось загрузить сотрудников: "+e.message,"bad");}}
 function renderUsers(){
-  const f=$("us-fixed");f.innerHTML="";const r=el("div","us");const a=el("div");a.appendChild(el("b",null,"Администратор (вы)"));a.appendChild(el("small",null,"всё, включая сотрудников и историю"));r.appendChild(a);r.appendChild(el("div","hint","Ссылка руководителя (ГД) осталась прежней."));
+  const RO=!isAdmin();$("v-users").classList.toggle("us-ro",RO);   // 2.3: просмотр для права «Видит список сотрудников»
+  const f=$("us-fixed");f.innerHTML="";if(RO){f.appendChild(el("div","hint","Только просмотр: сотрудники, их роли и закреплённые объекты. Логины, пароли, роли и права меняет администратор."));}else{const r=el("div","us");const a=el("div");a.appendChild(el("b",null,"Администратор (вы)"));a.appendChild(el("small",null,"всё, включая сотрудников и историю"));r.appendChild(a);r.appendChild(el("div","hint","Ссылка руководителя (ГД) осталась прежней."));
   const ac=el("div","acts");const cb=el("button","btn small","Скопировать мою ссылку");cb.type="button";cb.onclick=()=>copyText(location.href.split("#")[0]+"#u="+encodeURIComponent(db.u)+"&k="+encodeURIComponent(db.k));ac.appendChild(cb);r.appendChild(ac);f.appendChild(r);
+  }
   if(!USERS){$("us-out").innerHTML='<div class="empty">Загрузка…</div>';loadUsers();return;}
   const o=$("us-out");o.innerHTML="";
   if(!USERS.length)o.appendChild(el("div","empty","Сотрудников пока нет. Нажмите «+ Сотрудник»."));
   USERS.slice().sort((a,b)=>(a.role>b.role?1:-1)||a.name.localeCompare(b.name)).forEach(u=>{const r=el("div","us");
     const a=el("div");a.appendChild(el("b",null,u.name+(u.active==="нет"?" (отключён)":"")));a.appendChild(el("small",null,u.role));
-    const cr=el("small",null,"логин: ");cr.appendChild(el("b","code",u.login||"—"));cr.appendChild(document.createTextNode(" · пароль: "));cr.appendChild(el("b","code",u.password||"—"));
-    cr.appendChild(document.createTextNode(u.mustChange==="да"?" (временный — сменит при входе)":(u.lastLogin?" · вход "+new Date(u.lastLogin).toLocaleDateString("ru-RU"):"")));a.appendChild(cr);r.appendChild(a);
+    if(!RO){const cr=el("small",null,"логин: ");cr.appendChild(el("b","code",u.login||"—"));cr.appendChild(document.createTextNode(" · пароль: "));cr.appendChild(el("b","code",u.password||"—"));
+    cr.appendChild(document.createTextNode(u.mustChange==="да"?" (временный — сменит при входе)":(u.lastLogin?" · вход "+new Date(u.lastLogin).toLocaleDateString("ru-RU"):"")));a.appendChild(cr);}else if(u.lastLogin)a.appendChild(el("small",null,"вход "+new Date(u.lastLogin).toLocaleDateString("ru-RU")));r.appendChild(a);
     {const rd=(ROLES||[]).find(x=>x.name===u.role);const own=rd?rd.scope==="own":u.role==="Специалист ПТО";r.appendChild(el("div","hint",u.role==="Администратор"?"всё":own?(u.objects||"объекты не закреплены"):"все объекты"));}
     const ac=el("div","acts");const b1=el("button","btn small primary","Скопировать приглашение");b1.type="button";b1.onclick=()=>copyText(invite(u),"Приглашение для «"+u.name+"» скопировано: ссылка, логин и пароль — отправьте сотруднику");
-    const b2=el("button","btn small","Изменить");b2.type="button";b2.onclick=()=>userEditor(u);ac.appendChild(b1);ac.appendChild(b2);r.appendChild(ac);o.appendChild(r);});
+    const b2=el("button","btn small","Изменить");b2.type="button";b2.onclick=()=>userEditor(u);ac.appendChild(b1);ac.appendChild(b2);if(!RO)r.appendChild(ac);o.appendChild(r);});
   renderRoles();
 }
 function userEditor(u){
@@ -3878,9 +3930,9 @@ $("us-add").onclick=()=>userEditor(null);
 
 // ---------- РОЛИ И ПРАВА (администратор) ----------
 let ROLES=null,RTABS=null,RRIGHTS=null;
-const TABS_RU={my:"Мои объекты",rep:"Отчёты",kpi:"KPI",ks:"Журнал КС",money:"Деньги",plan:"План",obj:"Объекты",more:"Ещё"};
-const RIGHTS_RU={objEdit:"Вносит данные объекта: договор, ДС, сроки, суммы",objAdd:"Заводит объекты, меняет название и специалиста ПТО",money:"Вносит поступления и гарантийные удержания",approve:"Согласует и возвращает отчёты",lists:"Ведёт списки выбора и «Главное за месяц»"};
-const RIGHTS_SHORT={objEdit:"Данные объекта",objAdd:"Новые объекты",money:"Деньги",approve:"Согласование",lists:"Списки"};
+const TABS_RU={my:"Мои объекты",rep:"Отчёты",kpi:"KPI",ks:"Журнал КС",money:"Деньги",plan:"План",obj:"Объекты",ppr:"ППР/ПОР",more:"Ещё"};
+const RIGHTS_RU={objEdit:"Вносит данные объекта: договор, ДС, сроки, суммы",objAdd:"Заводит объекты, меняет название и специалиста ПТО",money:"Вносит поступления и гарантийные удержания",approve:"Согласует и возвращает отчёты",lists:"Ведёт списки выбора и «Главное за месяц»",assign:"Распределяет объекты между специалистами ПТО",ppr:"Ставит заявки ППР/ПОР и ведёт журнал",shares:"Правит доли премии специалистов (с причиной)",staff:"Видит список сотрудников (без логинов и паролей)"};
+const RIGHTS_SHORT={objEdit:"Данные объекта",objAdd:"Новые объекты",money:"Деньги",approve:"Согласование",lists:"Списки",assign:"Распределение объектов",ppr:"Заявки ППР/ПОР",shares:"Доли премии",staff:"Список сотрудников"};
 function renderRoles(){
   const o=$("ro-out");o.innerHTML="";
   if(!ROLES){o.appendChild(el("div","empty","Окно ролей появится после обновления скрипта базы до версии 2.0."));$("ro-add").hidden=true;return;}

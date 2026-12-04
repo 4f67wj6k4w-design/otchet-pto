@@ -747,6 +747,7 @@ table.g-mt tr.in td{background:var(--g-hl)}
 .kpi-people{margin-top:12px}.kpi-people .kpi-t tbody tr:hover td{background:var(--sunk)}.kpi-people section.card.kpi{margin-top:12px;box-shadow:none;border:1px solid var(--line)}
 #kpi-out>.hint{padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--g-card) 92%,transparent);color:var(--g-fg)}
 .kpi-people .kp-nm{color:var(--brand);font-weight:600}:root[data-eff="dark"] .kpi-people .kp-nm{color:var(--g-ok)}.kpi-people .kp-card{scroll-margin-top:80px}.kpi-people .kp-card>.btn{margin-top:10px}
+.kpi-people .kp-ov{font-size:11px;color:var(--g-warn);white-space:normal;max-width:190px;margin-top:2px}.kpi-people .kp-auto{margin-top:4px;font-size:11px;padding:2px 6px}
 .kpi-people .kp-tot td{background:var(--g-tag);font-weight:700;border-top:2px solid var(--g-line)}
 .kp-how{margin-top:14px;padding:14px 16px;border:1px solid var(--g-line);border-radius:10px;background:var(--g-hl)}
 .kp-how h3{margin:0 0 8px;font-size:15px;color:var(--brand)}
@@ -1270,11 +1271,18 @@ const msk = iso => iso ? new Date(Date.parse(iso) + 3 * 3600e3).toISOString().sl
 function workDays(a, b) { let n = 0; for (let d = addDays(a, 1); d <= b; d = addDays(d, 1)) { const w = new Date(D(d)).getUTCDay(); if (w !== 0 && w !== 6) n++; } return n; }   // рабочие дни после a до b включительно, пн–пт
 // Настройки: «fund» и «w:набор.показатель» — действуют всегда; «fund@2026-11», «w:набор.показатель@2026-11» — действуют с этого месяца и позже (их задаёт руководитель).
 function kpiSettings(data) {
-  const s = { w: {}, fund: 0, share: {}, fundV: [], wV: {}, head0: null, headV: [], ppr0: null, pprV: [] };
+  const s = { w: {}, fund: 0, share: {}, fundV: [], wV: {}, head0: null, headV: [], ppr0: null, pprV: [], shareV: {}, whyV: {} };
   (data.kpi || []).forEach(r => {
     if (!r || !r.id) return; let v = r.value; try { v = JSON.parse(r.value); } catch (e) {}
     const id = String(r.id);
-    if (id.indexOf("share:") === 0) { s.share[id.slice(6)] = +v || 0; return; }
+    // 2.3: «share:ФИО@ГГГГ-ММ» — доля фонда, которую поставил начальник ПТО (или «auto» — вернуть авторасчёт); «shareWhy:…» — причина
+    if (id.indexOf("share:") === 0 || id.indexOf("shareWhy:") === 0) {
+      const why = id.indexOf("shareWhy:") === 0, rest = id.slice(why ? 9 : 6), at2 = rest.lastIndexOf("@"), m2 = at2 > 0 ? rest.slice(at2 + 1) : "";
+      if (/^\d{4}-\d{2}$/.test(m2)) { const nm = rest.slice(0, at2), L = why ? s.whyV : s.shareV;
+        (L[nm] = L[nm] || []).push({ from: m2, v: why ? String(r.value || "") : (String(r.value) === "auto" || r.value === "" ? "auto" : +v) }); }
+      else if (!why) s.share[rest] = +v || 0;   // старые доли без месяца (до 2.3) — в расчёте не участвуют
+      return;
+    }
     const at = id.indexOf("@"), base = at < 0 ? id : id.slice(0, at), from = at < 0 ? "" : id.slice(at + 1);
     if (base.indexOf("w:") === 0) { const k = base.slice(2); if (at < 0) s.w[k] = +v; else (s.wV[k] = s.wV[k] || []).push({ from, v: +v }); }
     else if (base === "fund") { if (at < 0) s.fund = +v || 0; else s.fundV.push({ from, v: +v || 0 }); }
@@ -1495,9 +1503,19 @@ function kpi(data, opt) {
   const sumN = specs.reduce((s, p) => s + load[p.name].n, 0), sumV = specs.reduce((s, p) => s + load[p.name].v, 0);
   const wN = sumV > 0 ? 0.5 : 1, wV = sumV > 0 ? 0.5 : 0;
   const rs = Math.max(0, 1 - hs - ps), shareOf = p => { const L = load[p.name]; if (!L) return 0; if (!sumN) return specs.length ? rs / specs.length : 0; return rs * (wN * L.n / sumN + (sumV ? wV * L.v / sumV : 0)); };
+  // 2.3: правка начальника ПТО — доля фонда специалиста с причиной; остальные делят оставшееся по нагрузке (сумма долей не меняется)
+  const ovs = {}; let ovSum = 0;
+  specs.forEach(p => { const v = kpiPick((S.shareV || {})[p.name], b, null); if (v !== null && v !== "auto" && isFinite(+v)) { ovs[p.name] = Math.max(0, +v); ovSum += ovs[p.name]; } });
+  if (ovSum > rs && ovSum > 0) { Object.keys(ovs).forEach(nm => { ovs[nm] *= rs / ovSum; }); ovSum = rs; }
+  const autoSp = specs.filter(p => !(p.name in ovs)), restS = Math.max(0, rs - ovSum);
+  const aN = autoSp.reduce((x, p) => x + load[p.name].n, 0), aV = autoSp.reduce((x, p) => x + load[p.name].v, 0), aWN = aV > 0 ? 0.5 : 1, aWV = aV > 0 ? 0.5 : 0;
+  const finalOf = p => { if (p.name in ovs) return ovs[p.name]; const L = load[p.name]; if (!L) return 0; if (!aN) return autoSp.length ? restS / autoSp.length : 0; return restS * (aWN * L.n / aN + (aV ? aWV * L.v / aV : 0)); };
   const money = fund > 0 ? {
     fund, dept: dept.coef === null ? null : fund * dept.coef, auto: true, specN: specs.length, sumN, sumV, wN, wV,
-    people: people.map(p => { const sh = specs.indexOf(p) >= 0 ? shareOf(p) : 0, L = load[p.name] || { n: 0, v: 0 }; return { name: p.name, share: sh, coef: p.coef, active: L.n, vol: L.v, pay: p.coef === null ? 0 : fund * sh * p.coef }; }),
+    people: people.map(p => { const sp = specs.indexOf(p) >= 0, sh = sp ? finalOf(p) : 0, L = load[p.name] || { n: 0, v: 0 };
+      return { name: p.name, share: sh, coef: p.coef, active: L.n, vol: L.v, pay: p.coef === null ? 0 : fund * sh * p.coef,
+        auto: !(p.name in ovs), autoShare: sp ? shareOf(p) : 0, why: p.name in ovs ? kpiPick((S.whyV || {})[p.name], b, "") : "" }; }),
+    ovCount: Object.keys(ovs).length, aN, aV, aWN, aWV, restS, shareMonth: b,
     headShare: hs, pprShare: ps, specShare: rs,
     ppr: ppr.map(p => ({ name: p.name, share: ps / ppr.length, coef: p.coef, docs: p.docs, pay: p.coef === null ? 0 : fund * ps / ppr.length * p.coef }))
   } : null;
@@ -2187,7 +2205,11 @@ function kpiPeople(K){
     tr.appendChild(el("td","kp-nm",p.name+(p.name===KPSEL?" ▾":" ›")));{const m=mOf(p);tr.appendChild(el("td",null,m&&m.active!==undefined?m.active+(m.active!==p.objects?" из "+p.objects:""):String(p.objects)));}
     (p.items||[]).forEach(i=>tr.appendChild(cell(i.coef)));
     const tot=cell(p.coef);tot.innerHTML="<b>"+tot.textContent+"</b>";tr.appendChild(tot);
-    if(hasM){const m=mOf(p);tr.appendChild(el("td",null,U.pct(m.share,1)));const pc=el("td");pc.innerHTML="<b>"+U.rub0(m.pay)+"</b>";tr.appendChild(pc);}
+    if(hasM){const m=mOf(p),sc=el("td",null,U.pct(m.share,1));
+      if(m.auto===false){const mk=el("div","kp-ov","✎ начальник ПТО"+(m.why?": "+m.why:""));mk.title="Авторасчёт по нагрузке: "+U.pct(m.autoShare,1);sc.appendChild(mk);   // 2.3
+        const curM=U.todayISO().slice(0,7);if(M.shareMonth&&M.shareMonth>=PTO.addM(curM,-1)){const rb=el("button","btn small kp-auto","Вернуть авторасчёт ("+U.pct(m.autoShare,1)+")");rb.type="button";
+          rb.onclick=async e=>{e.stopPropagation();rb.disabled=true;try{await U.post(db,{a:"shareauto",name:p.name,from:M.shareMonth});for(const k in KPIC)delete KPIC[k];await drawKpi();}catch(er){rb.disabled=false;alert("Не получилось: "+er.message);}};sc.appendChild(rb);}}
+      tr.appendChild(sc);const pc=el("td");pc.innerHTML="<b>"+U.rub0(m.pay)+"</b>";tr.appendChild(pc);}
     tr.title="Открыть разбор KPI";tr.onclick=async()=>{KPSEL=KPSEL===p.name?"":p.name;await drawKpi();if(KPSEL){const c=document.querySelector(".kpi-people .kp-card");if(c)c.scrollIntoView({behavior:"smooth",block:"start"});}};tb.appendChild(tr);});
   // начальник ПТО: KPI начальника (свой набор показателей), доля — из настроек
   {const tr=el("tr");tr.appendChild(el("td",null,"Начальник ПТО"+(hn?" · "+hn:"")));tr.appendChild(el("td",null,own.length?String(own[0].objects):""));
@@ -2215,13 +2237,16 @@ function kpiMoneyHow(K,specs){
   const li=(html)=>{const x=el("li");x.innerHTML=html;ol.appendChild(x);};
   li("<b>Фонд премии за период: "+r(M.fund)+" руб.</b> "+(K.months>1?"Сумма фондов "+K.months+" месяцев периода. ":"")+"Задаёте вы в «Настройках KPI».");
   li("<b>Делёж фонда.</b> Начальнику ПТО — <b>"+pc(M.headShare)+"</b>"+((M.ppr||[]).length?", специалисту ППР/ПОР — <b>"+pc(M.pprShare)+"</b>":"")+" (задаёте вы). Остальное — <b>"+pc(M.specShare!==undefined?M.specShare:1-M.headShare)+"</b> — между специалистами по нагрузке за период: "+(M.wV?"<b>половина</b> — по числу объектов в работе (всего "+M.sumN+"), <b>половина</b> — по сумме плана закрытия (всего "+U.mln(M.sumV)+" млн)":"по числу объектов в работе (всего "+M.sumN+"; плана в периоде нет)")+". Объект в работе — по нему в периоде есть план или КС-2.");
+  if(M.ovCount)li("<b>Правка начальника ПТО.</b> У "+M.ovCount+" специалист"+(M.ovCount===1?"а":"ов")+" долю поставил начальник ПТО (с причиной, отмечено ✎). Остальные специалисты делят оставшиеся <b>"+pc(M.restS)+"</b> по нагрузке. Вернуть авторасчёт — кнопкой в таблице.");
   li("<b>Итоговый KPI</b> каждого — от 0 до 120%: показатели сотрудника × их веса (как считается каждый показатель — в разборе по нажатию на сотрудника). KPI начальника ПТО — по его набору показателей"+((M.ppr||[]).length?"; специалиста ППР/ПОР — по журналу ППР/ПОР: сдан в срок, согласован с первого раза (со 2-го — 50%, с 3-го — 33%), готов до начала работ, объём":"")+".");
   li("<b>К выплате = фонд × доля × итоговый KPI.</b> При KPI 100% сотрудник получает ровно свою долю фонда, при KPI ниже — меньше, при перевыполнении — до 120% доли.");
   d.appendChild(ol);
   const tw=el("div","tablewrap"),t=el("table","kpi-t kp-calc");tw.appendChild(t);
   const hd=el("tr");["Сотрудник","Объектов в работе","План периода, млн","Как получена доля","Фонд, руб","×","Доля","×","Итог KPI","=","К выплате, руб"].forEach(x=>hd.appendChild(el("th",null,x)));t.appendChild(hd);
   const row=(n,act,vol,how,sh,c,pay)=>{const tr=el("tr");[n,act,vol,how,r(M.fund),"×",pc(sh),"×",c===null||c===undefined?"нет данных":pc(c),"=",r(pay)].forEach((x,i)=>{const td=el("td",null,x);if(i===10)td.innerHTML="<b>"+x+"</b>";if(i===3)td.className="kp-f";tr.appendChild(td);});t.appendChild(tr);};
-  const part=m=>{const po=M.sumN?m.active/M.sumN:0,pv=M.sumV?m.vol/M.sumV:0;return pc(M.specShare!==undefined?M.specShare:1-M.headShare)+" × ("+(M.wV?"½ × "+pc(po)+" + ½ × "+pc(pv):pc(po))+")";};
+  const part=m=>{if(m.auto===false)return "поставил начальник ПТО"+(m.why?": "+m.why:"")+" (авто было "+pc(m.autoShare)+")";   // 2.3
+    if(M.ovCount){const po=M.aN?m.active/M.aN:0,pv=M.aV?m.vol/M.aV:0;return pc(M.restS)+" × ("+(M.aWV?"½ × "+pc(po)+" + ½ × "+pc(pv):pc(po))+")";}
+    const po=M.sumN?m.active/M.sumN:0,pv=M.sumV?m.vol/M.sumV:0;return pc(M.specShare!==undefined?M.specShare:1-M.headShare)+" × ("+(M.wV?"½ × "+pc(po)+" + ½ × "+pc(pv):pc(po))+")";};
   specs.forEach(p=>{const m=M.people.find(x=>x.name===p.name)||{share:0,pay:0,active:0,vol:0};row(p.name,String(m.active||0),U.mln(m.vol||0),part(m),m.share,p.coef,m.pay);});
   row("Начальник ПТО"+(K.headName?" · "+K.headName:""),"","","задаёте вы",M.headShare,M.headCoef,M.head);
   (M.ppr||[]).forEach(m=>row("Специалист ППР/ПОР · "+m.name,(m.docs||0)+" док.","","задаёте вы",m.share,m.coef,m.pay));
